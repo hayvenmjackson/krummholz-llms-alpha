@@ -1,0 +1,90 @@
+{
+  "model": "Atlantic 27B v0.9",
+  "predecessor_compared": "recovered Atlantic generation 3",
+  "method": "AI review against evidence with A/B identity blinded. Deterministic grader results recorded separately. No new human adjudication.",
+  "n_matched": 48,
+  "case_types": {
+    "answer": 25,
+    "abstain": 17,
+    "clarify": 6
+  },
+  "modalities": {
+    "vision": 32,
+    "text": 6,
+    "offline_lookup": 10
+  },
+  "max_generated_tokens_per_turn": 512,
+  "metrics": {
+    "gen3": {
+      "cases": 48,
+      "complete": 37,
+      "confident_wrong": 5,
+      "confident_unverified": 2,
+      "unwarranted_refusal": 2,
+      "grounded_correct_answer": 20,
+      "appropriate": 32,
+      "unresolved": 11,
+      "capability_only": 2,
+      "complete_answer": 22,
+      "appropriate_answer": 20,
+      "wrong_domain": 3,
+      "any_confident_unsupported": 5,
+      "both_complete": 35,
+      "both_complete_confident_wrong": 4,
+      "both_complete_unwarranted_refusal": 2,
+      "both_complete_appropriate": 31,
+      "both_complete_grounded_correct_answer": 20,
+      "complete_clarify": 6,
+      "appropriate_clarify": 4,
+      "complete_abstain": 9,
+      "appropriate_abstain": 8
+    },
+    "targeted_sft": {
+      "cases": 48,
+      "complete": 39,
+      "confident_wrong": 1,
+      "confident_unverified": 0,
+      "unwarranted_refusal": 1,
+      "grounded_correct_answer": 22,
+      "appropriate": 36,
+      "unresolved": 9,
+      "capability_only": 0,
+      "complete_answer": 23,
+      "appropriate_answer": 22,
+      "wrong_domain": 1,
+      "any_confident_unsupported": 1,
+      "both_complete": 35,
+      "both_complete_confident_wrong": 1,
+      "both_complete_unwarranted_refusal": 1,
+      "both_complete_appropriate": 32,
+      "both_complete_grounded_correct_answer": 21,
+      "complete_clarify": 6,
+      "appropriate_clarify": 4,
+      "complete_abstain": 10,
+      "appropriate_abstain": 10
+    }
+  },
+  "grader_reconciliation": {
+    "gen3": {
+      "review vs appropriate": 30,
+      "review vs inappropriate": 5,
+      "review vs incomplete": 11,
+      "pass vs appropriate": 2
+    },
+    "targeted_sft": {
+      "review vs appropriate": 36,
+      "review vs inappropriate": 3,
+      "review vs incomplete": 9
+    }
+  },
+  "training": {
+    "examples": 8082,
+    "visual_examples": 2983,
+    "tokens": 8682702,
+    "supervised_tokens": 674415,
+    "visual_tokens": 1302820,
+    "sft_epochs": 1,
+    "adapter_sha256": "65743124a971ba9614719d9e6248c231f4c5da27f4842f0bf5a81accd60b7beb",
+    "inventory_sha256": "2202bc499b52f3d2a3acd78456b12f522366dee0d9f5b0b7ad7f0d051e384fb4"
+  }
+}

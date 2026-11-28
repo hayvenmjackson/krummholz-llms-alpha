@@ -5,7 +5,7 @@
 Source and development evidence for Acadia, Katahdin and Atlantic, the LLM
 offerings of Krummholz AI LLC.
 
-Current flagship beta: [Atlantic 27B v8.2 model card and downloads](releases/atlantic-27b-v8.2/).
+The current flagship is [Atlantic 27B v0.9](releases/atlantic-27b-v0.9/). [Release notes](releases/atlantic-27b-v0.9/RELEASE.md)
 
 Krummholz AI LLC is a Maine limited liability company. Maine approved its
 formation on October 29, 2026.
