@@ -17,6 +17,8 @@ tags:
 
 # Atlantic 27B v8.2
 
+**Archived November 28, 2026.** [Atlantic v0.9](../atlantic-27b-v0.9/) is the current 27B release. The downloads and measurements below document the historical v8.2 beta.
+
 **Krummholz AI's current flagship beta.** Atlantic is a downloadable general-purpose multimodal reasoning model. This update trained it to read a field record, report the value under the requested label and say when the record does not establish an answer. In a blind comparison on 64 held-out questions, the Q4_K_M beta gave 54 correct public replies. The previous stable Atlantic v8 Q4_K_M gave 53. Both made nine unsupported assertions. The difference was one answer and was statistically inconclusive. [Field notes](https://krummholz.ai/field-notes/atlantic-v8-2/) · [Full training and release report](https://huggingface.co/krummholz-ai/atlantic-27b-v8.2-GGUF/blob/main/RELEASE.md) · [Stable Atlantic v8](https://huggingface.co/krummholz-ai/atlantic-27b-v8-GGUF)
 
 ## Downloads

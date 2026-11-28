@@ -1,5 +1,9 @@
 # Krummholz LLMs [ALPHA] — development notes
 
+## Atlantic 27B v0.9
+
+November 28, 2026. [Release notes](releases/atlantic-27b-v0.9/RELEASE.md) | [Model card and source](releases/atlantic-27b-v0.9/README.md)
+
 ## November 24, 2026 | Atlantic 27B v8.2 beta
 
 Our versioned flagship beta includes two GGUF sizes, the vision projector, the released safety harness and the paired field-record comparison. [Release notes](releases/atlantic-27b-v8.2/RELEASE.md)
