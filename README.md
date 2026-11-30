@@ -82,6 +82,10 @@ workflow logs provide a public record of the result for each source revision.
 
 ## Historical Pleias diagnostics (rejected release candidates)
 
+The one-off Pleias preparation and reference scripts and their workflows were removed on
+November 30, 2026, with the v7 training tools, the first Qwen3-8B training run and the PointNet++ v1
+experiment. All of them remain at tag [`archive/tools-2026-11-30`](https://github.com/hayvenmjackson/krummholz-llms-alpha/tree/archive/tools-2026-11-30).
+
 The commands below reproduce earlier diagnostics. They are not the current model
 recommendation; SmolLM3 source pins and comparison workflows are under `config/`
 and `.github/workflows/`. Do not run a large model on a memory-constrained laptop.

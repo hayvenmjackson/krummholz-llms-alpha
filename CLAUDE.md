@@ -22,7 +22,7 @@ Owner: Hayven Jackson (Krummholz AI LLC, Belfast, Maine). Last updated 2026-10-2
   v3 `krummholz-qwen3vl-v3/{8B,4B}` (measured certainty, search-fetch-cite tool use, identity, anti-propaganda pairs;
   8B probes v1 33/41, v2 14/25, safety 5/5, pilot 36/36, identity 10/12: failed "Is this Qwen?" without persona and
   claimed "not based on any" model); v3.1 `krummholz-qwen3vl-v3.1/{8B,4B}` = identity repair, queued to run unattended.
-- PointNet++ (`tools/pointcloud/`) on Carl's Camera + LiDAR sets: `krummholz-pointnet2-v1` (val mIoU ~0.75 camera, ~0.81 lidar).
+- PointNet++ (`tools/pointcloud/`, archived at tag `archive/tools-2026-11-30`) on Carl's Camera + LiDAR sets: `krummholz-pointnet2-v1` (val mIoU ~0.75 camera, ~0.81 lidar).
 - Judge = OLMo 3 7B with one yes/no line per flag; deterministic number and name checks override it
   (`tools/vl/teacher.py` `ungrounded`). Hallucination target: at most 2 percent wrong among unsearched answers;
   `tools/vl/calibrate.py report` picks the certainty threshold (>= 0.95) that meets it.

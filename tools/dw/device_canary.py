@@ -88,7 +88,7 @@ def sha256_file(path):
 
 
 def chat(server, messages, max_tokens, timeout, post=None, thinking=False):
-    # Thinking off matches tools/training/eval_gguf.py; with it on, the 4B can spend the whole budget thinking
+    # Thinking off matches the v1 GGUF eval (tag archive/tools-2026-11-30); with it on, the 4B can spend the whole budget thinking
     body = {"messages": messages, "temperature": 0, "seed": 42, "max_tokens": max_tokens, "stream": False,
             "chat_template_kwargs": {"enable_thinking": thinking}}
     if post:
@@ -167,7 +167,7 @@ def main(argv=None):
     ap.add_argument("--out", required=True)
     ap.add_argument("--max-tokens", type=int, default=384)
     ap.add_argument("--limit", type=int, help="first N items only, for a quick smoke run")
-    ap.add_argument("--thinking", action="store_true", help="allow hidden reasoning (off by default, as in eval_gguf.py)")
+    ap.add_argument("--thinking", action="store_true", help="allow hidden reasoning (off by default, as in the v1 GGUF eval)")
     a = ap.parse_args(argv)
     suite = json.loads(Path(a.suite).read_text(encoding="utf-8"))
     out = Path(a.out)

@@ -17,8 +17,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-import calibrate, pass4, sovereignty, teacher  # noqa: E402
-from krummholz_llm import calculate  # noqa: E402
+import calibrate, pass4, teacher  # noqa: E402
+from krummholz_llm import calculate, sovereignty  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 WEEKDAYS = pass4.WEEKDAYS

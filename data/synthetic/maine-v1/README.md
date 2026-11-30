@@ -13,7 +13,7 @@ All businesses, people, records and rules are fictional.
 
 ## Provenance
 
-- Generated 2026-10-26 by Krummholz AI LLC with `tools/training/generate_synthetic.py`,
+- Generated 2026-10-26 by Krummholz AI LLC with [`tools/training/generate_synthetic.py`](https://github.com/hayvenmjackson/krummholz-llms-alpha/tree/archive/tools-2026-11-30/tools/training/generate_synthetic.py) (archived),
   drafting with an open-weight model served through Ollama. The exact model name,
   license, temperature, seed and prompt hash are in the run's
   `synthetic_maine.provenance.json`; copy that file here before external release.

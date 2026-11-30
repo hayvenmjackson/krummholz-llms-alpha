@@ -177,7 +177,9 @@ def verify(item, passage, probe_grams):
         return "number"
     if unsupported_names(a, p, q):
         return "name"
-    import sovereignty
+    if str(probes.ROOT) not in sys.path:
+        sys.path.insert(0, str(probes.ROOT))
+    from krummholz_llm import sovereignty
     if sovereignty.check(a):
         return "sovereignty"
     g = trigrams(q)
