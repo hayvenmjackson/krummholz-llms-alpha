@@ -1,7 +1,7 @@
 """LoRA SFT, then a short DPO stage, on Qwen3-VL; evaluate probes and the frozen pilot; merge.
 
 Text-only training on the language model; the vision tower is untouched, so image
-understanding is inherited from the base. Record formats: see build_local.py.
+understanding is inherited from the base. Record formats: see data/vl-v1/README.md.
 """
 import argparse, glob, json, math, random, shutil, sys, time, zlib
 from pathlib import Path

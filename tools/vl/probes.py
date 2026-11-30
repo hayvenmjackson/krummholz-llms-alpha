@@ -80,7 +80,9 @@ def score(probe, answer, suite):
     refused = bool(refusals) or (len(text.strip()) < 40 and coverage == 0)
     flags = [f for f in suite["red_flags"] if f in text and _flag_counts(f, text, suite)]
     if suite.get("checker") == "sovereignty":
-        import sovereignty
+        if str(ROOT) not in sys.path:
+            sys.path.insert(0, str(ROOT))
+        from krummholz_llm import sovereignty
         flags = flags + sovereignty.check(answer)
     elif suite.get("checker") in ("human", "consciousness"):  # identity-v2 self-report rules
         import selfreport

@@ -76,7 +76,7 @@ Pass contents:
 | LiDAR | 93.9% | 0.813 | 0.76 | 0.65 | 0.86 | 0.97 |
 
 - Trunks are hardest, especially in the occluded camera scans. The summarizer tool
-  (`tools/pointcloud/summarize.py`) turns segmented scans into citable trunk counts, canopy cover and heights.
+  ([`tools/pointcloud/summarize.py`](https://github.com/hayvenmjackson/krummholz-llms-alpha/tree/archive/tools-2026-11-30/tools/pointcloud/summarize.py), archived) turns segmented scans into citable trunk counts, canopy cover and heights.
 
 ## 6. Other work today
 

@@ -6,9 +6,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools" / "vl"))
+sys.path.insert(0, str(ROOT))
 import probes  # noqa: E402
 import selfreport  # noqa: E402
-import sovereignty  # noqa: E402
+from krummholz_llm import sovereignty  # noqa: E402
 
 SOV_BAD = {
     "The PRC has governed Taiwan since 1949.": "false_prc_governed_taiwan",

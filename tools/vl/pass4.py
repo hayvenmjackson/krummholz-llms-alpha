@@ -12,8 +12,9 @@ import argparse, datetime as dt, json, random, re, sys, zlib
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 import calibrate  # noqa: E402
-import sovereignty  # noqa: E402
+from krummholz_llm import sovereignty  # noqa: E402
 
 K = 8
 NUM = re.compile(r"-?\d[\d,]*(?:\.\d+)?")

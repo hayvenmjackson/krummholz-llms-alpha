@@ -25,7 +25,7 @@ MODELS = {
     "atlantic-27b-v6-GGUF": ("atlantic-27b-v6", ["atlantic-27b"]),
     "core-35b-a3b-v6.3-GGUF": ("core-35b-a3b-v6.3", ["core-35b-a3b-fix3", "core-35b-a3b"]),
 }
-# v7: Atlantic Lite after RLAIF round 1 (tools/v7/job_rlaif.sh). The weights come from the RLAIF folder; the base license
+# v7: Atlantic Lite after RLAIF round 1 (tools/v7/job_rlaif.sh, tag archive/tools-2026-11-30). The weights come from the RLAIF folder; the base license
 # and the vision projector (which neither v7 training nor RLAIF touched) come from the v7 training run it continued.
 V7 = V6.parent / "krummholz-v7"
 MODELS_V7 = {
