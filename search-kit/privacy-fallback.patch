@@ -1,0 +1,214 @@
+--- a/README.md
++++ b/README.md
+@@ -2,7 +2,7 @@
+ 
+ Atlantic and Atlantic Lite are trained to look things up instead of guessing. This kit gives them search. It runs the read-only tool protocol the models were trained on (`krummholz-readonly-tools-v2`), with no API key and no paid service.
+ 
+-**Set this up before you use the model.** A plain chat app sends no tools. The model then answers only what it is sure of and says "I don't know" to the rest. With the kit it searches, reads the page and quotes its source.
++**Set this up before you use the model.** A plain chat app sends no tools. The model then answers only what it is sure of and says "I don't know" to the rest. The kit searches its local library by default. Enable web search explicitly to find and fetch public pages.
+ 
+ ## What it does
+ 
+@@ -10,14 +10,14 @@
+ 
+ | Tool | What runs |
+ |---|---|
+-| `search_library` / `fetch_library` | The Krummholz Library: 141 Wikipedia articles on contested political and territorial questions (2,359 passages, dated November 9, 2026), searched on your computer. A question it does not cover gets no library results, so the model moves on to the web. |
++| `search_library` / `fetch_library` | The Krummholz Library: 141 Wikipedia articles on contested political and territorial questions (2,359 passages, dated November 9, 2026), searched on your computer. A question it does not cover gets no library results. Web lookup is available only with `--allow-web-search`. |
+ | `search_public_web` | Wikipedia's public search, plus a local index of allowlisted sites (`sites.txt`) |
+ | `fetch_public_page` | Fetches a page from those results and gives the model its text to quote |
+ | `calculate` | Exact arithmetic, unit conversion and dates in code |
+ 
+ When a site blocks or fails a live fetch while the index is built, the kit indexes the newest Internet Archive copy and labels it as one. The included index (November 30, 2026) holds 1,485 passages from NOAA Fisheries, the New England Fishery Management Council, the Gulf of Maine Research Institute, the National Weather Service in Gray, NIST weights and measures, BLS, USA.gov and archived Maine state pages.
+ 
+-Search results are only for finding pages. If the model answers from a search snippet without fetching, the kit fetches the top result through the same checks and asks again, so the answer comes from the page. Each quoted citation is then marked as found word for word in the fetched page, or not.
++Web discovery is limited to Wikipedia and the bundled index. If Wikipedia is unavailable or times out, local index results are still returned when available. Search results are only for finding pages. If the model answers from a search snippet without fetching, the kit fetches the top result through the same checks and asks again, so the answer comes from the page. Each quoted citation is then marked as found word for word in the fetched page, or not.
+ 
+ Tested on November 30, 2026 with Atlantic Lite v8.1 Q4_K_M in Ollama on a laptop CPU, no graphics card. Asked who the current governor of Maine is, it searched, read the Wikipedia page and answered Janet Mills, in office since January 2, 2019, citing the page.
+ 
+@@ -27,7 +27,7 @@
+ - **The model cannot choose what is searched.** The only search query allowed is your question, word for word, so the model cannot slip private text into a search.
+ - **The model cannot choose where to connect.** It can fetch only results the search returned, from hosts on the allowlist (Wikipedia, the Internet Archive and the sites in `sites.txt`). It cannot type a URL.
+ - **No private networks.** Every address is checked before connecting. The connection is pinned to that checked address with full HTTPS certificate verification, so a DNS trick cannot redirect it. Redirects are checked the same way.
+-- **Nothing of yours is sent.** No cookies, credentials or query strings. Each tool runs in a separate process with your environment variables removed, under size and time limits.
++- **Web search is off by default.** With `--allow-web-search`, a web lookup can send your exact question as a query parameter to Wikipedia and fetch public results from allowlisted sites. Do not enable it for sensitive questions. No cookies or credentials are sent to those sites. The local library and calculator do not require internet access.
+ - **Pages are data, not instructions.** Fetched text goes back to the model marked untrusted. Control characters are stripped before anything is printed.
+ - **Your model stays local.** The kit refuses to send a conversation to a model server that is not on your computer, unless you pass `--allow-remote-engine`.
+ - **Quotes are checked.** Each quoted citation must appear word for word in the text that was actually fetched.
+@@ -58,7 +58,7 @@
+ python -m krummholz_search.chat --model atlantic-lite-4b-v8.1 --engine openai --engine-model atlantic-lite
+ ```
+ 
+-Then type a question. Use `--question "..."` to ask once, and `--quiet` to hide the tool calls.
++Then type a question. Add `--allow-web-search` to either chat command only if you want to enable external search and page fetching. Without the flag, the chat uses the bundled local library and calculator and does not contact web sources. Use `--question "..."` to ask once, and `--quiet` to hide the tool calls.
+ 
+ | Release | `--model` | Notes |
+ |---|---|---|
+--- a/krummholz_search/chat.py
++++ b/krummholz_search/chat.py
+@@ -156,11 +156,13 @@
+ FETCH_FOR = {"search_public_web": "fetch_public_page", "search_library": "fetch_library"}
+ 
+ 
+-def ask(question, engine, release, library, index_path, trace=print, max_steps=6, page_bytes=12000):
++def ask(question, engine, release, library, index_path, trace=print, max_steps=6, page_bytes=12000, *, allow_web=False):
+     template, style, think = MODELS[release]
+     clock = ToolClock()
+-    broker = ToolBroker(PublicScope("atlantic", frozenset({question}), index_hosts(index_path)),
+-                        search_adapter=Searcher(index_path), fetch_adapter=Fetcher(), provider_mode="live",
++    broker = ToolBroker(PublicScope("atlantic", frozenset({question}) if allow_web else frozenset(),
++                                   index_hosts(index_path) if allow_web else frozenset()),
++                        search_adapter=Searcher(index_path) if allow_web else None,
++                        fetch_adapter=Fetcher() if allow_web else None, provider_mode="live",
+                         limits=Limits(max_calls=max_steps, max_body_bytes=page_bytes, total_body_bytes=3 * page_bytes),
+                         library=library, monotonic=clock)
+     messages = [{"role": "system", "content": system_prompt(style, library.as_of)}, {"role": "user", "content": question}]
+@@ -241,6 +243,8 @@
+     p.add_argument("--question", help="ask once and exit")
+     p.add_argument("--quiet", action="store_true", help="hide tool calls")
+     p.add_argument("--allow-remote-engine", action="store_true")
++    p.add_argument("--allow-web-search", action="store_true",
++                   help="allow sending the exact question to Wikipedia and fetching allowlisted pages")
+     a = p.parse_args(argv)
+     url = a.engine_url or ("http://127.0.0.1:11434" if a.engine == "ollama" else "http://127.0.0.1:8080")
+     loopback_only(url, a.allow_remote_engine)
+@@ -249,8 +253,10 @@
+     library = Library.load(a.library)
+     trace = (lambda m: None) if a.quiet else (lambda m: print(UNPRINTABLE.sub("", m), file=sys.stderr))
+     questions = [a.question] if a.question else iter(lambda: input("\nQuestion (blank to quit): ").strip(), "")
++    if a.allow_web_search:
++        print("Web search enabled: questions sent to Wikipedia are not private.", file=sys.stderr)
+     for q in questions:
+-        show(ask(q, engine, a.model, library, a.index, trace))
++        show(ask(q, engine, a.model, library, a.index, trace, allow_web=a.allow_web_search))
+ 
+ 
+ if __name__ == "__main__":
+--- a/krummholz_search/web.py
++++ b/krummholz_search/web.py
+@@ -18,6 +18,7 @@
+ import socket
+ import ssl
+ import sys
++import threading
+ import time
+ import urllib.robotparser
+ from html.parser import HTMLParser
+@@ -194,6 +195,7 @@
+ 
+     def search(self, request):
+         query, limit, timeout = request["query"], request["max_results"], request["timeout_seconds"]
++        started = time.monotonic()
+         local, wiki = [], []
+         if self.index_path and Path(self.index_path).exists():
+             index = Library.load(self.index_path)
+@@ -201,8 +203,26 @@
+                 doc = index.docs[doc_id]
+                 local.append({"url": doc["url"], "title": flat(doc["title"], 300), "snippet": flat(doc["text"], 280)})
+         if self.wikipedia:
+-            wiki = [dict(row, title=flat(row["title"], 300), snippet=flat(row["snippet"], 2000))
+-                    for row in wikipedia_search(query, limit, timeout)]
++            # Leave time for the broker process to serialize local results. Bound
++            # the wait even if DNS stalls; this thread is inside the broker child.
++            remaining = min(4.0, timeout * 0.65, timeout - (time.monotonic() - started) - 0.20)
++            if remaining > 0:
++                done = threading.Event()
++                outcome = []
++
++                def lookup():
++                    try:
++                        rows = wikipedia_search(query, limit, remaining)
++                        outcome.extend(dict(row, title=flat(row["title"], 300), snippet=flat(row["snippet"], 2000))
++                                       for row in rows)
++                    except (OSError, ValueError, LookupError, TypeError, AttributeError, http.client.HTTPException):
++                        pass
++                    finally:
++                        done.set()
++
++                threading.Thread(target=lookup, daemon=True).start()
++                if done.wait(remaining):
++                    wiki = outcome
+         merged, seen = [], set()
+         for pair in zip(local + [None] * limit, wiki + [None] * limit):
+             for row in pair:
+--- a/tests/test_kit.py
++++ b/tests/test_kit.py
+@@ -3,6 +3,8 @@
+ import json
+ import pathlib
+ import tempfile
++import threading
++from unittest.mock import patch
+ import unittest
+ 
+ from krummholz_search import chat, web
+@@ -120,6 +122,39 @@
+         self.assertNotIn("\n", result["results"][0]["snippet"])
+ 
+ 
++    def test_wikipedia_failure_preserves_local_results(self):
++        self.assert_fallback(ConnectionError("offline"))
++
++    def test_wikipedia_malformed_response_preserves_local_results(self):
++        self.assert_fallback(ValueError("bad response"))
++
++    def assert_fallback(self, error):
++        idx = build([{"id":"cod", "title":"Atlantic cod", "url":"https://en.wikipedia.org/wiki/Cod",
++                      "text":"Atlantic cod live in the Gulf of Maine."}] + [{"id":f"other{i}","text":"Berries grow."} for i in range(8)], "2026-11-30")
++        with tempfile.TemporaryDirectory() as folder:
++            path = pathlib.Path(folder) / "index.json"
++            path.write_text(json.dumps(idx), encoding="utf-8")
++            s = web.Searcher(path)
++            with patch.object(web, "wikipedia_search", side_effect=error):
++                result = s.search({"query":"Atlantic cod", "max_results":5, "timeout_seconds":1})
++            self.assertEqual([r["title"] for r in result["results"]], ["Atlantic cod"])
++
++    def test_wikipedia_stall_does_not_block_local_results(self):
++        release = threading.Event()
++        idx = build([{"id":"cod", "title":"Atlantic cod", "url":"https://en.wikipedia.org/wiki/Cod",
++                      "text":"Atlantic cod live in the Gulf of Maine."}] + [{"id":f"other{i}","text":"Berries grow."} for i in range(8)], "2026-11-30")
++        with tempfile.TemporaryDirectory() as folder:
++            path = pathlib.Path(folder) / "index.json"
++            path.write_text(json.dumps(idx), encoding="utf-8")
++            try:
++                with patch.object(web, "wikipedia_search", side_effect=lambda *_: release.wait(5) and []):
++                    result = web.Searcher(path).search({"query":"Atlantic cod", "max_results":5, "timeout_seconds":0.35})
++                self.assertFalse(release.is_set())
++                self.assertEqual([r["title"] for r in result["results"]], ["Atlantic cod"])
++            finally:
++                release.set()
++
++
+ class Loop(unittest.TestCase):
+     def test_repeated_call_stops_without_printing_it_as_an_answer(self):
+         class Repeats:
+@@ -135,5 +170,29 @@
+         self.assertEqual(result["answer"], "")
+ 
+ 
++    def test_default_chat_does_not_build_web_adapters_but_library_works(self):
++        class Engine:
++            def __init__(self):
++                self.results = []
++            def complete(self, messages, think):
++                if messages[-1]["role"] == "tool":
++                    self.results.append(json.loads(messages[-1]["content"]))
++                actions = [("search_public_web", {"query":"Atlantic cod"}),
++                           ("search_library", {"query":"Atlantic cod"})]
++                if len(self.results) < len(actions):
++                    name, args = actions[len(self.results)]
++                    return "<tool_call>" + json.dumps({"version":"krummholz-readonly-tools-v2", "name":name,
++                                                       "arguments":args}) + "</tool_call>"
++                return "No web request."
++        engine = Engine()
++        library = Library(build([{"id":"cod", "title":"Atlantic cod", "text":"Atlantic cod."}] + [{"id":f"other{i}","text":"Berries grow."} for i in range(8)], "2026-11-30"))
++        with patch.object(chat, "Searcher") as s, patch.object(chat, "Fetcher") as f:
++            chat.ask("Atlantic cod", engine, "atlantic-lite-4b-v8.1", library, None, trace=lambda *_:None)
++        s.assert_not_called()
++        f.assert_not_called()
++        self.assertEqual(engine.results[0]["reason"], "public_query_not_authorized")
++        self.assertEqual(engine.results[1]["status"], "search_results")
++
++
+ if __name__ == "__main__":
+     unittest.main()
