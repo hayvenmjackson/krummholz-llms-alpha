@@ -1,0 +1,737 @@
+
+--- a/README.md	2026-11-30 17:17:10.323255256 +0000
++++ b/README.md	2026-11-30 17:27:16.330171418 +0000
+@@ -2,7 +2,7 @@
+ 
+ Atlantic and Atlantic Lite are trained to look things up instead of guessing. This kit gives them search. It runs the read-only tool protocol the models were trained on (`krummholz-readonly-tools-v2`), with no API key and no paid service.
+ 
+-**Set this up before you use the model.** A plain chat app sends no tools. The model then answers only what it is sure of and says "I don't know" to the rest. The kit searches its local library by default. Enable web search explicitly to find and fetch public pages.
++**Set this up before you use the model.** A plain chat app sends no tools. The model then answers only what it is sure of and says "I don't know" to the rest. With the kit it searches, reads the page and quotes its source. Web search is on by default; add `--no-web-search` to stay offline.
+ 
+ ## What it does
+ 
+@@ -10,14 +10,14 @@
+ 
+ | Tool | What runs |
+ |---|---|
+-| `search_library` / `fetch_library` | The Krummholz Library: 141 Wikipedia articles on contested political and territorial questions (2,359 passages, dated November 9, 2026), searched on your computer. A question it does not cover gets no library results. Web lookup is available only with `--allow-web-search`. |
+-| `search_public_web` | Wikipedia's public search, plus a local index of allowlisted sites (`sites.txt`) |
++| `search_library` / `fetch_library` | The Krummholz Library: 141 Wikipedia articles on contested political and territorial questions (2,359 passages, dated November 9, 2026), searched on your computer. A question it does not cover gets no library results, so the model moves on to the web. |
++| `search_public_web` | Wikipedia's public search, plus a local index of chosen sites (`sites.txt`). With your own Brave Search API key it also searches the whole web. |
+ | `fetch_public_page` | Fetches a page from those results and gives the model its text to quote |
+ | `calculate` | Exact arithmetic, unit conversion and dates in code |
+ 
+ When a site blocks or fails a live fetch while the index is built, the kit indexes the newest Internet Archive copy and labels it as one. The included index (November 30, 2026) holds 1,485 passages from NOAA Fisheries, the New England Fishery Management Council, the Gulf of Maine Research Institute, the National Weather Service in Gray, NIST weights and measures, BLS, USA.gov and archived Maine state pages.
+ 
+-Web discovery is limited to Wikipedia and the bundled index. If Wikipedia is unavailable or times out, local index results are still returned when available. Search results are only for finding pages. If the model answers from a search snippet without fetching, the kit fetches the top result through the same checks and asks again, so the answer comes from the page. Each quoted citation is then marked as found word for word in the fetched page, or not.
++Without a key, web discovery uses Wikipedia and the bundled index. If Wikipedia is unavailable or times out, local index results are still returned when available. Search results are only for finding pages. If the model answers from a search snippet without fetching, the kit fetches the top result through the same checks and asks again, so the answer comes from the page. Each quoted citation is then marked as found word for word in the fetched page, or not.
+ 
+ Tested on November 30, 2026 with Atlantic Lite v8.1 Q4_K_M in Ollama on a laptop CPU, no graphics card. Asked who the current governor of Maine is, it searched, read the Wikipedia page and answered Janet Mills, in office since January 2, 2019, citing the page.
+ 
+@@ -25,9 +25,10 @@
+ 
+ - **Read-only.** There are only the five tools above. No shell, files, email, purchases or accounts.
+ - **The model cannot choose what is searched.** The only search query allowed is your question, word for word, so the model cannot slip private text into a search.
+-- **The model cannot choose where to connect.** It can fetch only results the search returned, from hosts on the allowlist (Wikipedia, the Internet Archive and the sites in `sites.txt`). It cannot type a URL.
++- **The model cannot choose where to connect.** It can fetch only results the search returned. It cannot type a URL. Any public website may appear in those results, except blocked ones.
++- **Blocked sites.** The kit never fetches a host listed in `blocklist.txt` (adult sites, torrent indexes, leaked-data sites), any subdomain of one, adult top-level domains such as `.xxx`, `.onion`, or a host name containing an adult keyword (this rule is broad on purpose and can catch the rare ordinary site). The block also applies to redirects. A block list only knows the sites on it, so add your own entries; with a Brave key the kit also asks Brave for strict safe search.
+ - **No private networks.** Every address is checked before connecting. The connection is pinned to that checked address with full HTTPS certificate verification, so a DNS trick cannot redirect it. Redirects are checked the same way.
+-- **Web search is off by default.** With `--allow-web-search`, a web lookup can send your exact question as a query parameter to Wikipedia and fetch public results from allowlisted sites. Do not enable it for sensitive questions. No cookies or credentials are sent to those sites. The local library and calculator do not require internet access.
++- **Web search is on by default.** A web lookup sends your exact question, word for word, to Wikipedia (and to Brave Search if you connected it) and fetches public pages from the results. Do not ask sensitive questions with web search on: add `--no-web-search` and the kit uses only the bundled library and the calculator, with no internet access. No cookies or credentials are sent to the sites it reads.
+ - **Pages are data, not instructions.** Fetched text goes back to the model marked untrusted. Control characters are stripped before anything is printed.
+ - **Your model stays local.** The kit refuses to send a conversation to a model server that is not on your computer, unless you pass `--allow-remote-engine`.
+ - **Quotes are checked.** Each quoted citation must appear word for word in the text that was actually fetched.
+@@ -58,7 +59,7 @@
+ python -m krummholz_search.chat --model atlantic-lite-4b-v8.1 --engine openai --engine-model atlantic-lite
+ ```
+ 
+-Then type a question. Add `--allow-web-search` to either chat command only if you want to enable external search and page fetching. Without the flag, the chat uses the bundled local library and calculator and does not contact web sources. Use `--question "..."` to ask once, and `--quiet` to hide the tool calls.
++Then type a question. Web search is on. A question longer than 512 characters, or one with tabs or line breaks, cannot be used as a web query and is answered offline. Add `--no-web-search` to either chat command to stay offline; the chat then uses the bundled local library and calculator and does not contact web sources. Use `--question "..."` to ask once, and `--quiet` to hide the tool calls.
+ 
+ | Release | `--model` | Notes |
+ |---|---|---|
+@@ -69,6 +70,18 @@
+ 
+ The kit builds each prompt with the model's own chat template and the system prompt it was trained with (`prompts/`, `krummholz_search/chat.py`). Thinking is off for v8 and on for v0.9, as in training.
+ 
++## Search the whole web with your own provider
++
++The kit needs no key: out of the box it finds pages through Wikipedia and the bundled site index. To search the whole web, connect a search provider. Brave Search is built in. Get an API key from Brave, save it in a file and pass the file:
++
++```
++python -m krummholz_search.chat --model atlantic-lite-4b-v8.1 --engine-model atlantic-lite --brave-key-file brave-key.txt
++```
++
++You can set the `BRAVE_SEARCH_API_KEY` environment variable instead. The key is sent only to Brave, in its own header, never in a URL and never to the model. Results that carry a query string, do not use HTTPS or are on the block list are dropped before the model sees them.
++
++Other providers (DuckDuckGo, a company search service) plug in the same way: a search adapter is one class with a `search(request)` method that returns `{"results": [{"url", "title", "snippet"}]}`. See `Searcher` in `krummholz_search/web.py`.
++
+ ## Your own site index
+ 
+ Edit `sites.txt` (one https URL per line), then rebuild:
+@@ -83,7 +96,8 @@
+ 
+ | Path | What it is |
+ |---|---|
+-| `krummholz_search/broker.py` | The read-only tool broker: validation, allowlists, address checks, budgets |
++| `krummholz_search/broker.py` | The read-only tool broker: validation, the block list, address checks, budgets |
++| `blocklist.txt` | Hosts that are never fetched; add your own |
+ | `krummholz_search/web.py` | Free search and fetch adapters, and the site index builder |
+ | `krummholz_search/chat.py` | The question loop: prompt, model call, tool call, answer with sources |
+ | `krummholz_search/calculate.py`, `library.py` | The calculator and the library search |
+
+--- a/blocklist.txt	1970-01-01 00:00:00.000000000 +0000
++++ b/blocklist.txt	2026-11-30 17:27:16.330675277 +0000
+@@ -0,0 +1,47 @@
++# Hosts the search kit never fetches, one per line. Subdomains are blocked too.
++# The kit also blocks adult top-level domains (.xxx, .adult, .porn, .sex, .sexy), .onion, and any host name
++# containing "porn", "xxx" or "hentai". This list catches well-known sites only; it cannot know every site.
++# Add your own entries below. With a Brave Search key the kit also asks Brave for strict safe search.
++
++# Adult content
++pornhub.com
++xvideos.com
++xnxx.com
++xhamster.com
++redtube.com
++youporn.com
++spankbang.com
++eporner.com
++tube8.com
++youjizz.com
++beeg.com
++motherless.com
++onlyfans.com
++fansly.com
++chaturbate.com
++stripchat.com
++bongacams.com
++livejasmin.com
++cam4.com
++myfreecams.com
++brazzers.com
++nhentai.net
++e-hentai.org
++rule34.paheal.net
++literotica.com
++
++# Torrent indexes for pirated films, games and software
++thepiratebay.org
++1337x.to
++rarbg.to
++yts.mx
++eztv.re
++torrentgalaxy.to
++limetorrents.lol
++fitgirl-repacks.site
++z-lib.org
++
++# Leaked personal data, doxxing and stolen-credential markets
++doxbin.com
++doxbin.org
++breachforums.st
+
+--- a/krummholz_search/broker.py	2026-11-30 17:17:10.988395789 +0000
++++ b/krummholz_search/broker.py	2026-11-30 17:26:44.994849156 +0000
+@@ -112,6 +112,10 @@
+     require_fresh_retrieval: bool = False
+     max_retrieval_age_seconds: float = 300
+     allowed_url_query_parameters: frozenset[str] = frozenset()
++    # open_web: any public HTTPS host may be fetched unless it is blocked. The model still cannot type a URL;
++    # it can only fetch what a search returned. blocked_hosts always wins, also over allowed_hosts and on redirects.
++    open_web: bool = False
++    blocked_hosts: frozenset[str] = frozenset()
+ 
+ 
+ @dataclass(frozen=True)
+@@ -189,6 +193,43 @@
+                 process.close()
+ 
+ 
++BLOCKED_TLDS = frozenset({"xxx", "adult", "porn", "sex", "sexy", "onion"})
++BLOCKED_WORDS = ("porn", "xxx", "hentai")
++PRIVATE_SUFFIXES = (".localhost", ".local", ".internal", ".lan", ".home")
++LABEL = re.compile(r"[a-z0-9]([a-z0-9-]*[a-z0-9])?")
++ARCHIVED = re.compile(r"/web/[^/]+/(?:https?:/{1,2})?([^/:?#]+)")
++
++
++def public_name(host):
++    """A registered-looking DNS name: at least two well-formed labels and a top-level label that starts with a
++    letter. This rejects bare IP addresses in every spelling (8.8.8.8, 2130706433, 127.0.0.0x1), single-label
++    names, trailing dots and private suffixes. Open-web fetches are limited to such names."""
++    labels = host.split(".")
++    return (len(labels) >= 2 and all(LABEL.fullmatch(label) for label in labels) and labels[-1][0].isalpha()
++            and host != "localhost" and not host.endswith(PRIVATE_SUFFIXES))
++
++
++def blocked_host(host, blocked):
++    """True for a host on the block list (or any subdomain of one), an adult top-level domain, or an adult keyword
++    anywhere in the name. The keyword rule is deliberately broad: it also stops the rare ordinary site whose
++    name happens to contain one (a town named Pornichet), which is the lesser error for a block list."""
++    host = host.lower().rstrip(".")
++    labels = host.split(".")
++    if labels[-1] in BLOCKED_TLDS:
++        return True
++    if any(word in host for word in BLOCKED_WORDS):
++        return True
++    return any(".".join(labels[i:]) in blocked for i in range(len(labels)))
++
++
++def blocked_url(host, path, blocked):
++    """The host itself, or the site inside an Internet Archive capture (web.archive.org/web/<stamp>/<site>/...)."""
++    if blocked_host(host, blocked):
++        return True
++    inner = ARCHIVED.match(path or "") if host == "web.archive.org" else None
++    return bool(inner and blocked_host(unquote(inner.group(1)), blocked))
++
++
+ class ToolBroker:
+     def __init__(self, scope, *, search_adapter=None, fetch_adapter=None, provider_mode="fixture",
+                  limits=Limits(), runner=None, monotonic=time.monotonic, utc_now=None, library=None):
+@@ -198,6 +239,11 @@
+         if (type(scope.allowed_queries) is not frozenset or type(scope.allowed_hosts) is not frozenset
+                 or type(scope.allowed_url_query_parameters) is not frozenset):
+             raise BrokerError("immutable_host_scope_required")
++        if type(scope.open_web) is not bool or type(scope.blocked_hosts) is not frozenset or len(scope.blocked_hosts) > 20000:
++            raise BrokerError("invalid_host_scope")
++        for host in scope.blocked_hosts:
++            if type(host) is not str or host != host.lower() or not re.fullmatch(r"[a-z0-9.-]+", host):
++                raise BrokerError("invalid_host_blocklist")
+         if type(scope.require_fresh_retrieval) is not bool or type(scope.max_retrieval_age_seconds) not in (int, float):
+             raise BrokerError("invalid_freshness_scope")
+         if not math.isfinite(scope.max_retrieval_age_seconds) or not 0 < scope.max_retrieval_age_seconds <= 86400:
+@@ -236,7 +282,11 @@
+             parsed = urlsplit(value)
+             host = parsed.hostname
+             if (parsed.scheme != "https" or not host or parsed.username is not None or parsed.password is not None
+-                    or parsed.port not in (None, 443) or parsed.fragment or host not in self.scope.allowed_hosts):
++                    or parsed.port not in (None, 443) or parsed.fragment):
++                raise BrokerError("url_outside_public_scope")
++            if blocked_url(host, parsed.path, self.scope.blocked_hosts):
++                raise BrokerError("blocked_host")
++            if host not in self.scope.allowed_hosts and not (self.scope.open_web and public_name(host)):
+                 raise BrokerError("url_outside_public_scope")
+             if host == "localhost" or host.endswith((".localhost", ".local", ".internal", ".lan", ".home")):
+                 raise BrokerError("private_network_target")
+
+--- a/krummholz_search/chat.py	2026-11-30 17:17:11.430432883 +0000
++++ b/krummholz_search/chat.py	2026-11-30 17:26:06.904265020 +0000
+@@ -9,6 +9,7 @@
+ import argparse
+ import ipaddress
+ import json
++import os
+ import re
+ import sys
+ import time
+@@ -19,9 +20,9 @@
+ from jinja2.ext import Extension
+ from jinja2.sandbox import ImmutableSandboxedEnvironment
+ 
+-from .broker import VERSION_V2, Limits, PublicScope, ToolBroker
++from .broker import VERSION_V2, BrokerError, Limits, PublicScope, ToolBroker, text as broker_text
+ from .library import Library
+-from .web import Fetcher, Searcher, index_hosts
++from .web import Fetcher, Searcher, index_hosts, load_blocklist
+ 
+ KIT = Path(__file__).resolve().parents[1]
+ HERE = Path(__file__).resolve().parent
+@@ -156,14 +157,23 @@
+ FETCH_FOR = {"search_public_web": "fetch_public_page", "search_library": "fetch_library"}
+ 
+ 
+-def ask(question, engine, release, library, index_path, trace=print, max_steps=6, page_bytes=12000, *, allow_web=False):
++def ask(question, engine, release, library, index_path, trace=print, max_steps=6, page_bytes=12000, *, allow_web=True,
++        blocked=frozenset(), brave_key=None):
+     template, style, think = MODELS[release]
+     clock = ToolClock()
++    limits = Limits(max_calls=max_steps, max_body_bytes=page_bytes, total_body_bytes=3 * page_bytes)
++    if allow_web:
++        try:  # the only web query allowed is the question itself, so it has to be a valid query
++            broker_text(question, limits.max_query_chars)
++        except BrokerError:
++            allow_web = False
++            trace("  (this question is too long or has tabs or line breaks to use as a web query: answering offline)")
+     broker = ToolBroker(PublicScope("atlantic", frozenset({question}) if allow_web else frozenset(),
+-                                   index_hosts(index_path) if allow_web else frozenset()),
+-                        search_adapter=Searcher(index_path) if allow_web else None,
++                                   index_hosts(index_path) if allow_web else frozenset(),
++                                   open_web=allow_web, blocked_hosts=blocked),
++                        search_adapter=Searcher(index_path, brave_key=brave_key, blocked=blocked) if allow_web else None,
+                         fetch_adapter=Fetcher() if allow_web else None, provider_mode="live",
+-                        limits=Limits(max_calls=max_steps, max_body_bytes=page_bytes, total_body_bytes=3 * page_bytes),
++                        limits=limits,
+                         library=library, monotonic=clock)
+     messages = [{"role": "system", "content": system_prompt(style, library.as_of)}, {"role": "user", "content": question}]
+     reply, top, fetched, made = "", None, False, set()
+@@ -243,8 +253,12 @@
+     p.add_argument("--question", help="ask once and exit")
+     p.add_argument("--quiet", action="store_true", help="hide tool calls")
+     p.add_argument("--allow-remote-engine", action="store_true")
+-    p.add_argument("--allow-web-search", action="store_true",
+-                   help="allow sending the exact question to Wikipedia and fetching allowlisted pages")
++    p.add_argument("--no-web-search", action="store_true",
++                   help="stay offline: use only the bundled library and the calculator")
++    p.add_argument("--allow-web-search", action="store_true", help=argparse.SUPPRESS)  # web search is the default now
++    p.add_argument("--blocklist", default=str(KIT / "blocklist.txt"), help="hosts that are never fetched, one per line")
++    p.add_argument("--brave-key-file", default=None,
++                   help="file holding your Brave Search API key, to search the whole web (or set BRAVE_SEARCH_API_KEY)")
+     a = p.parse_args(argv)
+     url = a.engine_url or ("http://127.0.0.1:11434" if a.engine == "ollama" else "http://127.0.0.1:8080")
+     loopback_only(url, a.allow_remote_engine)
+@@ -253,10 +267,30 @@
+     library = Library.load(a.library)
+     trace = (lambda m: None) if a.quiet else (lambda m: print(UNPRINTABLE.sub("", m), file=sys.stderr))
+     questions = [a.question] if a.question else iter(lambda: input("\nQuestion (blank to quit): ").strip(), "")
+-    if a.allow_web_search:
+-        print("Web search enabled: questions sent to Wikipedia are not private.", file=sys.stderr)
++    web = not a.no_web_search
++    brave_key, blocked = None, frozenset()
++    if web:
++        if a.brave_key_file:
++            try:
++                raw = Path(a.brave_key_file).read_bytes()
++                if raw[:2] in (b"\xff\xfe", b"\xfe\xff"):
++                    raw = raw.decode("utf-16").encode("utf-8")
++                brave_key = raw.decode("utf-8-sig").strip() or None
++            except (OSError, UnicodeError):
++                raise SystemExit(f"Could not read the Brave key file {a.brave_key_file}. Save the key as plain text.") from None
++        else:
++            brave_key = os.environ.get("BRAVE_SEARCH_API_KEY", "").strip() or None
++        if brave_key and not re.fullmatch(r"[A-Za-z0-9_-]{8,200}", brave_key):
++            raise SystemExit("The Brave Search API key does not look right (letters, digits, - and _ only).")
++        try:
++            blocked = load_blocklist(a.blocklist, warn=lambda m: print("Warning: " + m, file=sys.stderr))
++        except (OSError, UnicodeError):
++            raise SystemExit(f"Could not read the block list {a.blocklist}. Web search will not start without it; "
++                             "restore blocklist.txt or add --no-web-search.") from None
++        print("Web search is on: your exact question is sent to Wikipedia" + (" and Brave Search" if brave_key else "")
++              + " to find pages. Use --no-web-search to stay offline.", file=sys.stderr)
+     for q in questions:
+-        show(ask(q, engine, a.model, library, a.index, trace, allow_web=a.allow_web_search))
++        show(ask(q, engine, a.model, library, a.index, trace, allow_web=web, blocked=blocked, brave_key=brave_key))
+ 
+ 
+ if __name__ == "__main__":
+
+--- a/krummholz_search/web.py	2026-11-30 17:17:11.873509175 +0000
++++ b/krummholz_search/web.py	2026-11-30 17:26:06.902969147 +0000
+@@ -1,13 +1,15 @@
+-"""Free web search for the Krummholz read-only tools. No API key, no paid service.
++"""Free web search for the Krummholz read-only tools. No API key and no paid service are needed.
+ 
+ Discovery comes from two keyless sources:
+-- a local index of allowlisted sites, built by `python -m krummholz_search.web build-index` (BM25 through library.py),
++- a local index of chosen sites, built by `python -m krummholz_search.web build-index` (BM25 through library.py),
+   with an Internet Archive copy indexed when a site blocks or fails a live fetch;
+ - Wikipedia's public search API.
++A third, optional source searches the whole web: the Brave Search API, used only when you supply your own key.
+ 
+-Evidence never comes from the index. The model must fetch the page, and every fetch goes through broker.py checks:
+-HTTPS only, allowlisted hosts, public IP addresses only, a connection pinned to the checked address, certificate
+-verification, no cookies, no credentials, no query strings, size and time limits.
++Evidence never comes from the index or a snippet. The model must fetch the page, and every fetch goes through
++broker.py checks: HTTPS only, public IP addresses only, a connection pinned to the checked address, certificate
++verification, no cookies, no credentials, no query strings, size and time limits. Any public host may be fetched
++except those on the block list (blocklist.txt, adult top-level domains and adult keywords).
+ """
+ import datetime as dt
+ import html
+@@ -23,12 +25,14 @@
+ import urllib.robotparser
+ from html.parser import HTMLParser
+ from pathlib import Path
+-from urllib.parse import quote, urldefrag, urljoin, urlsplit
++from urllib.parse import quote, unquote, urldefrag, urljoin, urlsplit
+ 
++from .broker import blocked_url, public_name
+ from .library import Library, build as build_library
+ 
+ USER_AGENT = "KrummholzSearch/1.0 (+https://krummholz.ai/contact/)"
+ WIKIPEDIA = "en.wikipedia.org"
++BRAVE = "api.search.brave.com"
+ ARCHIVE = "web.archive.org"
+ MAX_RAW_BYTES = 3 * 1024 * 1024
+ TEXT_TYPES = {"text/html", "text/plain", "application/json"}
+@@ -69,8 +73,9 @@
+         self.sock = self._context.wrap_socket(raw, server_hostname=self.host)
+ 
+ 
+-def https_get(url, *, addresses=None, timeout=10.0, max_bytes=MAX_RAW_BYTES):
+-    """One GET, no redirects followed, no cookies or credentials sent. Returns (status, location, media_type, body)."""
++def https_get(url, *, addresses=None, timeout=10.0, max_bytes=MAX_RAW_BYTES, headers=None):
++    """One GET, no redirects followed, no cookies sent. Returns (status, location, media_type, body).
++    `headers` is only for a search provider's own API key; page fetches never pass it."""
+     parts = urlsplit(url)
+     if parts.scheme != "https" or not parts.hostname or parts.username or parts.password or parts.port not in (None, 443):
+         raise ValueError("https_url_required")
+@@ -88,7 +93,7 @@
+             path = parts.path or "/"
+             connection.request("GET", path + (("?" + parts.query) if parts.query else ""), headers={
+                 "User-Agent": USER_AGENT, "Accept": "text/html,text/plain;q=0.9,application/json;q=0.8",
+-                "Accept-Encoding": "identity", "Connection": "close"})
++                "Accept-Encoding": "identity", "Connection": "close", **(headers or {})})
+             response = connection.getresponse()
+             media_type = (response.getheader("Content-Type") or "").split(";")[0].strip().lower()
+             charset = re.search(r"charset=([\w.-]+)", response.getheader("Content-Type") or "", re.I)
+@@ -187,47 +192,112 @@
+     return " ".join("".join(" " if ord(ch) < 32 or ord(ch) == 127 else ch for ch in text or "").split())[:limit]
+ 
+ 
++def load_blocklist(path, warn=None):
++    """Hosts from blocklist.txt: one per line, '#' starts a comment. Subdomains are blocked too. A pasted address
++    (https://site.example/page, *.site.example, Site.Example.) is reduced to its host. A line that still is not
++    a host name is reported through `warn`, so an entry never fails silently."""
++    hosts = set()
++    for number, line in enumerate(Path(path).read_text(encoding="utf-8-sig").splitlines(), 1):
++        entry = line.split("#", 1)[0].strip().lower()
++        if not entry:
++            continue
++        host = re.sub(r"^[a-z][a-z0-9+.-]*://", "", entry).split("/", 1)[0].split(":", 1)[0]
++        host = re.sub(r"^(\*\.)+", "", host).strip(".")
++        if host and re.fullmatch(r"[a-z0-9.-]+", host) and "." in host:
++            hosts.add(host)
++        elif warn:
++            warn(f"blocklist line {number} is not a host name and was ignored: {entry[:80]}")
++    return frozenset(hosts)
++
++
++def fetchable(url, blocked=frozenset()):
++    """A search result the broker will accept on the open web: plain https to a public DNS name, default port,
++    no query string, no fragment, no login, not blocked. The broker fails a whole search on one bad row, so every
++    row from a whole-web provider is checked here first."""
++    try:
++        if not isinstance(url, str) or len(url) > 2000 or not url.isascii() or url != url.strip() or "\\" in url:
++            return False
++        parts = urlsplit(url)
++        host = parts.hostname or ""
++        return bool(parts.scheme == "https" and not parts.query and not parts.fragment and parts.username is None
++                    and parts.password is None and parts.port in (None, 443) and parts.netloc == parts.netloc.lower()
++                    and not re.search(r"[\x00-\x1f\x7f;]", unquote(url)) and public_name(host)
++                    and not blocked_url(host, parts.path, blocked))
++    except ValueError:
++        return False
++
++
++def brave_search(query, limit, timeout, key, blocked=frozenset()):
++    """The Brave Search API with your own key, strict safe search. The key goes to Brave only, in its own header."""
++    url = f"https://{BRAVE}/res/v1/web/search?count={int(limit)}&safesearch=strict&q={quote(query)}"
++    status, _, media_type, body = https_get(url, timeout=timeout, max_bytes=1024 * 1024,
++                                            headers={"X-Subscription-Token": key, "Accept": "application/json"})
++    if status != 200 or media_type != "application/json":
++        return []
++    data = json.loads(body)
++    hits = ((data.get("web") or {}).get("results") or []) if isinstance(data, dict) else []
++    rows = []
++    for hit in hits if isinstance(hits, list) else []:
++        link = hit.get("url") if isinstance(hit, dict) else None
++        if not fetchable(link, blocked):
++            continue
++        clean = lambda value, size: flat(html.unescape(re.sub(r"<[^>]+>", "", value if isinstance(value, str) else "")), size)
++        rows.append({"url": link, "title": clean(hit.get("title"), 300) or link[:300], "snippet": clean(hit.get("description"), 2000)})
++    return rows[:limit]
++
++
+ class Searcher:
+-    """Broker search adapter: the local site index first, then Wikipedia, interleaved and de-duplicated."""
++    """Broker search adapter: the local site index, Wikipedia and (with a key) Brave, interleaved and de-duplicated."""
+ 
+-    def __init__(self, index_path=None, wikipedia=True):
++    def __init__(self, index_path=None, wikipedia=True, brave_key=None, blocked=frozenset()):
+         self.index_path, self.wikipedia = (str(index_path) if index_path else None), wikipedia
++        self.brave_key, self.blocked = brave_key, blocked
+ 
+     def search(self, request):
+         query, limit, timeout = request["query"], request["max_results"], request["timeout_seconds"]
+         started = time.monotonic()
+-        local, wiki = [], []
++        local = []
+         if self.index_path and Path(self.index_path).exists():
+             index = Library.load(self.index_path)
+             for doc_id, _ in index.search(query, k=limit):
+                 doc = index.docs[doc_id]
+                 local.append({"url": doc["url"], "title": flat(doc["title"], 300), "snippet": flat(doc["text"], 280)})
++        # Each online provider runs in its own thread with its own result list, so a slow or failing provider
++        # never costs the results of another. Leave time for the broker process to serialize what arrived;
++        # these threads are inside the broker child, so the wait is bounded even if DNS stalls.
++        remaining = min(4.0, timeout * 0.65, timeout - (time.monotonic() - started) - 0.20)
++        providers = []
+         if self.wikipedia:
+-            # Leave time for the broker process to serialize local results. Bound
+-            # the wait even if DNS stalls; this thread is inside the broker child.
+-            remaining = min(4.0, timeout * 0.65, timeout - (time.monotonic() - started) - 0.20)
+-            if remaining > 0:
+-                done = threading.Event()
+-                outcome = []
++            providers.append(lambda: [dict(row, title=flat(row["title"], 300), snippet=flat(row["snippet"], 2000))
++                                      for row in wikipedia_search(query, limit, remaining)])
++        if self.brave_key:
++            providers.append(lambda: brave_search(query, limit, remaining, self.brave_key, self.blocked))
++        jobs = []
++        if remaining > 0:
++            for provider in providers:
++                done, rows = threading.Event(), []
+ 
+-                def lookup():
++                def lookup(provider=provider, done=done, rows=rows):
+                     try:
+-                        rows = wikipedia_search(query, limit, remaining)
+-                        outcome.extend(dict(row, title=flat(row["title"], 300), snippet=flat(row["snippet"], 2000))
+-                                       for row in rows)
++                        rows.extend(provider())
+                     except (OSError, ValueError, LookupError, TypeError, AttributeError, http.client.HTTPException):
+                         pass
+                     finally:
+                         done.set()
+ 
+                 threading.Thread(target=lookup, daemon=True).start()
+-                if done.wait(remaining):
+-                    wiki = outcome
++                jobs.append((done, rows))
++        deadline = time.monotonic() + max(0.0, remaining)
++        online = [list(rows) if done.wait(max(0.0, deadline - time.monotonic())) else [] for done, rows in jobs]
++        wiki = online[0] if self.wikipedia and online else []
++        brave = online[-1] if self.brave_key and online else []
+         merged, seen = [], set()
+-        for pair in zip(local + [None] * limit, wiki + [None] * limit):
+-            for row in pair:
++        for group in zip(local + [None] * limit, brave + [None] * limit, wiki + [None] * limit):
++            for row in group:
+                 if row and row["url"] not in seen and len(merged) < limit:
+-                    seen.add(row["url"]), merged.append(row)
++                    parts = urlsplit(row["url"])
++                    if not blocked_url(parts.hostname or "", parts.path, self.blocked):
++                        seen.add(row["url"]), merged.append(row)
+         return {"results": merged}
+ 
+ 
+
+--- a/tests/test_kit.py	2026-11-30 17:17:13.172972989 +0000
++++ b/tests/test_kit.py	2026-11-30 17:26:44.996402169 +0000
+@@ -170,7 +170,7 @@
+         self.assertEqual(result["answer"], "")
+ 
+ 
+-    def test_default_chat_does_not_build_web_adapters_but_library_works(self):
++    def test_no_web_search_does_not_build_web_adapters_but_library_works(self):
+         class Engine:
+             def __init__(self):
+                 self.results = []
+@@ -187,12 +187,216 @@
+         engine = Engine()
+         library = Library(build([{"id":"cod", "title":"Atlantic cod", "text":"Atlantic cod."}] + [{"id":f"other{i}","text":"Berries grow."} for i in range(8)], "2026-11-30"))
+         with patch.object(chat, "Searcher") as s, patch.object(chat, "Fetcher") as f:
+-            chat.ask("Atlantic cod", engine, "atlantic-lite-4b-v8.1", library, None, trace=lambda *_:None)
++            chat.ask("Atlantic cod", engine, "atlantic-lite-4b-v8.1", library, None, trace=lambda *_:None, allow_web=False)
+         s.assert_not_called()
+         f.assert_not_called()
+         self.assertEqual(engine.results[0]["reason"], "public_query_not_authorized")
+         self.assertEqual(engine.results[1]["status"], "search_results")
+ 
++    def test_web_search_is_on_by_default(self):
++        class Engine:
++            def complete(self, messages, think):
++                return "Plain answer."
++        library = Library(build([{"id": "a", "title": "A", "text": "Alpha text."}], "2026-11-30"))
++        with patch.object(chat, "Searcher") as s, patch.object(chat, "Fetcher") as f, patch.object(chat, "ToolBroker") as b:
++            chat.ask("Atlantic cod", Engine(), "atlantic-lite-4b-v8.1", library, None, trace=lambda *_: None,
++                     blocked=frozenset({"blocked.example"}))
++        s.assert_called_once()
++        f.assert_called_once()
++        scope = b.call_args.args[0]
++        self.assertTrue(scope.open_web)
++        self.assertEqual(scope.allowed_queries, frozenset({"Atlantic cod"}))
++        self.assertEqual(scope.blocked_hosts, frozenset({"blocked.example"}))
++
++    def test_command_line_defaults_to_web_and_can_stay_offline(self):
++        seen = []
++        common = ["--model", "atlantic-lite-4b-v8.1", "--engine-model", "m", "--question", "q", "--quiet"]
++        with patch.object(chat, "ask", side_effect=lambda *a, **k: seen.append(k) or {"answer": "", "citations": [], "certainty": None, "unfinished": True}), \
++                patch.object(chat, "show"), patch.dict("os.environ", {}, clear=False):
++            chat.os.environ.pop("BRAVE_SEARCH_API_KEY", None)
++            chat.main(common)
++            chat.main(common + ["--no-web-search"])
++            chat.main(common + ["--allow-web-search"])
++        self.assertEqual([k["allow_web"] for k in seen], [True, False, True])
++        self.assertIn("pornhub.com", seen[0]["blocked"])
++        self.assertIsNone(seen[0]["brave_key"])
++
++
++class OpenWeb(unittest.TestCase):
++    def open_broker(self, adapter, blocked=frozenset({"blocked.example"}), allowed=frozenset({"en.wikipedia.org"})):
++        scope = PublicScope("atlantic", frozenset({"q"}), allowed, open_web=True, blocked_hosts=blocked)
++        return ToolBroker(scope, search_adapter=adapter, fetch_adapter=adapter, runner=Inline())
++
++    def result_for(self, url, **kw):
++        class One(Fixture):
++            def search(self, request):
++                return {"results": [{"url": url, "title": "T", "snippet": ""}]}
++        return call(self.open_broker(One(["93.184.216.34"]), **kw), "search_public_web", query="q")
++
++    def test_any_public_host_is_accepted(self):
++        self.assertEqual(self.result_for("https://www.noaa.gov/page")["status"], "search_results")
++
++    def test_closed_scope_still_rejects_unlisted_hosts(self):
++        class One(Fixture):
++            def search(self, request):
++                return {"results": [{"url": "https://www.noaa.gov/page", "title": "T", "snippet": ""}]}
++        self.assertEqual(call(broker(One(["93.184.216.34"])), "search_public_web", query="q")["reason"], "url_outside_public_scope")
++
++    def test_blocked_hosts_are_rejected(self):
++        for url in ("https://blocked.example/a", "https://cdn.blocked.example/a", "https://site.xxx/a", "https://thing.onion/a",
++                    "https://www.bestpornsite.com/a", "https://hentaihub.net/a"):
++            self.assertEqual(self.result_for(url)["reason"], "blocked_host", url)
++
++    def test_block_list_wins_over_the_allow_list(self):
++        r = self.result_for("https://en.wikipedia.org/wiki/X", blocked=frozenset({"wikipedia.org"}))
++        self.assertEqual(r["reason"], "blocked_host")
++
++    def test_ip_addresses_and_local_names_are_never_open_web(self):
++        for url in ("https://93.184.216.34/a", "https://10.0.0.1/a", "https://localhost/a", "https://intranet/a",
++                    "https://router.lan/a", "https://[::1]/a", "https://2130706433/a"):
++            self.assertIn(self.result_for(url)["reason"], ("url_outside_public_scope", "private_network_target", "blocked_host", "invalid_public_url"), url)
++
++    def test_private_dns_answers_are_still_refused(self):
++        b = self.open_broker(type("W", (Fixture,), {"search": lambda self, r: {"results": [{"url": "https://rebind.example.org/a", "title": "T", "snippet": ""}]}})(["10.0.0.5"]))
++        found = call(b, "search_public_web", query="q")
++        self.assertEqual(call(b, "fetch_public_page", result_id=found["results"][0]["result_id"])["reason"], "private_or_invalid_dns_answer")
++
++    def test_redirect_to_a_blocked_host_is_refused(self):
++        adapter = type("W", (Fixture,), {"search": lambda self, r: {"results": [{"url": "https://fine.example.org/a", "title": "T", "snippet": ""}]}})(
++            ["93.184.216.34"], status=302, location="https://blocked.example/landing")
++        b = self.open_broker(adapter)
++        found = call(b, "search_public_web", query="q")
++        self.assertEqual(call(b, "fetch_public_page", result_id=found["results"][0]["result_id"])["reason"], "blocked_host")
++
++    def test_query_strings_are_still_refused(self):
++        self.assertEqual(self.result_for("https://www.noaa.gov/page?token=1")["reason"], "url_query_parameters_not_authorized")
++
++    def test_block_list_file_and_result_filter(self):
++        with tempfile.TemporaryDirectory() as folder:
++            path = pathlib.Path(folder) / "blocklist.txt"
++            path.write_text("# comment\nExample.com  # note\n.sub.example.org\nnot a host!\n\n", encoding="utf-8")
++            self.assertEqual(web.load_blocklist(path), frozenset({"example.com", "sub.example.org"}))
++            notes = []
++            path.write_text("https://BadSite.example/page\n*.bad2.example\nbad3.example.\nbad4.example:443/x\nnot a host!\nsingleword\n", encoding="utf-8")
++            self.assertEqual(web.load_blocklist(path, warn=notes.append),
++                             frozenset({"badsite.example", "bad2.example", "bad3.example", "bad4.example"}))
++            self.assertEqual(len(notes), 2)
++        with self.assertRaises(OSError):
++            web.load_blocklist(pathlib.Path("/nonexistent/blocklist.txt"))
++        self.assertTrue(web.fetchable("https://www.noaa.gov/a/b"))
++        self.assertFalse(web.fetchable("https://blocked.example/a", frozenset({"blocked.example"})))
++        for bad in (5, None, "https://93.184.216.34/a", "https://127.0.0.0x1/a", "https://intranet/a", "https://printer.local/a",
++                    "https://example.com./a", "https://-.com/a", "https://.example.com/a", "https://WWW.NOAA.GOV/a",
++                    "https://web.archive.org/web/2020/https://pornhub.com/", "http://www.noaa.gov/a", "https://www.noaa.gov/a?x=1", "https://www.noaa.gov/a#f", "https://u:p@www.noaa.gov/a",
++                    "https://www.noaa.gov:8443/a", "https://www.noaa.gov/a%0d%0ab", "https://www.noaa.gov/\u00e9", "not a url"):
++            self.assertFalse(web.fetchable(bad), bad)
++
++    def test_brave_results_are_filtered_and_the_key_goes_only_to_brave(self):
++        seen = {}
++        def fake_get(url, **kw):
++            seen["url"], seen["headers"] = url, kw.get("headers")
++            return 200, None, "application/json", json.dumps({"web": {"results": [
++                {"url": "https://www.noaa.gov/cod", "title": "<strong>Cod</strong>", "description": "Atlantic &amp; cod"},
++                {"url": "https://tracker.example/p?id=1", "title": "Query string", "description": ""},
++                {"url": "http://plain.example/p", "title": "No TLS", "description": ""},
++                {"url": "https://www.pornhub.com/x", "title": "Blocked", "description": ""}]}})
++        with patch.object(web, "https_get", side_effect=fake_get), patch.object(web, "wikipedia_search", return_value=[]):
++            out = web.Searcher(None, brave_key="KEY12345", blocked=frozenset({"pornhub.com"})).search(
++                {"query": "Atlantic cod", "max_results": 5, "timeout_seconds": 5})
++        self.assertEqual(out["results"], [{"url": "https://www.noaa.gov/cod", "title": "Cod", "snippet": "Atlantic & cod"}])
++        self.assertTrue(seen["url"].startswith("https://api.search.brave.com/res/v1/web/search?"))
++        self.assertIn("safesearch=strict", seen["url"])
++        self.assertEqual(seen["headers"]["X-Subscription-Token"], "KEY12345")
++        self.assertNotIn("KEY12345", seen["url"])
++
++    def test_brave_results_survive_a_full_page_from_wikipedia(self):
++        wiki = [{"url": f"https://en.wikipedia.org/wiki/W{i}", "title": f"W{i}", "snippet": ""} for i in range(5)]
++        brave = [{"url": f"https://site{i}.example.org/p", "title": f"B{i}", "snippet": ""} for i in range(5)]
++        with patch.object(web, "wikipedia_search", return_value=wiki), patch.object(web, "brave_search", return_value=brave):
++            out = web.Searcher(None, brave_key="KEY12345").search({"query": "q", "max_results": 5, "timeout_seconds": 5})
++        hosts = [r["url"].split("/")[2] for r in out["results"]]
++        self.assertEqual(len(hosts), 5)
++        self.assertGreaterEqual(sum(h.endswith("example.org") for h in hosts), 2)
++        self.assertGreaterEqual(hosts.count("en.wikipedia.org"), 2)
++
++    def test_brave_still_runs_when_wikipedia_fails_and_the_other_way_round(self):
++        row = [{"url": "https://www.noaa.gov/cod", "title": "Cod", "snippet": ""}]
++        with patch.object(web, "wikipedia_search", side_effect=ConnectionError("offline")), patch.object(web, "brave_search", return_value=row):
++            out = web.Searcher(None, brave_key="KEY12345").search({"query": "q", "max_results": 5, "timeout_seconds": 5})
++        self.assertEqual(out["results"], row)
++        wiki = [{"url": "https://en.wikipedia.org/wiki/Cod", "title": "Cod", "snippet": ""}]
++        with patch.object(web, "wikipedia_search", return_value=wiki), patch.object(web, "brave_search", side_effect=ConnectionError("offline")):
++            out = web.Searcher(None, brave_key="KEY12345").search({"query": "q", "max_results": 5, "timeout_seconds": 5})
++        self.assertEqual([r["url"] for r in out["results"]], ["https://en.wikipedia.org/wiki/Cod"])
++
++    def test_a_slow_provider_does_not_cost_the_other_its_results(self):
++        release = threading.Event()
++        wiki = [{"url": "https://en.wikipedia.org/wiki/Cod", "title": "Cod", "snippet": ""}]
++        try:
++            with patch.object(web, "wikipedia_search", return_value=wiki), patch.object(web, "brave_search", side_effect=lambda *_: release.wait(5) and []):
++                out = web.Searcher(None, brave_key="KEY12345").search({"query": "q", "max_results": 5, "timeout_seconds": 0.5})
++            self.assertEqual([r["url"] for r in out["results"]], ["https://en.wikipedia.org/wiki/Cod"])
++        finally:
++            release.set()
++
++    def test_malformed_brave_rows_are_skipped_not_fatal(self):
++        body = json.dumps({"web": {"results": [1, None, {"url": 5}, {"url": "https://93.184.216.34/x", "title": "ip"},
++                                               {"url": "https://www.noaa.gov/ok", "title": None, "description": None}]}})
++        with patch.object(web, "https_get", return_value=(200, None, "application/json", body)):
++            rows = web.brave_search("q", 5, 2, "KEY12345")
++        self.assertEqual(rows, [{"url": "https://www.noaa.gov/ok", "title": "https://www.noaa.gov/ok", "snippet": ""}])
++        with patch.object(web, "https_get", return_value=(200, None, "application/json", "[]")):
++            self.assertEqual(web.brave_search("q", 5, 2, "KEY12345"), [])
++
++    def test_the_users_block_list_filters_search_results(self):
++        rows = [{"url": "https://www.blocked.example/a", "title": "B", "snippet": ""}, {"url": "https://www.noaa.gov/a", "title": "N", "snippet": ""}]
++        with patch.object(web, "wikipedia_search", return_value=rows):
++            out = web.Searcher(None, blocked=frozenset({"blocked.example"})).search({"query": "q", "max_results": 5, "timeout_seconds": 5})
++        self.assertEqual([r["title"] for r in out["results"]], ["N"])
++
++    def test_archived_copy_of_a_blocked_site_is_blocked(self):
++        self.assertEqual(self.result_for("https://web.archive.org/web/2020/https://blocked.example/x",
++                                         allowed=frozenset({"web.archive.org"}))["reason"], "blocked_host")
++        self.assertEqual(self.result_for("https://web.archive.org/web/2020/https://www.noaa.gov/x",
++                                         allowed=frozenset({"web.archive.org"}))["status"], "search_results")
++
++    def test_long_or_multiline_question_is_answered_offline_not_crashed(self):
++        class Engine:
++            def complete(self, messages, think):
++                return "Plain answer."
++        library = Library(build([{"id": "a", "title": "A", "text": "Alpha text."}], "2026-11-30"))
++        notes = []
++        for question in ("x" * 600, "what is\tthis"):
++            with patch.object(chat, "Searcher") as s:
++                chat.ask(question, Engine(), "atlantic-lite-4b-v8.1", library, None, trace=notes.append)
++            s.assert_not_called()
++        self.assertEqual(len(notes), 2)
++
++    def test_key_file_encodings_and_missing_files(self):
++        seen = []
++        common = ["--model", "atlantic-lite-4b-v8.1", "--engine-model", "m", "--question", "q", "--quiet"]
++        with tempfile.TemporaryDirectory() as folder, patch.object(chat, "show"), \
++                patch.object(chat, "ask", side_effect=lambda *a, **k: seen.append(k) or {}):
++            for name, data in (("plain.txt", b"KEY12345abc\n"), ("bom.txt", b"\xef\xbb\xbfKEY12345abc\r\n"), ("utf16.txt", "KEY12345abc\r\n".encode("utf-16"))):
++                path = pathlib.Path(folder) / name
++                path.write_bytes(data)
++                chat.main(common + ["--brave-key-file", str(path)])
++            self.assertEqual([k["brave_key"] for k in seen], ["KEY12345abc"] * 3)
++            for bad in (["--brave-key-file", str(pathlib.Path(folder) / "missing.txt")], ["--blocklist", str(pathlib.Path(folder) / "typo.txt")]):
++                with self.assertRaises(SystemExit):
++                    chat.main(common + bad)
++            bad_key = pathlib.Path(folder) / "bad.txt"
++            bad_key.write_text("not a key!", encoding="utf-8")
++            with self.assertRaises(SystemExit):
++                chat.main(common + ["--brave-key-file", str(bad_key)])
++            chat.main(common + ["--no-web-search", "--blocklist", str(pathlib.Path(folder) / "typo.txt")])
++            self.assertFalse(seen[-1]["allow_web"])
++
++    def test_no_key_means_brave_is_never_contacted(self):
++        with patch.object(web, "brave_search") as brave, patch.object(web, "wikipedia_search", return_value=[]):
++            web.Searcher(None).search({"query": "q", "max_results": 5, "timeout_seconds": 5})
++        brave.assert_not_called()
++
+ 
+ if __name__ == "__main__":
+     unittest.main()
