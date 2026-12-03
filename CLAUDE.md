@@ -11,6 +11,7 @@ Owner: Hayven Jackson (Krummholz AI LLC, Belfast, Maine). Last updated 2026-10-2
   conversion scripts and reviews.
 - Give command-line steps in PowerShell for Hayven's Windows machine.
 - Keep token and compute use low; avoid needless permission prompts and questions.
+- Give times in Hayven's local time (wherever Hayven is; Eastern in Maine), never UTC.
 
 ## Where things stand (updated 2026-10-27 evening)
 - Working branch `vl-pointcloud-v1` (training code, data, ADR-004/005); `dynamic-weights` branch holds
