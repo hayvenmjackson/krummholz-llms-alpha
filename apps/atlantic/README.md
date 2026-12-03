@@ -16,7 +16,7 @@ An installable, local model workspace for Atlantic and Atlantic Lite, designed f
 - A Tauri 2 shell configuration with explicit unavailable runtime capability reporting. Rust and platform SDK builds remain to be performed.
 - Two regression fixes in the existing Python review code: invalid edits preserve pending candidates; facts-only reviews do not request weight training.
 
-The full product and implementation design is in [PRODUCT_DESIGN.md](docs/PRODUCT_DESIGN.md). Source pins and the actual verification record are in [VERIFICATION.md](docs/VERIFICATION.md). Data and trademark notices are in [ATTRIBUTION.md](docs/ATTRIBUTION.md).
+The product plan is in [docs/apps-plan.md](https://github.com/hayvenmjackson/krummholz-llms-alpha/blob/ccr-8d3c98a4-b9jbzi/docs/apps-plan.md). Source pins and the actual verification record are in [VERIFICATION.md](docs/VERIFICATION.md). Data and trademark notices are in [ATTRIBUTION.md](docs/ATTRIBUTION.md).
 
 ## Developer preview
 
