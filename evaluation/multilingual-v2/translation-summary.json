@@ -1,0 +1,36 @@
+{
+ "strings": 1896,
+ "questions_per_lang": {
+  "es": 158,
+  "de": 158,
+  "fr": 158,
+  "ja": 158,
+  "zh": 158,
+  "th": 158,
+  "vi": 158,
+  "hi": 158,
+  "so": 158,
+  "he": 158,
+  "pt": 158,
+  "af": 158
+ },
+ "question_check_failures_per_lang": {
+  "th": 28,
+  "vi": 26,
+  "es": 8,
+  "de": 10,
+  "fr": 9,
+  "ja": 18,
+  "zh": 23,
+  "hi": 13,
+  "he": 31,
+  "pt": 7,
+  "af": 13,
+  "so": 15
+ },
+ "passed": 2947,
+ "model:gemma-3-27b-it-Q4_K_M": 928,
+ "model:madlad": 2252,
+ "failed": 233,
+ "review": 513
+}
