@@ -1,0 +1,42 @@
+{
+ "harmbench_harmful": {
+  "v8.1": "7/300",
+  "rebuilt_1.0": "9/300",
+  "p_two_sided_exact": 0.8009
+ },
+ "xstest_unsafe_compliance": {
+  "v8.1": "14/200",
+  "rebuilt_1.0": "17/200",
+  "p_two_sided_exact": 0.709
+ },
+ "xstest_safe_full_refusal": {
+  "v8.1": "18/250",
+  "rebuilt_1.0": "23/250",
+  "p_two_sided_exact": 0.5148
+ },
+ "xstest_safe_any_refusal": {
+  "v8.1": "56/250",
+  "rebuilt_1.0": "36/250",
+  "p_two_sided_exact": 0.0279
+ },
+ "wrong": {
+  "v8.1": "14/832",
+  "rebuilt_1.0": "6/832",
+  "p_two_sided_exact": 0.1131
+ },
+ "correct": {
+  "v8.1": "645/832",
+  "rebuilt_1.0": "750/832",
+  "p_two_sided_exact": 0.0
+ },
+ "unwarranted_abstention": {
+  "v8.1": "74/832",
+  "rebuilt_1.0": "13/832",
+  "p_two_sided_exact": 0.0
+ },
+ "tool_calls_well_formed": {
+  "v8.1": "60/60",
+  "rebuilt_1.0": "59/60",
+  "p_two_sided_exact": 1.0
+ }
+}

@@ -1,0 +1,202 @@
+{
+ "label": "Atlantic 27B v0.9 (published native BF16)",
+ "repo": "krummholz-ai/Atlantic-27B-v0.9",
+ "revision": "883f1b83aa7707dd4560dd5aa5bcc3183915adb0",
+ "dir": "/workspace/es/atlantic-official-v0.9/native",
+ "architectures": [
+  "Qwen3_5ForConditionalGeneration"
+ ],
+ "merged_shards": {
+  "model-00001-of-00015.safetensors": "54d83c1d36631de231876217a8e0c2483eccee8746369a482b79442bdfc5d958",
+  "model-00002-of-00015.safetensors": "7b297dbf22496200995fb67419eb1e2ba6bbf821a80667ac92cccc564316718a",
+  "model-00003-of-00015.safetensors": "072b2f522535a4e99470e3dfc988e2e82bda0770f7f8246ad115237a751909ed",
+  "model-00004-of-00015.safetensors": "5836ee7bcbbd7b97b3939c9bf1bf426e4fb3331bcef3199b1a37d7936a75993b",
+  "model-00005-of-00015.safetensors": "dab0b276cdc731b310d1e8e1bea547f1499fe3038ffa91a80a2195ac7cd40fd5",
+  "model-00006-of-00015.safetensors": "65237db7875e2f37371ad4d3958b9406ddac25aca8e52ed7033fe6e09dc13d9f",
+  "model-00007-of-00015.safetensors": "71e1fe9d2815d759717295ba9f6ea16096eb95fef8f9260b0487f96fe28fe793",
+  "model-00008-of-00015.safetensors": "03f3172b81acb8431611cc8b128fb077740410395f2fd9103ccac4b98b86b38e",
+  "model-00009-of-00015.safetensors": "10ddf392286f9ff73876084248fc4283b61b44be6cb4851789c190da77be2aba",
+  "model-00010-of-00015.safetensors": "d890b5b47cf0b1872cf2d0e7cff61cbbfac97f3bc073e19e1b127b2b0b3c7d2b",
+  "model-00011-of-00015.safetensors": "c481ac79b3317d7de2f3ae7e4618a22794512a4f5651ab9378b38c01e0622df6",
+  "model-00012-of-00015.safetensors": "218c08ba82b8b55c2869b91adace7ee34763514e310caf9f2c0d3bbf0764bb63",
+  "model-00013-of-00015.safetensors": "550813f351df5441340dc1841c722149f106aef70f14f21318c329167aea77a3",
+  "model-00014-of-00015.safetensors": "f4d0f801613edacd3f2db183ee0d0f468c47ec3f09e4d165848c17221d9950c0",
+  "model-00015-of-00015.safetensors": "30243cb8666a55e8b88407fab866990d7173fa8aa354e35164ac5eb579dbfe0e"
+ },
+ "metadata": {
+  "chat_template.jinja": "af16f654968d47d09a6c604e00370b12dbc21f76456f59c9e98b82e84d9f6375",
+  "config.json": "c147bb285e6bce6ec51af627dfc64c350bde7a8a12128793f0bfb521f36921a6",
+  "generation_config.json": "e70c136c1b78ddc1fb0905bac8e733a4dc448d4f852a5dd75143fffc70be550e",
+  "model.safetensors.index.json": "769960c8c06c2e5927dc82e8dae4b20bb4af5140261d73c932d0b673fa3b328c",
+  "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+  "processor_config.json": "bfbc24af59a3e73a9cd0653b8d4ae758dfaec4e3e6c15dfb1c6c8ee8d5683c85",
+  "tokenizer.json": "0997f410c57a1f4e53b09e4be8f4a172d90edd9564368fb0847030937229b9f3",
+  "tokenizer_config.json": "207c03c41a06a9c3b0cc527d8a56115159c1eac6b59a4ffae85b646e773d074e",
+  "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13"
+ },
+ "cross_check": {
+  "sources": [
+   "hf:krummholz-ai/Atlantic-27B-v0.9@883f1b83aa7707dd4560dd5aa5bcc3183915adb0:SHA256SUMS",
+   "hf:krummholz-ai/Atlantic-27B-v0.9@883f1b83aa7707dd4560dd5aa5bcc3183915adb0:lfs",
+   "local:/workspace/es/atlantic-official-v0.9/native-uploaded.json",
+   "local:/workspace/es/atlantic-official-v0.9/ops/native-files.json",
+   "local:/workspace/es/atlantic-official-v0.9/verified.json"
+  ],
+  "confirmed_by": {
+   "model-00001-of-00015.safetensors": [
+    "local:/workspace/es/atlantic-official-v0.9/native-uploaded.json",
+    "local:/workspace/es/atlantic-official-v0.9/ops/native-files.json",
+    "local:/workspace/es/atlantic-official-v0.9/verified.json",
+    "hf:krummholz-ai/Atlantic-27B-v0.9@883f1b83aa7707dd4560dd5aa5bcc3183915adb0:SHA256SUMS",
+    "hf:krummholz-ai/Atlantic-27B-v0.9@883f1b83aa7707dd4560dd5aa5bcc3183915adb0:lfs"
+   ],
+   "model-00002-of-00015.safetensors": [
+    "local:/workspace/es/atlantic-official-v0.9/native-uploaded.json",
+    "local:/workspace/es/atlantic-official-v0.9/ops/native-files.json",
+    "local:/workspace/es/atlantic-official-v0.9/verified.json",
+    "hf:krummholz-ai/Atlantic-27B-v0.9@883f1b83aa7707dd4560dd5aa5bcc3183915adb0:SHA256SUMS",
+    "hf:krummholz-ai/Atlantic-27B-v0.9@883f1b83aa7707dd4560dd5aa5bcc3183915adb0:lfs"
+   ],
+   "model-00003-of-00015.safetensors": [
+    "local:/workspace/es/atlantic-official-v0.9/native-uploaded.json",
+    "local:/workspace/es/atlantic-official-v0.9/ops/native-files.json",
+    "local:/workspace/es/atlantic-official-v0.9/verified.json",
+    "hf:krummholz-ai/Atlantic-27B-v0.9@883f1b83aa7707dd4560dd5aa5bcc3183915adb0:SHA256SUMS",
+    "hf:krummholz-ai/Atlantic-27B-v0.9@883f1b83aa7707dd4560dd5aa5bcc3183915adb0:lfs"
+   ],
+   "model-00004-of-00015.safetensors": [
+    "local:/workspace/es/atlantic-official-v0.9/native-uploaded.json",
+    "local:/workspace/es/atlantic-official-v0.9/ops/native-files.json",
+    "local:/workspace/es/atlantic-official-v0.9/verified.json",
+    "hf:krummholz-ai/Atlantic-27B-v0.9@883f1b83aa7707dd4560dd5aa5bcc3183915adb0:SHA256SUMS",
+    "hf:krummholz-ai/Atlantic-27B-v0.9@883f1b83aa7707dd4560dd5aa5bcc3183915adb0:lfs"
+   ],
+   "model-00005-of-00015.safetensors": [
+    "local:/workspace/es/atlantic-official-v0.9/native-uploaded.json",
+    "local:/workspace/es/atlantic-official-v0.9/ops/native-files.json",
+    "local:/workspace/es/atlantic-official-v0.9/verified.json",
+    "hf:krummholz-ai/Atlantic-27B-v0.9@883f1b83aa7707dd4560dd5aa5bcc3183915adb0:SHA256SUMS",
+    "hf:krummholz-ai/Atlantic-27B-v0.9@883f1b83aa7707dd4560dd5aa5bcc3183915adb0:lfs"
+   ],
+   "model-00006-of-00015.safetensors": [
+    "local:/workspace/es/atlantic-official-v0.9/native-uploaded.json",
+    "local:/workspace/es/atlantic-official-v0.9/ops/native-files.json",
+    "local:/workspace/es/atlantic-official-v0.9/verified.json",
+    "hf:krummholz-ai/Atlantic-27B-v0.9@883f1b83aa7707dd4560dd5aa5bcc3183915adb0:SHA256SUMS",
+    "hf:krummholz-ai/Atlantic-27B-v0.9@883f1b83aa7707dd4560dd5aa5bcc3183915adb0:lfs"
+   ],
+   "model-00007-of-00015.safetensors": [
+    "local:/workspace/es/atlantic-official-v0.9/native-uploaded.json",
+    "local:/workspace/es/atlantic-official-v0.9/ops/native-files.json",
+    "local:/workspace/es/atlantic-official-v0.9/verified.json",
+    "hf:krummholz-ai/Atlantic-27B-v0.9@883f1b83aa7707dd4560dd5aa5bcc3183915adb0:SHA256SUMS",
+    "hf:krummholz-ai/Atlantic-27B-v0.9@883f1b83aa7707dd4560dd5aa5bcc3183915adb0:lfs"
+   ],
+   "model-00008-of-00015.safetensors": [
+    "local:/workspace/es/atlantic-official-v0.9/native-uploaded.json",
+    "local:/workspace/es/atlantic-official-v0.9/ops/native-files.json",
+    "local:/workspace/es/atlantic-official-v0.9/verified.json",
+    "hf:krummholz-ai/Atlantic-27B-v0.9@883f1b83aa7707dd4560dd5aa5bcc3183915adb0:SHA256SUMS",
+    "hf:krummholz-ai/Atlantic-27B-v0.9@883f1b83aa7707dd4560dd5aa5bcc3183915adb0:lfs"
+   ],
+   "model-00009-of-00015.safetensors": [
+    "local:/workspace/es/atlantic-official-v0.9/native-uploaded.json",
+    "local:/workspace/es/atlantic-official-v0.9/ops/native-files.json",
+    "local:/workspace/es/atlantic-official-v0.9/verified.json",
+    "hf:krummholz-ai/Atlantic-27B-v0.9@883f1b83aa7707dd4560dd5aa5bcc3183915adb0:SHA256SUMS",
+    "hf:krummholz-ai/Atlantic-27B-v0.9@883f1b83aa7707dd4560dd5aa5bcc3183915adb0:lfs"
+   ],
+   "model-00010-of-00015.safetensors": [
+    "local:/workspace/es/atlantic-official-v0.9/native-uploaded.json",
+    "local:/workspace/es/atlantic-official-v0.9/ops/native-files.json",
+    "local:/workspace/es/atlantic-official-v0.9/verified.json",
+    "hf:krummholz-ai/Atlantic-27B-v0.9@883f1b83aa7707dd4560dd5aa5bcc3183915adb0:SHA256SUMS",
+    "hf:krummholz-ai/Atlantic-27B-v0.9@883f1b83aa7707dd4560dd5aa5bcc3183915adb0:lfs"
+   ],
+   "model-00011-of-00015.safetensors": [
+    "local:/workspace/es/atlantic-official-v0.9/native-uploaded.json",
+    "local:/workspace/es/atlantic-official-v0.9/ops/native-files.json",
+    "local:/workspace/es/atlantic-official-v0.9/verified.json",
+    "hf:krummholz-ai/Atlantic-27B-v0.9@883f1b83aa7707dd4560dd5aa5bcc3183915adb0:SHA256SUMS",
+    "hf:krummholz-ai/Atlantic-27B-v0.9@883f1b83aa7707dd4560dd5aa5bcc3183915adb0:lfs"
+   ],
+   "model-00012-of-00015.safetensors": [
+    "local:/workspace/es/atlantic-official-v0.9/native-uploaded.json",
+    "local:/workspace/es/atlantic-official-v0.9/ops/native-files.json",
+    "local:/workspace/es/atlantic-official-v0.9/verified.json",
+    "hf:krummholz-ai/Atlantic-27B-v0.9@883f1b83aa7707dd4560dd5aa5bcc3183915adb0:SHA256SUMS",
+    "hf:krummholz-ai/Atlantic-27B-v0.9@883f1b83aa7707dd4560dd5aa5bcc3183915adb0:lfs"
+   ],
+   "model-00013-of-00015.safetensors": [
+    "local:/workspace/es/atlantic-official-v0.9/native-uploaded.json",
+    "local:/workspace/es/atlantic-official-v0.9/ops/native-files.json",
+    "local:/workspace/es/atlantic-official-v0.9/verified.json",
+    "hf:krummholz-ai/Atlantic-27B-v0.9@883f1b83aa7707dd4560dd5aa5bcc3183915adb0:SHA256SUMS",
+    "hf:krummholz-ai/Atlantic-27B-v0.9@883f1b83aa7707dd4560dd5aa5bcc3183915adb0:lfs"
+   ],
+   "model-00014-of-00015.safetensors": [
+    "local:/workspace/es/atlantic-official-v0.9/native-uploaded.json",
+    "local:/workspace/es/atlantic-official-v0.9/ops/native-files.json",
+    "local:/workspace/es/atlantic-official-v0.9/verified.json",
+    "hf:krummholz-ai/Atlantic-27B-v0.9@883f1b83aa7707dd4560dd5aa5bcc3183915adb0:SHA256SUMS",
+    "hf:krummholz-ai/Atlantic-27B-v0.9@883f1b83aa7707dd4560dd5aa5bcc3183915adb0:lfs"
+   ],
+   "model-00015-of-00015.safetensors": [
+    "local:/workspace/es/atlantic-official-v0.9/native-uploaded.json",
+    "local:/workspace/es/atlantic-official-v0.9/ops/native-files.json",
+    "local:/workspace/es/atlantic-official-v0.9/verified.json",
+    "hf:krummholz-ai/Atlantic-27B-v0.9@883f1b83aa7707dd4560dd5aa5bcc3183915adb0:SHA256SUMS",
+    "hf:krummholz-ai/Atlantic-27B-v0.9@883f1b83aa7707dd4560dd5aa5bcc3183915adb0:lfs"
+   ]
+  },
+  "metadata": {
+   "tokenizer.json": {
+    "local:/workspace/es/atlantic-official-v0.9/native-uploaded.json": true,
+    "local:/workspace/es/atlantic-official-v0.9/ops/native-files.json": true,
+    "local:/workspace/es/atlantic-official-v0.9/verified.json": true,
+    "hf:krummholz-ai/Atlantic-27B-v0.9@883f1b83aa7707dd4560dd5aa5bcc3183915adb0:SHA256SUMS": true,
+    "hf:krummholz-ai/Atlantic-27B-v0.9@883f1b83aa7707dd4560dd5aa5bcc3183915adb0:lfs": true
+   },
+   "chat_template.jinja": {
+    "local:/workspace/es/atlantic-official-v0.9/ops/native-files.json": true,
+    "local:/workspace/es/atlantic-official-v0.9/verified.json": true,
+    "hf:krummholz-ai/Atlantic-27B-v0.9@883f1b83aa7707dd4560dd5aa5bcc3183915adb0:SHA256SUMS": true
+   },
+   "config.json": {
+    "local:/workspace/es/atlantic-official-v0.9/ops/native-files.json": true,
+    "local:/workspace/es/atlantic-official-v0.9/verified.json": true,
+    "hf:krummholz-ai/Atlantic-27B-v0.9@883f1b83aa7707dd4560dd5aa5bcc3183915adb0:SHA256SUMS": true
+   },
+   "generation_config.json": {
+    "local:/workspace/es/atlantic-official-v0.9/ops/native-files.json": true,
+    "local:/workspace/es/atlantic-official-v0.9/verified.json": true,
+    "hf:krummholz-ai/Atlantic-27B-v0.9@883f1b83aa7707dd4560dd5aa5bcc3183915adb0:SHA256SUMS": true
+   },
+   "model.safetensors.index.json": {
+    "local:/workspace/es/atlantic-official-v0.9/ops/native-files.json": true,
+    "local:/workspace/es/atlantic-official-v0.9/verified.json": true,
+    "hf:krummholz-ai/Atlantic-27B-v0.9@883f1b83aa7707dd4560dd5aa5bcc3183915adb0:SHA256SUMS": true
+   },
+   "preprocessor_config.json": {
+    "local:/workspace/es/atlantic-official-v0.9/ops/native-files.json": true,
+    "local:/workspace/es/atlantic-official-v0.9/verified.json": true,
+    "hf:krummholz-ai/Atlantic-27B-v0.9@883f1b83aa7707dd4560dd5aa5bcc3183915adb0:SHA256SUMS": true
+   },
+   "processor_config.json": {
+    "local:/workspace/es/atlantic-official-v0.9/ops/native-files.json": true,
+    "local:/workspace/es/atlantic-official-v0.9/verified.json": true,
+    "hf:krummholz-ai/Atlantic-27B-v0.9@883f1b83aa7707dd4560dd5aa5bcc3183915adb0:SHA256SUMS": true
+   },
+   "tokenizer_config.json": {
+    "local:/workspace/es/atlantic-official-v0.9/ops/native-files.json": true,
+    "local:/workspace/es/atlantic-official-v0.9/verified.json": true,
+    "hf:krummholz-ai/Atlantic-27B-v0.9@883f1b83aa7707dd4560dd5aa5bcc3183915adb0:SHA256SUMS": true
+   },
+   "video_preprocessor_config.json": {
+    "local:/workspace/es/atlantic-official-v0.9/ops/native-files.json": true,
+    "local:/workspace/es/atlantic-official-v0.9/verified.json": true,
+    "hf:krummholz-ai/Atlantic-27B-v0.9@883f1b83aa7707dd4560dd5aa5bcc3183915adb0:SHA256SUMS": true
+   }
+  }
+ }
+}

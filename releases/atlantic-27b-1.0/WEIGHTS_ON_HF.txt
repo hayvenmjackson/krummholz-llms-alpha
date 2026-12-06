@@ -1,0 +1,5 @@
+467062560	adapter-dpo/adapter_model.safetensors
+220592448	adapter-sft/adapter_model.safetensors
+16742036608	atlantic-27b-1.0-Q4_K_M.gguf
+19331363968	atlantic-27b-1.0-Q5_K_M.gguf
+927606816	mmproj-atlantic-27b-1.0-f16.gguf

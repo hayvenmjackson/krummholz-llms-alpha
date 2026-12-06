@@ -11,6 +11,14 @@ Owner: Hayven Jackson (Krummholz AI LLC, Belfast, Maine). Last updated 2026-10-2
   conversion scripts and reviews.
 - Give command-line steps in PowerShell for Hayven's Windows machine.
 - Keep token and compute use low; avoid needless permission prompts and questions.
+- Give times in Hayven's local time (wherever Hayven is; Eastern in Maine), never UTC.
+- Never cut features, scope or model size, or weaken an offering, without discussing it with Hayven first. If something
+  seems unworkable, say so and lay out the trade-off; Hayven decides. Do call out real oversights.
+- Search and tools are core to Krummholz: they are how the models avoid hallucination and give up-to-date facts. Never cut,
+  skip or weaken search or tool use in models, apps, training runs or releases. Pair the tools with the weights: tool
+  definitions and the tool-call format in the GGUF chat template and metadata where possible; otherwise the model card
+  README and setup instructions must say plainly how to run the tools with each supported client. Training and release
+  checks must protect tool use.
 
 ## Where things stand (updated 2026-10-27 evening)
 - Working branch `vl-pointcloud-v1` (training code, data, ADR-004/005); `dynamic-weights` branch holds
