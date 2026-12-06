@@ -1,0 +1,13 @@
+{
+ "native_safetensors_identical": true,
+ "krummholz-atlantic-lite-4b-1.0-bf16.gguf": {
+  "build_a": "78b5a76f9fc6552493f18942175ba9372e08ce73911c998bde601a2c44969b28",
+  "build_b": "10d8beecfc7455bd70ed7c5104cbcb35264c5a10f4df9cd3d5ed364e6a4e0863",
+  "identical": false
+ },
+ "krummholz-atlantic-lite-4b-1.0-Q4_K_M.gguf": {
+  "build_a": "803e7ec160156becc3b05cb61a52602fce9ff1c6edc29d136911cadfe1d12a7e",
+  "build_b": "2b27fc01b807f71a2de26ef0dca6b99794df588ca056aac6a1e9baaa6ccce73b",
+  "identical": false
+ }
+}
