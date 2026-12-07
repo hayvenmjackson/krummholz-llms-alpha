@@ -27,8 +27,11 @@ Owner: Hayven Jackson (Krummholz AI LLC, Belfast, Maine). Last updated 2026-10-2
 - Atlantic 35B-A3B stays internal and experimental (owner decision 2026-12-06): it did not beat the 27B 1.0.
 - Owner goal (2026-12-07): keep working on the 35B as funds become available; post-train it on tool use and agentic
   behavior without hallucinations or errors. No new spend until Hayven approves it.
-- Follow-up for a 1.0.1: the 1.0 GGUF chat templates carry neither the constitution nor the tool definitions, and the
-  trained tool contract lists four tools (no `calculate`). Put both into the template and metadata, then re-gate.
+- The 1.0 GGUF chat templates carry neither the constitution nor the tool definitions; tools run through the search kit
+  in each repo's search/ folder. Template builds with the tools cost plain-chat quality (27B IFEval 82.4% -> 70.2%,
+  Lite 75.2% -> 43.8%), so the owner kept the 1.0 files (2026-12-07). Never deprecate, replace or delete the released
+  1.0 files. Native tool use (five tools, including `calculate`) is the LoRA post-train for 35B-A3B, 27B and Lite 4B that
+  starts the 2.0 run.
 - Live notes for this work are in the internal repo (krummholz-training-data-internal/llms-test-internal/CLAUDE.md).
 
 ## Where things stand (updated 2026-10-27 evening)
