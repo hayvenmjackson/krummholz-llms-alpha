@@ -20,6 +20,17 @@ Owner: Hayven Jackson (Krummholz AI LLC, Belfast, Maine). Last updated 2026-10-2
   README and setup instructions must say plainly how to run the tools with each supported client. Training and release
   checks must protect tool use.
 
+## Release status (2026-12-07)
+- Atlantic 27B 1.0 (krummholz-ai/Atlantic-27B-1.0) and Atlantic Lite 4B 1.0 (krummholz-ai/Atlantic-Lite-4B-1.0)
+  released publicly on Dec 7, 2026 with model cards, NOTICE, LICENSE, ATLANTIC-SYSTEM.txt and the search kit in
+  search/. Earlier editions (27B v0.9, v8.2, v8; Lite v8.1, v8) are marked deprecated on HF and kept there.
+- Atlantic 35B-A3B stays internal and experimental (owner decision 2026-12-06): it did not beat the 27B 1.0.
+- Owner goal (2026-12-07): keep working on the 35B as funds become available; post-train it on tool use and agentic
+  behavior without hallucinations or errors. No new spend until Hayven approves it.
+- Follow-up for a 1.0.1: the 1.0 GGUF chat templates carry neither the constitution nor the tool definitions, and the
+  trained tool contract lists four tools (no `calculate`). Put both into the template and metadata, then re-gate.
+- Live notes for this work are in the internal repo (krummholz-training-data-internal/llms-test-internal/CLAUDE.md).
+
 ## Where things stand (updated 2026-10-27 evening)
 - Working branch `vl-pointcloud-v1` (training code, data, ADR-004/005); `dynamic-weights` branch holds
   `krummholz_llm/dynamic/` (manifests, stack, stores, review, gate) and `tools/dw/` (canary, personal data).
