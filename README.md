@@ -1,18 +1,21 @@
-# Krummholz LLMs [ALPHA]
+# Krummholz LLMs
 
 [![Offline harness checks](https://github.com/hayvenmjackson/krummholz-llms-alpha/actions/workflows/harness-checks.yml/badge.svg)](https://github.com/hayvenmjackson/krummholz-llms-alpha/actions/workflows/harness-checks.yml)
 
-Source and development evidence for Acadia, Katahdin and Atlantic, the LLM
-offerings of Krummholz AI LLC.
+[Website](https://krummholz.ai/) · [Model overview](https://krummholz.ai/llms/)
 
-The current flagship is [Atlantic 27B v0.9](releases/atlantic-27b-v0.9/). [Release notes](releases/atlantic-27b-v0.9/RELEASE.md)
+Source, release files and evaluation evidence for the language models and apps of Krummholz AI LLC. Krummholz AI LLC is a Maine limited liability company. Maine approved its formation on October 29, 2026.
 
-Krummholz AI LLC is a Maine limited liability company. Maine approved its
-formation on October 29, 2026.
+## Current releases
 
-## Sebago field reader
+- **Atlantic 27B 1.0**, open-weight text and image model under Apache 2.0, released December 7, 2026: [model card](https://krummholz.ai/llms/model-cards/atlantic-1-0/) · [release files](releases/atlantic-27b-1.0/README.md) · [weights](https://huggingface.co/krummholz-ai/Atlantic-27B-1.0)
+- **Atlantic Lite 4B 1.0**, the smaller open-weight model for phones and laptops: [model card](https://krummholz.ai/llms/model-cards/atlantic-lite-1-0/) · [release files](releases/atlantic-lite-4b-1.0/README.md) · [weights](https://huggingface.co/krummholz-ai/Atlantic-Lite-4B-1.0)
+- **Sebago 40K**, a 40,530-parameter on-device field-record reader: [app](https://krummholz.ai/apps/sebago/) · [source and model card](releases/sebago/README.md) · [weights](https://huggingface.co/krummholz-ai/Sebago-40K)
+- [Release notes for 1.0](https://krummholz.ai/field-notes/atlantic-1-0/), [how the models were trained](https://krummholz.ai/llms/training/) and the [Hugging Face organization](https://huggingface.co/krummholz-ai)
 
-Sebago is our 40,530-parameter on-device field-record reader. Download the portable app and weights, inspect each held-out prediction, or retrain it on a CPU. [Source and model card](releases/sebago/README.md) · [Hugging Face downloads](https://huggingface.co/krummholz-ai/Sebago-40K) · [Field notes](https://krummholz.ai/field-notes/sebago-field-reader/)
+## Earlier development
+
+The sections below record the alpha work that led to the 1.0 release. Acadia and Katahdin are no longer planned, and earlier Atlantic editions stay on Hugging Face as superseded releases.
 
 ## Atlantic Lite device test
 
