@@ -1,0 +1,174 @@
+{
+  "dataset": "krummholz-agentnet-a11y-next-action-v1",
+  "version": "1.0",
+  "generated_at": "2026-12-27",
+  "schema": "agentic-sft-v1 + next_action extension",
+  "license": "Apache-2.0 with upstream notices",
+  "counts": {
+    "train": 2713,
+    "train_clean": 1865,
+    "val": 536,
+    "samples": 32,
+    "total_train_val": 3249,
+    "val_share": 0.165
+  },
+  "files": {
+    "train.jsonl": {
+      "bytes": 27112272,
+      "rows": 2713,
+      "sha256": "de0cc3658ed8a5f005beeef1a610d97b6c668a7229b7fc73632e65762a4b62a1"
+    },
+    "train_clean.jsonl": {
+      "bytes": 18677932,
+      "rows": 1865,
+      "sha256": "c565723e0f64cd1add9937a7ebe3fd3056f7161a6b0e22fa0be7791e6b4b2caf"
+    },
+    "val.jsonl": {
+      "bytes": 4922895,
+      "rows": 536,
+      "sha256": "5d6aeed6184261127b74b8aabc5d77c1d11a3d6d8bf437e9e9b24a487bb763ed"
+    },
+    "samples.jsonl": {
+      "bytes": 306912,
+      "rows": 32,
+      "sha256": "c8fdef7fc9d8b4e6a3ea87a911129c8593f622487e050f73da4f2f9d1a9f3ade"
+    }
+  },
+  "sources": {
+    "gui-wm/agentnet-success-v1": {
+      "revision": "42d286611419d9af460d6b21201a8d15c771082d",
+      "last_modified": "2026-09-08T04:47:56Z",
+      "license": "Apache-2.0",
+      "gated": false
+    },
+    "gui-wm/agentnet-partial-and-fail-v1": {
+      "revision": "57306d1f665936e5c4e10aa0568ed7b0829e0499",
+      "last_modified": "2026-09-08T04:54:54Z",
+      "license": "Apache-2.0",
+      "gated": false
+    },
+    "Qwen/Qwen3.8-27B": {
+      "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+      "last_modified": "2026-11-07T04:42:17Z",
+      "license": "Apache-2.0",
+      "role": "walker and judge for gui-wm trajectories"
+    },
+    "xlangai/AgentNet": {
+      "revision": "d76ee50a63fad81cfdbe576416757d7c2091ed50",
+      "license": "MIT",
+      "role": "source of human task instructions (not data downloaded directly; not CoT)"
+    }
+  },
+  "source_manifest_path": "logs/source_manifest.json",
+  "raw_shards": {
+    "count": 30,
+    "bytes": 801793669,
+    "path": "raw/gui-wm/shards",
+    "note": "Screenshots and raw XML are present in raw shards; not included in JSONL and not licensed for redistribution without review."
+  },
+  "provenance_chain": [
+    "AgentNet human Ubuntu task instructions (MIT)",
+    "OSWorld Ubuntu snapshots (Apache-2.0)",
+    "gui-wm AgentNet walks with Qwen3.8-27B open-weight walker/judge (Apache-2.0)",
+    "text-only accessibility-table conversion"
+  ],
+  "conversion": {
+    "script": "scripts/convert_guiwm.py",
+    "max_tokens": 4000,
+    "seed": 42,
+    "date": "2026-12-27",
+    "duplicates_removed": {
+      "train": 107,
+      "val": 2
+    },
+    "pii_scrub": {
+      "emails_replaced": 261,
+      "rows_with_email_replaced": 14,
+      "home_path_replacements": 762,
+      "residual_fixture_rows": 246,
+      "residual_fixture_task_id": "agentnet_chrome_3e956947512e204c"
+    }
+  },
+  "composition": {
+    "train": {
+      "kind": {
+        "next_action": 2712,
+        "trajectory": 1
+      },
+      "outcome": {
+        "success": 1810,
+        "failure": 620,
+        "partial": 283
+      },
+      "judged_behaviour": {
+        "reasonable": 1865,
+        "unreasonable": 848
+      },
+      "training_slice": {
+        "clean": 1865,
+        "recovery_branch": 610,
+        "exploratory_branch": 238
+      }
+    },
+    "val": {
+      "kind": {
+        "next_action": 536
+      },
+      "outcome": {
+        "success": 487,
+        "partial": 49
+      },
+      "split_source": {
+        "publisher": 487,
+        "app_family_holdout": 49
+      }
+    }
+  },
+  "excluded_sources": [
+    "AgentNet raw (Claude CoT, no a11y release)",
+    "AndroidControl (50 GB TFRecord, not downloaded in timebox)",
+    "AITW (screenshot only)",
+    "WebArena-Infinity Kimi (vision pixel coords, closed-model task generation)",
+    "OS-Genesis (GPT-4o)",
+    "GUI-360 (unverified teacher)",
+    "OS-Atlas/GUI-Odyssey (grounding/screenshot only)",
+    "OSWorld/WebArena/Mind2Web/ScreenSpot/tau2/BFCL (eval only)",
+    "markov-ai/computer-use-large (third-party rights)",
+    "WebLINX (non-commercial)",
+    "WorkArena (unclear license)"
+  ],
+  "validation": {
+    "trainer_validator": "PASS",
+    "errors": 0,
+    "warnings": 0,
+    "overlong": 0,
+    "leakage": 0,
+    "tool_call_roundtrips": {
+      "train": "2790/2790",
+      "val": "546/546"
+    },
+    "pii_regex_signals": 0,
+    "report": "logs/final_validation.json"
+  },
+  "training_lock": {
+    "file": "../worktrees/minicpm5-agentic-sft/training/minicpm5-1b-lora24/data.lock.json",
+    "train_sha256": "de0cc3658ed8a5f005beeef1a610d97b6c668a7229b7fc73632e65762a4b62a1",
+    "val_sha256": "5d6aeed6184261127b74b8aabc5d77c1d11a3d6d8bf437e9e9b24a487bb763ed",
+    "note": "data.lock.json pins only train.jsonl and val.jsonl; train_clean.jsonl is derived and not pinned."
+  },
+  "notes": [
+    "2,712 of 2,713 train rows and all val rows are next-action; one full trajectory.",
+    "848 train rows are recovery/exploratory branches; train_clean is the clean ablation.",
+    "Val is a task and app-family transfer split with no failure rows.",
+    "Residual synthetic fixture in 246 train rows; filter meta.task_id == agentnet_chrome_3e956947512e204c for strict privacy.",
+    "License covers publisher files, not third-party UI or screenshots."
+  ],
+  "derived_files": {
+    "train_clean.jsonl": {
+      "rows": 1865,
+      "sha256": "c565723e0f64cd1add9937a7ebe3fd3056f7161a6b0e22fa0be7791e6b4b2caf",
+      "pinned_in_data_lock": false,
+      "note": "Derived after the train/val freeze from train.jsonl by filtering meta.training_slice == clean. Regenerate from the locked train.jsonl; not required for the first run."
+    }
+  }
+}
