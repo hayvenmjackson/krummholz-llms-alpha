@@ -1,6 +1,6 @@
 # Krummholz LLMs: DeepSeek Harness handoff
 
-Owner: Hayven Jackson (Krummholz AI LLC, Belfast, Maine). Last updated 2026-12-25.
+Owner: Hayven Jackson (Krummholz AI LLC, Belfast, Maine). Last updated 2026-12-27.
 
 > This file supersedes `CLAUDE.md` as of December 25, 2026. `CLAUDE.md` is deprecated and kept only as a pointer. The material below was copied from `CLAUDE.md` on that date and updated for the on-device model project.
 
@@ -8,7 +8,7 @@ Owner: Hayven Jackson (Krummholz AI LLC, Belfast, Maine). Last updated 2026-12-2
 
 **Goal.** A self-contained, open-weight model under 1 GB with an easy-to-use Krummholz harness, for laptops, phones and tablets. Target capabilities: coding, math, computer use and tool use, with under-1% confidently wrong on a defined truth gate and conformance to the [Krummholz Constitution](https://krummholz.ai/llms/constitution/).
 
-**Status.** Preliminary research is complete. No base model is frozen and no training has started. Hayven has not yet decided the 1 GB definition, the v1 base, the truth gate or the release governance.
+**Status.** Preliminary research is complete. MiniCPM5-1B is the first experimental base for a LoRA rank-24 SFT experiment; no product base is frozen and no GPU training has started. Hayven has not yet decided the 1 GB definition, the v1 base, the truth gate or the release governance.
 
 **Research brief.** [ON_DEVICE_MODEL_PROJECT.md](ON_DEVICE_MODEL_PROJECT.md). Editable Google Doc: [Krummholz On-Device Model Project - Preliminary Research (2026-12-25)](https://docs.google.com/document/d/1lB2cFDuxwh4YIST50BF1FkGAu8QQEDSXgyAYl6U6kgU/edit). Google Drive folder: [Krummholz On-Device Model - December 2026](https://drive.google.com/drive/folders/1LDSGGFlpDFZVzDtw_-wzUut8cMjUPI6M).
 
@@ -22,6 +22,18 @@ Owner: Hayven Jackson (Krummholz AI LLC, Belfast, Maine). Last updated 2026-12-2
 **Immediate next steps.** Freeze the 1 GB definition and the 2,000-item truth gate; run the base bake-off; build the combined runner; add the missing `calculate` tool to the prompt; measure coding, math, tool use and structured computer use on the same runtime; test on the phone and laptop envelope.
 
 **Guardrails.** Do not use Claude or other closed models for training text. Do not use "living weights"; use "dynamic weights". Do not ship pixel computer use in v1. Do not put JEPA in product claims. Do not claim under 1% without coverage, unwarranted abstention and confidence intervals. Do not weaken search or tools.
+
+## Update 2026-12-27: harness runner, computer-use data, and first SFT setup
+
+**Harness plus search kit merged.** The released v8.2 harness and the released Atlantic 1.0 search kit now run together through one local entry point in `harness_search/`, merged on main in PR #17 (commit `d0de958`). Every search-kit model call and visible reply is screened by the released request and reply rules; judge unavailability fails closed; the trained system prompt is validated byte for byte; streaming, wrong aliases and client system text are rejected. 41 new tests, 323 repository tests, 66 search-kit tests. A real Atlantic Lite 4B CPU smoke answered `17.5 percent of 2,340` as `409.5` through the real gate; it did not call `calculate` and reported certainty 0.0. A second retrieval smoke failed closed under memory pressure, so the real-model tool loop remains unproven. Known gaps are in `research/agents/07-harness-integration.md` and `harness_search/README.md`.
+
+**MiniCPM5-1B downloaded and verified.** In `C:\Users\hayve\Models\MiniCPM5-1B`: Q4_K_M GGUF is 688,065,920 bytes, SHA-256 `81b64d05a23b17b34c475f42b3e72fbde62d4b92cc34541f7a8031d0752deafa`; BF16 safetensors is 2,161,290,912 bytes, SHA-256 `7ab8fd86563125929be78aeec8cb3969c7ed2ead3be1ab9d3ec0a9fa69c8660d`. The Q4 file is for inference; BF16 is for LoRA training. Both hashes match Hugging Face LFS metadata.
+
+**Agentic computer-use data.** 2,713 train and 536 validation text-only Ubuntu accessibility rows in `C:\Users\hayve\DATASETS\agentic-computer-use`, converted from gui-wm AgentNet success and partial/fail (Apache 2.0; Qwen3.8-27B open-weight walker and judge; AgentNet human instructions MIT; OSWorld Apache 2.0). 2,712 of 2,713 train rows are next-action; one full trajectory. 848 train rows are recovery or exploratory branches. Validation is a task and app-family transfer split with no failure rows. Dataset card, schema, manifest, samples and scripts are mirrored in `training/agentic-computer-use/`; raw shards stay outside git. A residual scripted fixture in 246 train rows is documented; filter `meta.task_id == "agentnet_chrome_3e956947512e204c"` for strict privacy.
+
+**First SFT setup.** `training/minicpm5-1b-lora24/` has the BF16 LoRA rank-24 config (`r=24`, `alpha=48`, all seven projection families, 4,096 tokens, 3 epochs, batch 2 x gradient accumulation 8, cosine, seed 42), a Transformers + PEFT trainer, validator, CPU smoke test, 20 unit tests and a RunPod runbook. Final data passes with 0 errors and 0 warnings; dry run verifies the BF16 hash and a 510-step plan. CPU smoke test: 25/25. No GPU training was run and no benchmark result is claimed. RunPod plan: A40 48 GB secure in CA-MTL-1 at $0.59/hr, expected $2.00 to $4.20 all-in, $10 cap; Hayven's approval is required before any spending. A non-Chinese baseline (OLMo 2 1B clean provenance; LFM2.5-1.2B capability with a $10M revenue-threshold license) is recommended before product decisions.
+
+**Provenance and regulatory.** See `docs/MINICPM5_PROVENANCE_2026-12-27.md`. MiniCPM5-1B is Chinese-origin (ModelBest, Tsinghua, OpenBMB), Apache 2.0, with released UltraData corpora and open-weight OPD teachers that the card does not fully enumerate. It is not currently named in a US FASCSA order; the October 2026 orders target DeepSeek and its derivatives. H.R. 10670 (China FIREWALL Act of 2026, introduced October 1, 2026) would cover foundation models from foreign entities of concern if enacted, and China is a covered nation. Keep MiniCPM as the first research base; for US federal, defense, intelligence, state or critical-infrastructure customers, plan a non-Chinese base and keep MiniCPM as a benchmark. Not legal advice; counsel questions are in the memo.
 
 ## House rules
 - Never use em dashes in any output, code comments or docs.

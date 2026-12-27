@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-27T13:36:12-05:00",
+  "kind": "cpu-smoke-test",
+  "tokenizer_dir": "C:\\Users\\hayve\\OneDrive\\Documents\\deepseek-harness\\default-workspace\\worktrees\\minicpm5-agentic-sft\\training\\minicpm5-1b-lora24\\.scratch\\tokenizer-ref",
+  "samples_dir": "C:\\Users\\hayve\\OneDrive\\Documents\\deepseek-harness\\default-workspace\\worktrees\\minicpm5-agentic-sft\\training\\minicpm5-1b-lora24\\samples",
+  "workspace": "C:\\Users\\hayve\\OneDrive\\Documents\\deepseek-harness\\default-workspace\\worktrees\\minicpm5-agentic-sft\\training\\minicpm5-1b-lora24\\.scratch\\smoke",
+  "tiny_training": {
+    "exit_code": 0,
+    "command": [
+      "C:\\Users\\hayve\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "C:\\Users\\hayve\\OneDrive\\Documents\\deepseek-harness\\default-workspace\\worktrees\\minicpm5-agentic-sft\\training\\minicpm5-1b-lora24\\train_sft.py",
+      "--config",
+      "C:\\Users\\hayve\\OneDrive\\Documents\\deepseek-harness\\default-workspace\\worktrees\\minicpm5-agentic-sft\\training\\minicpm5-1b-lora24\\.scratch\\smoke\\config.smoke.json",
+      "--model",
+      "C:\\Users\\hayve\\OneDrive\\Documents\\deepseek-harness\\default-workspace\\worktrees\\minicpm5-agentic-sft\\training\\minicpm5-1b-lora24\\.scratch\\tokenizer-ref",
+      "--data-dir",
+      "C:\\Users\\hayve\\OneDrive\\Documents\\deepseek-harness\\default-workspace\\worktrees\\minicpm5-agentic-sft\\training\\minicpm5-1b-lora24\\samples",
+      "--output-dir",
+      "C:\\Users\\hayve\\OneDrive\\Documents\\deepseek-harness\\default-workspace\\worktrees\\minicpm5-agentic-sft\\training\\minicpm5-1b-lora24\\.scratch\\smoke\\run",
+      "--tiny-model",
+      "--max-steps",
+      "1"
+    ],
+    "console": "C:\\Users\\hayve\\OneDrive\\Documents\\deepseek-harness\\default-workspace\\worktrees\\minicpm5-agentic-sft\\training\\minicpm5-1b-lora24\\.scratch\\smoke\\train_console.log",
+    "manifest": "C:\\Users\\hayve\\OneDrive\\Documents\\deepseek-harness\\default-workspace\\worktrees\\minicpm5-agentic-sft\\training\\minicpm5-1b-lora24\\.scratch\\smoke\\run\\run_manifest.json",
+    "status": "completed",
+    "steps": 1,
+    "trainable_params": 49152,
+    "trainable_pct_of_base": 0.2928,
+    "base_val": {
+      "loss": 11.784094,
+      "perplexity": 131149.5897,
+      "token_accuracy": 0.0,
+      "rows": 2,
+      "supervised_tokens": 153,
+      "seconds": 3.77
+    },
+    "final_val": {
+      "step": 1,
+      "epoch": 1,
+      "loss": 11.775249,
+      "perplexity": 129994.6439,
+      "token_accuracy": 0.0,
+      "rows": 2,
+      "supervised_tokens": 153,
+      "seconds": 6.7
+    },
+    "generation_eval": {
+      "samples": 1,
+      "gold_tool_rows": 1,
+      "gold_text_rows": 0,
+      "tool_parse_ok": 0,
+      "tool_name_match": 0,
+      "tool_args_match": 0,
+      "tool_exact": 0,
+      "text_exact": 0,
+      "overall_exact": 0,
+      "overall_exact_rate": 0.0,
+      "tool_parse_rate": 0.0,
+      "tool_name_rate": 0.0,
+      "tool_args_rate": 0.0,
+      "tool_exact_rate": 0.0,
+      "text_exact_rate": null,
+      "generation_errors": 0,
+      "seconds": 0.93,
+      "max_new_tokens": 6,
+      "decoding": "greedy, no-think prompt, first assistant turn only",
+      "note": "Small development signal only; not a benchmark or a claim of task success."
+    },
+    "lock": "verified"
+  },
+  "checks": [
+    {
+      "name": "config_invariants",
+      "ok": true,
+      "detail": "r=24 alpha=48 targets=7 bf16=True max_seq=4096"
+    },
+    {
+      "name": "lora_alpha_is_2x_rank",
+      "ok": true,
+      "detail": "alpha/r=2.0"
+    },
+    {
+      "name": "dropout_set",
+      "ok": true,
+      "detail": "dropout=0.05"
+    },
+    {
+      "name": "seed_set",
+      "ok": true,
+      "detail": "seed=42"
+    },
+    {
+      "name": "real_tokenizer_loaded",
+      "ok": true,
+      "detail": "pad='</s>' im_end=130073 template=7451a05cf1e28a79..."
+    },
+    {
+      "name": "samples_parse",
+      "ok": true,
+      "detail": "train=4 val=2 parse_errors=0"
+    },
+    {
+      "name": "samples_schema",
+      "ok": true,
+      "detail": "errors=0 warnings=0"
+    },
+    {
+      "name": "samples_roles_and_tools",
+      "ok": true,
+      "detail": "train tools={'click_element': 3, 'navigate': 1, 'open_app': 1, 'finish': 1, 'type_text': 1, 'press_key': 1, 'scroll': 1}"
+    },
+    {
+      "name": "samples_split_no_leakage",
+      "ok": true,
+      "detail": "leakage={'id_overlap': [], 'content_overlap': [], 'task_id_overlap': [], 'trajectory_id_overlap': []}"
+    },
+    {
+      "name": "template_assistant_only_mask",
+      "ok": true,
+      "detail": "rows=6 supervised_tokens=497 tool_calls=13 think_blocks=6 errors=0"
+    },
+    {
+      "name": "assistant_header_masked",
+      "ok": true,
+      "detail": "im_start, 'assistant' and header newline are -100; content through im_end is supervised"
+    },
+    {
+      "name": "tool_responses_masked",
+      "ok": true,
+      "detail": "tool_response tokens=11 are -100; no tool definitions in supervised text"
+    },
+    {
+      "name": "tool_calls_rendered_once",
+      "ok": true,
+      "detail": "supervised <function name=...> count matches 13 tool calls; default template rendering (no has_tool_sep)"
+    },
+    {
+      "name": "collate_padding",
+      "ok": true,
+      "detail": "shape=(2, 816) max_len=816 pad_multiple=8 pad_labels_all_-100=True"
+    },
+    {
+      "name": "tiny_train_exit_zero",
+      "ok": true,
+      "detail": "exit=0; console=C:\\Users\\hayve\\OneDrive\\Documents\\deepseek-harness\\default-workspace\\worktrees\\minicpm5-agentic-sft\\training\\minicpm5-1b-lora24\\.scratch\\smoke\\train_console.log"
+    },
+    {
+      "name": "tiny_train_completed",
+      "ok": true,
+      "detail": "status=completed steps=1"
+    },
+    {
+      "name": "tiny_train_val_metrics_finite",
+      "ok": true,
+      "detail": "base_loss=11.784094 final_loss=11.775249"
+    },
+    {
+      "name": "tiny_train_lock_verified",
+      "ok": true,
+      "detail": "lock=verified"
+    },
+    {
+      "name": "tiny_generation_eval_ran",
+      "ok": true,
+      "detail": "samples=1 errors=0 exact=0 (random tiny model; value is not a quality signal)"
+    },
+    {
+      "name": "adapter_config_r24_alpha48",
+      "ok": true,
+      "detail": "r=24 alpha=48 targets=['q_proj', 'k_proj', 'down_proj', 'o_proj', 'v_proj', 'up_proj', 'gate_proj']"
+    },
+    {
+      "name": "adapter_saved_without_base_weights",
+      "ok": true,
+      "detail": "adapter_final files=['README.md', 'adapter_config.json', 'adapter_model.safetensors', 'base_model.json']"
+    },
+    {
+      "name": "run_dir_has_no_base_model",
+      "ok": true,
+      "detail": "base weights in run dir: []"
+    },
+    {
+      "name": "adapter_reloads_with_peft",
+      "ok": true,
+      "detail": "logits shape=(1, 64, 130560) finite=True"
+    },
+    {
+      "name": "tokenizer_dir_unchanged",
+      "ok": true,
+      "detail": "6 files hashed before and after"
+    },
+    {
+      "name": "output_not_model_dir",
+      "ok": true,
+      "detail": "output=C:\\Users\\hayve\\OneDrive\\Documents\\deepseek-harness\\default-workspace\\outputs\\minicpm5-1b-agentic-lora24-v1 model=C:\\Users\\hayve\\Models\\MiniCPM5-1B\\hf"
+    }
+  ],
+  "summary": {
+    "passed": 25,
+    "failed": 0,
+    "total": 25,
+    "status": "pass",
+    "seconds": 93.2
+  },
+  "scope": "Config, schema, template, assistant-only masking, padding, tiny random-Llama LoRA loop, adapter save/reload. Not MiniCPM5-1B weights, GPU training or benchmark quality."
+}

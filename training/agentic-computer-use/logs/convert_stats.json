@@ -1,0 +1,318 @@
+{
+  "generated_at": "2026-12-27",
+  "schema": "agentic-sft-v1",
+  "max_seq_length": 4096,
+  "token_budget_used": 4000,
+  "files": {
+    "train.jsonl": {
+      "rows": 2713,
+      "bytes": 27109559
+    },
+    "train_clean.jsonl": {
+      "rows": 1865,
+      "bytes": 18676067
+    },
+    "val.jsonl": {
+      "rows": 536,
+      "bytes": 4922359
+    },
+    "samples.jsonl": {
+      "rows": 32,
+      "bytes": 306880
+    }
+  },
+  "counts": {
+    "total": 3249,
+    "train": 2713,
+    "train_clean": 1865,
+    "train_recovery": 848,
+    "val": 536,
+    "samples": 32
+  },
+  "val_share": 0.165,
+  "tokens": {
+    "min": 1247,
+    "max": 4000,
+    "mean": 3054.6,
+    "p50": 3071
+  },
+  "tokens_by_split": {
+    "train": {
+      "n": 2713,
+      "max": 4000
+    },
+    "train_clean": {
+      "n": 1865,
+      "max": 4000
+    },
+    "val": {
+      "n": 536,
+      "max": 3991
+    }
+  },
+  "training_slice": {
+    "train": {
+      "clean": 1865,
+      "recovery_branch": 610,
+      "exploratory_branch": 238
+    },
+    "val": {
+      "clean": 536
+    }
+  },
+  "kinds": {
+    "train": {
+      "next_action": 2712,
+      "trajectory": 1
+    },
+    "val": {
+      "next_action": 536
+    }
+  },
+  "apps": {
+    "train": {
+      "vs_code": 552,
+      "gimp": 436,
+      "chrome": 760,
+      "libreoffice_impress": 376,
+      "libreoffice_calc": 419,
+      "vlc": 107,
+      "libreoffice_writer": 63
+    },
+    "val": {
+      "chrome": 134,
+      "libreoffice_writer": 198,
+      "gimp": 120,
+      "os": 49,
+      "libreoffice_calc": 35
+    }
+  },
+  "outcomes": {
+    "train": {
+      "success": 1810,
+      "failure": 620,
+      "partial": 283
+    },
+    "val": {
+      "success": 487,
+      "partial": 49
+    }
+  },
+  "judged_behaviour": {
+    "train": {
+      "reasonable": 1865,
+      "unreasonable": 848
+    },
+    "val": {
+      "reasonable": 536
+    }
+  },
+  "candidate_origin": {
+    "train": {
+      "policy-diverse": 1183,
+      "uniform-element": 664,
+      "policy-sampled": 758,
+      "spine": 108
+    },
+    "val": {
+      "policy-diverse": 188,
+      "uniform-element": 209,
+      "policy-sampled": 106,
+      "spine": 33
+    }
+  },
+  "splits_by_source": {
+    "train": {
+      "publisher": 2713
+    },
+    "val": {
+      "publisher": 487,
+      "app_family_holdout": 49
+    }
+  },
+  "tools": {
+    "click_element": 2530,
+    "click_at": 601,
+    "press_keys": 122,
+    "type_text": 80,
+    "scroll": 3
+  },
+  "skipped_next_action": {
+    "unsupported_action": 45,
+    "no_a11y_table": 200
+  },
+  "trajectory_skips": {
+    "spine_gap": 12,
+    "length": 7,
+    "no_main": 19,
+    "not_success": 2
+  },
+  "recovery_skips": {
+    "unsupported_action": 37,
+    "val_task": 184
+  },
+  "pre_filter_rows": 4711,
+  "eligible_rows": 2911,
+  "mixed_split_tasks": [],
+  "scrub_counts": {
+    "email": 261,
+    "home_path": 762
+  },
+  "shards": [
+    {
+      "shard": "agentnet-partial-and-fail-v1__data__chrome-part-00026.parquet",
+      "rows": 200,
+      "columns": 35
+    },
+    {
+      "shard": "agentnet-partial-and-fail-v1__data__chrome-part-00034.parquet",
+      "rows": 200,
+      "columns": 35
+    },
+    {
+      "shard": "agentnet-partial-and-fail-v1__data__chrome-part-00036.parquet",
+      "rows": 5,
+      "columns": 35
+    },
+    {
+      "shard": "agentnet-partial-and-fail-v1__data__gimp-part-00002.parquet",
+      "rows": 200,
+      "columns": 35
+    },
+    {
+      "shard": "agentnet-partial-and-fail-v1__data__libreoffice_calc-part-00001.parquet",
+      "rows": 200,
+      "columns": 35
+    },
+    {
+      "shard": "agentnet-partial-and-fail-v1__data__libreoffice_calc-part-00007.parquet",
+      "rows": 200,
+      "columns": 35
+    },
+    {
+      "shard": "agentnet-partial-and-fail-v1__data__libreoffice_impress-part-00036.parquet",
+      "rows": 56,
+      "columns": 35
+    },
+    {
+      "shard": "agentnet-partial-and-fail-v1__data__libreoffice_impress-part-00041.parquet",
+      "error": "Invalid column metadata (corrupt file?)"
+    },
+    {
+      "shard": "agentnet-partial-and-fail-v1__data__libreoffice_writer-part-00021.parquet",
+      "rows": 84,
+      "columns": 35
+    },
+    {
+      "shard": "agentnet-partial-and-fail-v1__data__os-part-00009.parquet",
+      "rows": 49,
+      "columns": 35
+    },
+    {
+      "shard": "agentnet-partial-and-fail-v1__data__vlc-part-00006.parquet",
+      "rows": 200,
+      "columns": 35
+    },
+    {
+      "shard": "agentnet-partial-and-fail-v1__data__vs_code-part-00048.parquet",
+      "rows": 200,
+      "columns": 35
+    },
+    {
+      "shard": "agentnet-partial-and-fail-v1__data__vs_code-part-00067.parquet",
+      "rows": 200,
+      "columns": 35
+    },
+    {
+      "shard": "agentnet-success-v1__data__chrome-part-00012.parquet",
+      "rows": 6,
+      "columns": 35
+    },
+    {
+      "shard": "agentnet-success-v1__data__chrome-part-00018.parquet",
+      "rows": 200,
+      "columns": 35
+    },
+    {
+      "shard": "agentnet-success-v1__data__chrome-part-00024.parquet",
+      "rows": 200,
+      "columns": 35
+    },
+    {
+      "shard": "agentnet-success-v1__data__chrome-part-00025.parquet",
+      "rows": 200,
+      "columns": 35
+    },
+    {
+      "shard": "agentnet-success-v1__data__gimp-part-00003.parquet",
+      "rows": 200,
+      "columns": 35
+    },
+    {
+      "shard": "agentnet-success-v1__data__gimp-part-00008.parquet",
+      "rows": 120,
+      "columns": 35
+    },
+    {
+      "shard": "agentnet-success-v1__data__gimp-part-00011.parquet",
+      "rows": 1,
+      "columns": 35
+    },
+    {
+      "shard": "agentnet-success-v1__data__gimp-part-00020.parquet",
+      "rows": 200,
+      "columns": 35
+    },
+    {
+      "shard": "agentnet-success-v1__data__libreoffice_calc-part-00002.parquet",
+      "rows": 200,
+      "columns": 35
+    },
+    {
+      "shard": "agentnet-success-v1__data__libreoffice_calc-part-00004.parquet",
+      "rows": 36,
+      "columns": 35
+    },
+    {
+      "shard": "agentnet-success-v1__data__libreoffice_impress-part-00017.parquet",
+      "rows": 154,
+      "columns": 35
+    },
+    {
+      "shard": "agentnet-success-v1__data__libreoffice_impress-part-00022.parquet",
+      "rows": 200,
+      "columns": 35
+    },
+    {
+      "shard": "agentnet-success-v1__data__libreoffice_writer-part-00003.parquet",
+      "rows": 200,
+      "columns": 35
+    },
+    {
+      "shard": "agentnet-success-v1__data__libreoffice_writer-part-00012.parquet",
+      "rows": 200,
+      "columns": 35
+    },
+    {
+      "shard": "agentnet-success-v1__data__vs_code-part-00007.parquet",
+      "rows": 200,
+      "columns": 35
+    },
+    {
+      "shard": "agentnet-success-v1__data__vs_code-part-00036.parquet",
+      "rows": 200,
+      "columns": 35
+    },
+    {
+      "shard": "agentnet-success-v1__data__vs_code-part-00040.parquet",
+      "rows": 200,
+      "columns": 35
+    },
+    {
+      "shard": "agentnet-success-v1__data__vs_code-part-00050.parquet",
+      "rows": 200,
+      "columns": 35
+    }
+  ],
+  "notes": "train.jsonl = clean reasonable-trajectory rows plus flagged recovery/exploratory policy branches from train tasks the judge rated unreasonable; train_clean.jsonl is the clean slice only; val.jsonl is clean held-out tasks only. next_action rows end on assistant tool_calls with no tool response (meta.kind=next_action); trajectory rows end with assistant final text."
+}

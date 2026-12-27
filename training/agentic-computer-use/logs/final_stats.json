@@ -1,0 +1,99 @@
+{
+  "generated_at": "2026-12-27",
+  "schema": "agentic-sft-v1",
+  "files": {
+    "train": {
+      "rows": 2713,
+      "bytes": 27112272,
+      "sha256": "de0cc3658ed8a5f005beeef1a610d97b6c668a7229b7fc73632e65762a4b62a1"
+    },
+    "val": {
+      "rows": 536,
+      "bytes": 4922895,
+      "sha256": "5d6aeed6184261127b74b8aabc5d77c1d11a3d6d8bf437e9e9b24a487bb763ed"
+    },
+    "samples": {
+      "rows": 32,
+      "bytes": 306912,
+      "sha256": "c8fdef7fc9d8b4e6a3ea87a911129c8593f622487e050f73da4f2f9d1a9f3ade"
+    }
+  },
+  "train": {
+    "kind": {
+      "next_action": 2712,
+      "trajectory": 1
+    },
+    "training_slice": {
+      "clean": 1865,
+      "recovery_branch": 610,
+      "exploratory_branch": 238
+    },
+    "judged_behaviour": {
+      "reasonable": 1865,
+      "unreasonable": 848
+    },
+    "outcome": {
+      "success": 1810,
+      "failure": 620,
+      "partial": 283
+    },
+    "candidate_origin": {
+      "policy-diverse": 1183,
+      "uniform-element": 664,
+      "policy-sampled": 758,
+      "spine": 108
+    },
+    "app": {
+      "vs_code": 552,
+      "gimp": 436,
+      "chrome": 760,
+      "libreoffice_impress": 376,
+      "libreoffice_calc": 419,
+      "vlc": 107,
+      "libreoffice_writer": 63
+    },
+    "actions": {
+      "click_element": 2136,
+      "click_at": 476,
+      "press_keys": 114,
+      "type_text": 61,
+      "scroll": 3
+    },
+    "assistant_tool_calls": 2790
+  },
+  "val": {
+    "kind": {
+      "next_action": 536
+    },
+    "training_slice": {
+      "clean": 536
+    },
+    "judged_behaviour": {
+      "reasonable": 536
+    },
+    "outcome": {
+      "success": 487,
+      "partial": 49
+    },
+    "candidate_origin": {
+      "policy-diverse": 188,
+      "uniform-element": 209,
+      "policy-sampled": 106,
+      "spine": 33
+    },
+    "app": {
+      "chrome": 134,
+      "libreoffice_writer": 198,
+      "gimp": 120,
+      "os": 49,
+      "libreoffice_calc": 35
+    },
+    "actions": {
+      "click_element": 394,
+      "click_at": 125,
+      "press_keys": 8,
+      "type_text": 19
+    },
+    "assistant_tool_calls": 546
+  }
+}

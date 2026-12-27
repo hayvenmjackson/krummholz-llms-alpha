@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-27T13:58:21-05:00",
+  "contract": "agentic-sft-v1",
+  "max_seq_length": 4096,
+  "overlong_policy": "drop",
+  "train": {
+    "file": "C:\\Users\\hayve\\DATASETS\\agentic-computer-use\\train.jsonl",
+    "bytes": 27112272,
+    "sha256": "de0cc3658ed8a5f005beeef1a610d97b6c668a7229b7fc73632e65762a4b62a1",
+    "rows": 2713,
+    "over_max_rows": 0
+  },
+  "val": {
+    "file": "C:\\Users\\hayve\\DATASETS\\agentic-computer-use\\val.jsonl",
+    "bytes": 4922895,
+    "sha256": "5d6aeed6184261127b74b8aabc5d77c1d11a3d6d8bf437e9e9b24a487bb763ed",
+    "rows": 536,
+    "over_max_rows": 0
+  },
+  "tokenizer": {
+    "tokenizer_json_sha256": "3e065a558a034185fe299917b398685c1facd0169a9eea1e629eb30c171fed81",
+    "chat_template_sha256": "7451a05cf1e28a79d97d7c0bc951028c0b1915119bf9046acd06a0e3d931f47c"
+  },
+  "config_sha256": "d118a4f2c5f24e07e35ba8249f37a3cc2255f65d3fbccd8efcc814b3a0affd82"
+}

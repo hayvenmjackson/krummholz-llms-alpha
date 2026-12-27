@@ -1,0 +1,16 @@
+wrote lock: C:\Users\hayve\OneDrive\Documents\deepseek-harness\default-workspace\worktrees\minicpm5-agentic-sft\training\minicpm5-1b-lora24\data.lock.json
+wrote report: C:\Users\hayve\OneDrive\Documents\deepseek-harness\default-workspace\worktrees\minicpm5-agentic-sft\training\minicpm5-1b-lora24\reports\data-validation.json
+wrote summary: C:\Users\hayve\OneDrive\Documents\deepseek-harness\default-workspace\worktrees\minicpm5-agentic-sft\training\minicpm5-1b-lora24\reports\data-validation.md
+
+contract: agentic-sft-v1
+data: train 2713 rows (de0cc3658ed8a5f0...), val 536 rows (5d6aeed618426112...)
+train: tokens p50=3090.0 p90=3980.0 p95=3991.0 p99=3996.0 max=4000 over_max=0 (0.0%)
+train: rendered=2713, tool calls 2790/2790, tool responses 34/34, roundtrip_mismatches=0
+val: tokens p50=2983.0 p90=3733.5 p95=3867.0 p99=3978.3 max=3991 over_max=0 (0.0%)
+val: rendered=536, tool calls 546/546, tool responses 0/0, roundtrip_mismatches=0
+train categories: {'desktop_a11y': 2713}
+train tool names: {'click_element': 2136, 'click_at': 476, 'press_keys': 114, 'type_text': 61, 'scroll': 3}
+train meta actions: {'click_element': 2136, 'click_at': 476, 'press_keys': 114, 'type_text': 61, 'scroll': 3}
+train sources: {'gui-wm/agentnet-success-v1': 1810, 'gui-wm/agentnet-partial-and-fail-v1': 903}
+errors: 0, warnings: 0
+status: PASS

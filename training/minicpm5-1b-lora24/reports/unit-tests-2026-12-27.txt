@@ -1,0 +1,41 @@
+python : test_no_em_dashes_in_deliverables (test_minicpm5_sft.CliAndHygieneTest.test_no_em_dashes_in_deliverables) ... 
+ok
+At line:7 char:1
++ python -m unittest discover -s (Join-Path $exp 'tests') -v *> (Join-P ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_no_em_dash...erables) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_no_raw_data_committed_in_experiment 
+(test_minicpm5_sft.CliAndHygieneTest.test_no_raw_data_committed_in_experiment) ... ok
+test_validator_no_tokenize_cli (test_minicpm5_sft.CliAndHygieneTest.test_validator_no_tokenize_cli) ... ok
+test_output_dir_must_not_overlap_model_dir (test_minicpm5_sft.ConfigTest.test_output_dir_must_not_overlap_model_dir) 
+... ok
+test_rank_and_alpha_cannot_drift (test_minicpm5_sft.ConfigTest.test_rank_and_alpha_cannot_drift) ... ok
+test_required_values (test_minicpm5_sft.ConfigTest.test_required_values) ... ok
+test_coverage_counts (test_minicpm5_sft.ContractTest.test_coverage_counts) ... ok
+test_fixtures_parse_and_validate (test_minicpm5_sft.ContractTest.test_fixtures_parse_and_validate) ... ok
+test_inline_xml_and_reserved_tokens_are_rejected 
+(test_minicpm5_sft.ContractTest.test_inline_xml_and_reserved_tokens_are_rejected) ... ok
+test_missing_or_mismatched_tool_response_is_rejected 
+(test_minicpm5_sft.ContractTest.test_missing_or_mismatched_tool_response_is_rejected) ... ok
+test_next_action_final_tool_call_is_allowed 
+(test_minicpm5_sft.ContractTest.test_next_action_final_tool_call_is_allowed) ... ok
+test_next_action_rows_do_not_break_dataset_checks 
+(test_minicpm5_sft.ContractTest.test_next_action_rows_do_not_break_dataset_checks) ... ok
+test_reasoning_must_not_use_think_tags (test_minicpm5_sft.ContractTest.test_reasoning_must_not_use_think_tags) ... ok
+test_split_mismatch_and_leakage_are_errors (test_minicpm5_sft.ContractTest.test_split_mismatch_and_leakage_are_errors) 
+... ok
+test_string_arguments_are_rejected (test_minicpm5_sft.ContractTest.test_string_arguments_are_rejected) ... ok
+test_tool_xml_parser_and_comparison (test_minicpm5_sft.ContractTest.test_tool_xml_parser_and_comparison) ... ok
+test_trajectory_cannot_end_on_tool_message (test_minicpm5_sft.ContractTest.test_trajectory_cannot_end_on_tool_message) 
+... ok
+test_unanswered_tool_call_without_next_action_is_rejected 
+(test_minicpm5_sft.ContractTest.test_unanswered_tool_call_without_next_action_is_rejected) ... ok
+test_lock_verification_and_override (test_minicpm5_sft.LockAndPlanTest.test_lock_verification_and_override) ... ok
+test_plan_arithmetic (test_minicpm5_sft.LockAndPlanTest.test_plan_arithmetic) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.490s
+
+OK

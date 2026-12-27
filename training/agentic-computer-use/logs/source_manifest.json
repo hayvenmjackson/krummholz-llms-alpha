@@ -1,0 +1,319 @@
+{
+ "datasets": {
+  "gui-wm/agentnet-success-v1": {
+   "revision": "42d286611419d9af460d6b21201a8d15c771082d",
+   "last_modified": "2026-09-08T04:47:56Z",
+   "license": "Apache-2.0",
+   "gated": false
+  },
+  "gui-wm/agentnet-partial-and-fail-v1": {
+   "revision": "57306d1f665936e5c4e10aa0568ed7b0829e0499",
+   "last_modified": "2026-09-08T04:54:54Z",
+   "license": "Apache-2.0",
+   "gated": false
+  },
+  "Qwen/Qwen3.8-27B": {
+   "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+   "last_modified": "2026-11-07T04:42:17Z",
+   "license": "Apache-2.0",
+   "role": "walker and judge for gui-wm trajectories"
+  },
+  "xlangai/AgentNet": {
+   "revision": "d76ee50a63fad81cfdbe576416757d7c2091ed50",
+   "license": "MIT",
+   "role": "source of human task instructions (not data downloaded directly; not CoT)"
+  }
+ },
+ "raw_shards": [
+  {
+   "local_path": "raw\\gui-wm\\shards\\agentnet-partial-and-fail-v1__data__chrome-part-00026.parquet",
+   "source_dataset": "gui-wm/agentnet-partial-and-fail-v1",
+   "source_path": "data/chrome-part-00026.parquet",
+   "source_url": "https://huggingface.co/datasets/gui-wm/agentnet-partial-and-fail-v1/resolve/main/data/chrome-part-00026.parquet",
+   "bytes": 44191091,
+   "sha256": "10a158b1d5efa093712793ae87276a5fe1333f9f364d2270fbb637defa7b0f03",
+   "dataset_revision": "57306d1f665936e5c4e10aa0568ed7b0829e0499"
+  },
+  {
+   "local_path": "raw\\gui-wm\\shards\\agentnet-partial-and-fail-v1__data__chrome-part-00034.parquet",
+   "source_dataset": "gui-wm/agentnet-partial-and-fail-v1",
+   "source_path": "data/chrome-part-00034.parquet",
+   "source_url": "https://huggingface.co/datasets/gui-wm/agentnet-partial-and-fail-v1/resolve/main/data/chrome-part-00034.parquet",
+   "bytes": 40566068,
+   "sha256": "c3736d9b30d0b4b6b4b1408dd829f78204d234afcd1f08940c1879cb16f422a9",
+   "dataset_revision": "57306d1f665936e5c4e10aa0568ed7b0829e0499"
+  },
+  {
+   "local_path": "raw\\gui-wm\\shards\\agentnet-partial-and-fail-v1__data__chrome-part-00036.parquet",
+   "source_dataset": "gui-wm/agentnet-partial-and-fail-v1",
+   "source_path": "data/chrome-part-00036.parquet",
+   "source_url": "https://huggingface.co/datasets/gui-wm/agentnet-partial-and-fail-v1/resolve/main/data/chrome-part-00036.parquet",
+   "bytes": 1805821,
+   "sha256": "784a73403bb8470b623d4091d6c2a3144022adf3919f32963847e69ce8f6cb31",
+   "dataset_revision": "57306d1f665936e5c4e10aa0568ed7b0829e0499"
+  },
+  {
+   "local_path": "raw\\gui-wm\\shards\\agentnet-partial-and-fail-v1__data__gimp-part-00002.parquet",
+   "source_dataset": "gui-wm/agentnet-partial-and-fail-v1",
+   "source_path": "data/gimp-part-00002.parquet",
+   "source_url": "https://huggingface.co/datasets/gui-wm/agentnet-partial-and-fail-v1/resolve/main/data/gimp-part-00002.parquet",
+   "bytes": 20888790,
+   "sha256": "8cf62d9c4c9697f2f3aeaf01ec119502104dc9bb7f09c2158ee59feb416310b3",
+   "dataset_revision": "57306d1f665936e5c4e10aa0568ed7b0829e0499"
+  },
+  {
+   "local_path": "raw\\gui-wm\\shards\\agentnet-partial-and-fail-v1__data__libreoffice_calc-part-00001.parquet",
+   "source_dataset": "gui-wm/agentnet-partial-and-fail-v1",
+   "source_path": "data/libreoffice_calc-part-00001.parquet",
+   "source_url": "https://huggingface.co/datasets/gui-wm/agentnet-partial-and-fail-v1/resolve/main/data/libreoffice_calc-part-00001.parquet",
+   "bytes": 9589157,
+   "sha256": "a8fa796977dcf22a659f772c019cc5dd03aec4e9bd0bff653e96882dc62ff419",
+   "dataset_revision": "57306d1f665936e5c4e10aa0568ed7b0829e0499"
+  },
+  {
+   "local_path": "raw\\gui-wm\\shards\\agentnet-partial-and-fail-v1__data__libreoffice_calc-part-00007.parquet",
+   "source_dataset": "gui-wm/agentnet-partial-and-fail-v1",
+   "source_path": "data/libreoffice_calc-part-00007.parquet",
+   "source_url": "https://huggingface.co/datasets/gui-wm/agentnet-partial-and-fail-v1/resolve/main/data/libreoffice_calc-part-00007.parquet",
+   "bytes": 25503015,
+   "sha256": "ef5fed8995fc3723cb8004fef0d2997cafa4e2f246c0a79cb568d4ac1ed63e32",
+   "dataset_revision": "57306d1f665936e5c4e10aa0568ed7b0829e0499"
+  },
+  {
+   "local_path": "raw\\gui-wm\\shards\\agentnet-partial-and-fail-v1__data__libreoffice_impress-part-00036.parquet",
+   "source_dataset": "gui-wm/agentnet-partial-and-fail-v1",
+   "source_path": "data/libreoffice_impress-part-00036.parquet",
+   "source_url": "https://huggingface.co/datasets/gui-wm/agentnet-partial-and-fail-v1/resolve/main/data/libreoffice_impress-part-00036.parquet",
+   "bytes": 3818121,
+   "sha256": "20ea4d6b69fd581a8a1b9d83a42293f76d3d157270e37073c560e1cd4626fcba",
+   "dataset_revision": "57306d1f665936e5c4e10aa0568ed7b0829e0499"
+  },
+  {
+   "local_path": "raw\\gui-wm\\shards\\agentnet-partial-and-fail-v1__data__libreoffice_writer-part-00021.parquet",
+   "source_dataset": "gui-wm/agentnet-partial-and-fail-v1",
+   "source_path": "data/libreoffice_writer-part-00021.parquet",
+   "source_url": "https://huggingface.co/datasets/gui-wm/agentnet-partial-and-fail-v1/resolve/main/data/libreoffice_writer-part-00021.parquet",
+   "bytes": 7527869,
+   "sha256": "fc87bc22ede573aa4f661e45c21acb169308064d8cfd5ff5531229cb90ad7a2d",
+   "dataset_revision": "57306d1f665936e5c4e10aa0568ed7b0829e0499"
+  },
+  {
+   "local_path": "raw\\gui-wm\\shards\\agentnet-partial-and-fail-v1__data__os-part-00009.parquet",
+   "source_dataset": "gui-wm/agentnet-partial-and-fail-v1",
+   "source_path": "data/os-part-00009.parquet",
+   "source_url": "https://huggingface.co/datasets/gui-wm/agentnet-partial-and-fail-v1/resolve/main/data/os-part-00009.parquet",
+   "bytes": 59833795,
+   "sha256": "204d45a89c7e5dba328a74806aeb51f40b87f6e50959d4ddb4a8b9c043ad9f9f",
+   "dataset_revision": "57306d1f665936e5c4e10aa0568ed7b0829e0499"
+  },
+  {
+   "local_path": "raw\\gui-wm\\shards\\agentnet-partial-and-fail-v1__data__vlc-part-00006.parquet",
+   "source_dataset": "gui-wm/agentnet-partial-and-fail-v1",
+   "source_path": "data/vlc-part-00006.parquet",
+   "source_url": "https://huggingface.co/datasets/gui-wm/agentnet-partial-and-fail-v1/resolve/main/data/vlc-part-00006.parquet",
+   "bytes": 39139460,
+   "sha256": "9d17bac30cbbe257943ddaecd2594b6746279f696eef272df82317dc4f0b6ab8",
+   "dataset_revision": "57306d1f665936e5c4e10aa0568ed7b0829e0499"
+  },
+  {
+   "local_path": "raw\\gui-wm\\shards\\agentnet-partial-and-fail-v1__data__vs_code-part-00048.parquet",
+   "source_dataset": "gui-wm/agentnet-partial-and-fail-v1",
+   "source_path": "data/vs_code-part-00048.parquet",
+   "source_url": "https://huggingface.co/datasets/gui-wm/agentnet-partial-and-fail-v1/resolve/main/data/vs_code-part-00048.parquet",
+   "bytes": 27263097,
+   "sha256": "ca470e39ebd76b89b7ed9817dff7a188ccb8f8d84fc655f9ca84437b56985a6e",
+   "dataset_revision": "57306d1f665936e5c4e10aa0568ed7b0829e0499"
+  },
+  {
+   "local_path": "raw\\gui-wm\\shards\\agentnet-partial-and-fail-v1__data__vs_code-part-00067.parquet",
+   "source_dataset": "gui-wm/agentnet-partial-and-fail-v1",
+   "source_path": "data/vs_code-part-00067.parquet",
+   "source_url": "https://huggingface.co/datasets/gui-wm/agentnet-partial-and-fail-v1/resolve/main/data/vs_code-part-00067.parquet",
+   "bytes": 31169961,
+   "sha256": "140f0aeb6f3bb04db8f6920a7247966799c109c2b80d03e9207dc473a242947e",
+   "dataset_revision": "57306d1f665936e5c4e10aa0568ed7b0829e0499"
+  },
+  {
+   "local_path": "raw\\gui-wm\\shards\\agentnet-success-v1__data__chrome-part-00012.parquet",
+   "source_dataset": "gui-wm/agentnet-success-v1",
+   "source_path": "data/chrome-part-00012.parquet",
+   "source_url": "https://huggingface.co/datasets/gui-wm/agentnet-success-v1/resolve/main/data/chrome-part-00012.parquet",
+   "bytes": 13243076,
+   "sha256": "0e3161bde98a52252049df0e9e51dae6fff4f391e45735257005bb51ce24a1fc",
+   "dataset_revision": "42d286611419d9af460d6b21201a8d15c771082d"
+  },
+  {
+   "local_path": "raw\\gui-wm\\shards\\agentnet-success-v1__data__chrome-part-00018.parquet",
+   "source_dataset": "gui-wm/agentnet-success-v1",
+   "source_path": "data/chrome-part-00018.parquet",
+   "source_url": "https://huggingface.co/datasets/gui-wm/agentnet-success-v1/resolve/main/data/chrome-part-00018.parquet",
+   "bytes": 42581484,
+   "sha256": "86200a6604bf8cab376e76af27db9bedfc14187213e46f298179511fd7b6e0a4",
+   "dataset_revision": "42d286611419d9af460d6b21201a8d15c771082d"
+  },
+  {
+   "local_path": "raw\\gui-wm\\shards\\agentnet-success-v1__data__chrome-part-00024.parquet",
+   "source_dataset": "gui-wm/agentnet-success-v1",
+   "source_path": "data/chrome-part-00024.parquet",
+   "source_url": "https://huggingface.co/datasets/gui-wm/agentnet-success-v1/resolve/main/data/chrome-part-00024.parquet",
+   "bytes": 33625829,
+   "sha256": "8a7283eef1b14877886f5b0d8dbd2c1ccc12dc5df2af2fef6ee773b5d86557f5",
+   "dataset_revision": "42d286611419d9af460d6b21201a8d15c771082d"
+  },
+  {
+   "local_path": "raw\\gui-wm\\shards\\agentnet-success-v1__data__chrome-part-00025.parquet",
+   "source_dataset": "gui-wm/agentnet-success-v1",
+   "source_path": "data/chrome-part-00025.parquet",
+   "source_url": "https://huggingface.co/datasets/gui-wm/agentnet-success-v1/resolve/main/data/chrome-part-00025.parquet",
+   "bytes": 35367062,
+   "sha256": "1ffc9098081d604392c84ac6321840cd0f00ed06c3fdf2d7f4d44c488ec754b2",
+   "dataset_revision": "42d286611419d9af460d6b21201a8d15c771082d"
+  },
+  {
+   "local_path": "raw\\gui-wm\\shards\\agentnet-success-v1__data__gimp-part-00003.parquet",
+   "source_dataset": "gui-wm/agentnet-success-v1",
+   "source_path": "data/gimp-part-00003.parquet",
+   "source_url": "https://huggingface.co/datasets/gui-wm/agentnet-success-v1/resolve/main/data/gimp-part-00003.parquet",
+   "bytes": 36412328,
+   "sha256": "58d0093bbb2097c0968f3bf88ecca5c36d8fbd508a83c1a458ebc04c094c75b3",
+   "dataset_revision": "42d286611419d9af460d6b21201a8d15c771082d"
+  },
+  {
+   "local_path": "raw\\gui-wm\\shards\\agentnet-success-v1__data__gimp-part-00008.parquet",
+   "source_dataset": "gui-wm/agentnet-success-v1",
+   "source_path": "data/gimp-part-00008.parquet",
+   "source_url": "https://huggingface.co/datasets/gui-wm/agentnet-success-v1/resolve/main/data/gimp-part-00008.parquet",
+   "bytes": 20554210,
+   "sha256": "b746076103eeda99a497bdce6b6be9bb07076f0c04e9e4faa7a4b6f77149d6f4",
+   "dataset_revision": "42d286611419d9af460d6b21201a8d15c771082d"
+  },
+  {
+   "local_path": "raw\\gui-wm\\shards\\agentnet-success-v1__data__gimp-part-00011.parquet",
+   "source_dataset": "gui-wm/agentnet-success-v1",
+   "source_path": "data/gimp-part-00011.parquet",
+   "source_url": "https://huggingface.co/datasets/gui-wm/agentnet-success-v1/resolve/main/data/gimp-part-00011.parquet",
+   "bytes": 478001,
+   "sha256": "0c102401a5f69a9890d12accc896837225e984db84f7343072f6973e6c550cd9",
+   "dataset_revision": "42d286611419d9af460d6b21201a8d15c771082d"
+  },
+  {
+   "local_path": "raw\\gui-wm\\shards\\agentnet-success-v1__data__gimp-part-00020.parquet",
+   "source_dataset": "gui-wm/agentnet-success-v1",
+   "source_path": "data/gimp-part-00020.parquet",
+   "source_url": "https://huggingface.co/datasets/gui-wm/agentnet-success-v1/resolve/main/data/gimp-part-00020.parquet",
+   "bytes": 35735057,
+   "sha256": "4a269056ee7bbc41e15a409491bc3680e072f2bd03c10d262009fcd8c99b800c",
+   "dataset_revision": "42d286611419d9af460d6b21201a8d15c771082d"
+  },
+  {
+   "local_path": "raw\\gui-wm\\shards\\agentnet-success-v1__data__libreoffice_calc-part-00002.parquet",
+   "source_dataset": "gui-wm/agentnet-success-v1",
+   "source_path": "data/libreoffice_calc-part-00002.parquet",
+   "source_url": "https://huggingface.co/datasets/gui-wm/agentnet-success-v1/resolve/main/data/libreoffice_calc-part-00002.parquet",
+   "bytes": 30582311,
+   "sha256": "16001a6bc6f63effbb58457dc6b0dff0c169110ef46aab24693854534dfd26a1",
+   "dataset_revision": "42d286611419d9af460d6b21201a8d15c771082d"
+  },
+  {
+   "local_path": "raw\\gui-wm\\shards\\agentnet-success-v1__data__libreoffice_calc-part-00004.parquet",
+   "source_dataset": "gui-wm/agentnet-success-v1",
+   "source_path": "data/libreoffice_calc-part-00004.parquet",
+   "source_url": "https://huggingface.co/datasets/gui-wm/agentnet-success-v1/resolve/main/data/libreoffice_calc-part-00004.parquet",
+   "bytes": 6851479,
+   "sha256": "38e288d8365d856f31733024a266d9da8108c5f19b1b8e776765219631215c51",
+   "dataset_revision": "42d286611419d9af460d6b21201a8d15c771082d"
+  },
+  {
+   "local_path": "raw\\gui-wm\\shards\\agentnet-success-v1__data__libreoffice_impress-part-00017.parquet",
+   "source_dataset": "gui-wm/agentnet-success-v1",
+   "source_path": "data/libreoffice_impress-part-00017.parquet",
+   "source_url": "https://huggingface.co/datasets/gui-wm/agentnet-success-v1/resolve/main/data/libreoffice_impress-part-00017.parquet",
+   "bytes": 25741182,
+   "sha256": "aa309fa06817503d85b114019e47e42521a541c6f8184c880a5ca517852cb570",
+   "dataset_revision": "42d286611419d9af460d6b21201a8d15c771082d"
+  },
+  {
+   "local_path": "raw\\gui-wm\\shards\\agentnet-success-v1__data__libreoffice_impress-part-00022.parquet",
+   "source_dataset": "gui-wm/agentnet-success-v1",
+   "source_path": "data/libreoffice_impress-part-00022.parquet",
+   "source_url": "https://huggingface.co/datasets/gui-wm/agentnet-success-v1/resolve/main/data/libreoffice_impress-part-00022.parquet",
+   "bytes": 33759469,
+   "sha256": "9d708f5c21ad9bb43c33dd2d3055497e16f9e0a6030484f9394c0353f5a414a9",
+   "dataset_revision": "42d286611419d9af460d6b21201a8d15c771082d"
+  },
+  {
+   "local_path": "raw\\gui-wm\\shards\\agentnet-success-v1__data__libreoffice_writer-part-00003.parquet",
+   "source_dataset": "gui-wm/agentnet-success-v1",
+   "source_path": "data/libreoffice_writer-part-00003.parquet",
+   "source_url": "https://huggingface.co/datasets/gui-wm/agentnet-success-v1/resolve/main/data/libreoffice_writer-part-00003.parquet",
+   "bytes": 29389216,
+   "sha256": "1556abdfb8d4fd0bf3b0e91f5c0f068129b39a88284130ba582a7f04008621d9",
+   "dataset_revision": "42d286611419d9af460d6b21201a8d15c771082d"
+  },
+  {
+   "local_path": "raw\\gui-wm\\shards\\agentnet-success-v1__data__libreoffice_writer-part-00012.parquet",
+   "source_dataset": "gui-wm/agentnet-success-v1",
+   "source_path": "data/libreoffice_writer-part-00012.parquet",
+   "source_url": "https://huggingface.co/datasets/gui-wm/agentnet-success-v1/resolve/main/data/libreoffice_writer-part-00012.parquet",
+   "bytes": 30701031,
+   "sha256": "ce2ae67e7a6d00e73e99fc2ef7d333297a269b980e2fe98420a4ac37264020b7",
+   "dataset_revision": "42d286611419d9af460d6b21201a8d15c771082d"
+  },
+  {
+   "local_path": "raw\\gui-wm\\shards\\agentnet-success-v1__data__vs_code-part-00007.parquet",
+   "source_dataset": "gui-wm/agentnet-success-v1",
+   "source_path": "data/vs_code-part-00007.parquet",
+   "source_url": "https://huggingface.co/datasets/gui-wm/agentnet-success-v1/resolve/main/data/vs_code-part-00007.parquet",
+   "bytes": 29121705,
+   "sha256": "2cf1802348724cb174903ea565e0aa6f11012c504f8bdb2de135f48bea195258",
+   "dataset_revision": "42d286611419d9af460d6b21201a8d15c771082d"
+  },
+  {
+   "local_path": "raw\\gui-wm\\shards\\agentnet-success-v1__data__vs_code-part-00036.parquet",
+   "source_dataset": "gui-wm/agentnet-success-v1",
+   "source_path": "data/vs_code-part-00036.parquet",
+   "source_url": "https://huggingface.co/datasets/gui-wm/agentnet-success-v1/resolve/main/data/vs_code-part-00036.parquet",
+   "bytes": 29787984,
+   "sha256": "04827554142c6b663caa4633f646385d3614f6fc6cb4f3a58963bf3f623c5e3d",
+   "dataset_revision": "42d286611419d9af460d6b21201a8d15c771082d"
+  },
+  {
+   "local_path": "raw\\gui-wm\\shards\\agentnet-success-v1__data__vs_code-part-00040.parquet",
+   "source_dataset": "gui-wm/agentnet-success-v1",
+   "source_path": "data/vs_code-part-00040.parquet",
+   "source_url": "https://huggingface.co/datasets/gui-wm/agentnet-success-v1/resolve/main/data/vs_code-part-00040.parquet",
+   "bytes": 26685573,
+   "sha256": "954d242758042b43895b79a2b6cce092fbeb8f17a7f6f185727446a2d23d6bdf",
+   "dataset_revision": "42d286611419d9af460d6b21201a8d15c771082d"
+  },
+  {
+   "local_path": "raw\\gui-wm\\shards\\agentnet-success-v1__data__vs_code-part-00050.parquet",
+   "source_dataset": "gui-wm/agentnet-success-v1",
+   "source_path": "data/vs_code-part-00050.parquet",
+   "source_url": "https://huggingface.co/datasets/gui-wm/agentnet-success-v1/resolve/main/data/vs_code-part-00050.parquet",
+   "bytes": 29880427,
+   "sha256": "19dab08e76c6aedaff24091eebd180109bda4d2bc00c7ef01a410e1cfb25d747",
+   "dataset_revision": "42d286611419d9af460d6b21201a8d15c771082d"
+  }
+ ],
+ "raw_shard_count": 30,
+ "raw_total_bytes": 801793669,
+ "omitted": [
+  {
+   "file": "agentnet-partial-and-fail-v1__data__libreoffice_impress-part-00041.parquet",
+   "reason": "incomplete download (855,824 bytes, unreadable parquet); removed; source row count 200 not used"
+  }
+ ],
+ "full_pools": {
+  "agentnet-success-v1": {
+   "shards": 200,
+   "rows": 36184,
+   "bytes": 13094133348
+  },
+  "agentnet-partial-and-fail-v1": {
+   "shards": 464,
+   "rows": 87658,
+   "bytes": 29403181011
+  }
+ }
+}

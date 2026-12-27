@@ -1,0 +1,376 @@
+[14:00:00] dry-run: experiment=minicpm5-1b-agentic-lora24-v1, config=C:\Users\hayve\OneDrive\Documents\deepseek-harness\default-workspace\worktrees\minicpm5-agentic-sft\training\minicpm5-1b-lora24\config.json
+[14:00:00] dry-run: model_dir=C:\Users\hayve\Models\MiniCPM5-1B\hf
+[14:00:00] dry-run: data train=C:\Users\hayve\DATASETS\agentic-computer-use\train.jsonl val=C:\Users\hayve\DATASETS\agentic-computer-use\val.jsonl
+[14:00:00] dry-run: output_dir=C:\Users\hayve\OneDrive\Documents\deepseek-harness\default-workspace\worktrees\minicpm5-agentic-sft\training\minicpm5-1b-lora24\outputs\minicpm5-1b-agentic-lora24-v1 (not created)
+[14:00:04] dry-run: model weight hash verified
+[14:00:19] dry-run: tokenizer TokenizersBackend, pad='</s>' (1), im_end=130073, template sha256=7451a05cf1e28a79...
+[14:01:15] dry-run: data train rows 2713 (used 2713, dropped 0), val rows 536 (used 536, dropped 0)
+[14:01:15] dry-run: train tokens mean=3100.4 p50=3090.0 p95=3991.0 p99=3996.0 max=4000 (max_seq_length=4096)
+[14:01:15] dry-run: val tokens mean=2822.8 p50=2983.0 p95=3867.0 p99=3978.3 max=3991 (max_seq_length=4096)
+[14:01:15] dry-run: lock=verified; schema warnings=0
+[14:01:15] dry-run: plan steps=510 (per epoch 170, epochs 3, effective batch 16), warmup=15, planned tokens~25234156
+{
+  "mode": "dry-run",
+  "experiment": "minicpm5-1b-agentic-lora24-v1",
+  "config": "C:\\Users\\hayve\\OneDrive\\Documents\\deepseek-harness\\default-workspace\\worktrees\\minicpm5-agentic-sft\\training\\minicpm5-1b-lora24\\config.json",
+  "model": {
+    "dir": "C:\\Users\\hayve\\Models\\MiniCPM5-1B\\hf",
+    "verification": {
+      "dir": "C:\\Users\\hayve\\Models\\MiniCPM5-1B\\hf",
+      "files": {
+        "config.json": {
+          "expected_sha256": "6a6509b646cb3169616c5ffc3196e7ccaf9d4d6bc17b266581d241a31c217714",
+          "expected_bytes": null,
+          "exists": true,
+          "bytes": 726,
+          "sha256": "6a6509b646cb3169616c5ffc3196e7ccaf9d4d6bc17b266581d241a31c217714",
+          "match": true
+        },
+        "chat_template.jinja": {
+          "expected_sha256": "7451a05cf1e28a79d97d7c0bc951028c0b1915119bf9046acd06a0e3d931f47c",
+          "expected_bytes": null,
+          "exists": true,
+          "bytes": 9062,
+          "sha256": "7451a05cf1e28a79d97d7c0bc951028c0b1915119bf9046acd06a0e3d931f47c",
+          "match": true
+        },
+        "tokenizer.json": {
+          "expected_sha256": "3e065a558a034185fe299917b398685c1facd0169a9eea1e629eb30c171fed81",
+          "expected_bytes": null,
+          "exists": true,
+          "bytes": 9894271,
+          "sha256": "3e065a558a034185fe299917b398685c1facd0169a9eea1e629eb30c171fed81",
+          "match": true
+        },
+        "tokenizer_config.json": {
+          "expected_sha256": "094efb3cf1ff412284cc5945fc99dff58673a912760d04483a04aa1c716f66fd",
+          "expected_bytes": null,
+          "exists": true,
+          "bytes": 94416,
+          "sha256": "094efb3cf1ff412284cc5945fc99dff58673a912760d04483a04aa1c716f66fd",
+          "match": true
+        },
+        "generation_config.json": {
+          "expected_sha256": "92afd6424501426eddcf7e1542f013d19e5987544977b4ee7bd26359bd5fd2ab",
+          "expected_bytes": null,
+          "exists": true,
+          "bytes": 213,
+          "sha256": "92afd6424501426eddcf7e1542f013d19e5987544977b4ee7bd26359bd5fd2ab",
+          "match": true
+        },
+        "special_tokens_map.json": {
+          "expected_sha256": "82d96d7a9e6ced037f12394b7ea6a5b02e6ca87e0d11edaa8d60d9be857ce7db",
+          "expected_bytes": null,
+          "exists": true,
+          "bytes": 551,
+          "sha256": "82d96d7a9e6ced037f12394b7ea6a5b02e6ca87e0d11edaa8d60d9be857ce7db",
+          "match": true
+        },
+        "model-00000-of-00001.safetensors": {
+          "expected_sha256": "7ab8fd86563125929be78aeec8cb3969c7ed2ead3be1ab9d3ec0a9fa69c8660d",
+          "expected_bytes": 2161290912,
+          "exists": true,
+          "bytes": 2161290912,
+          "sha256": "7ab8fd86563125929be78aeec8cb3969c7ed2ead3be1ab9d3ec0a9fa69c8660d",
+          "match": true
+        }
+      },
+      "weights_checked": true,
+      "ok": true,
+      "errors": []
+    }
+  },
+  "tokenizer": {
+    "class": "TokenizersBackend",
+    "dir": "C:\\Users\\hayve\\Models\\MiniCPM5-1B\\hf",
+    "bos_token": "<s>",
+    "eos_token": "</s>",
+    "pad_token": "</s>",
+    "padding_side": "right",
+    "ids": {
+      "bos_token_id": 0,
+      "eos_token_id": 1,
+      "pad_token_id": 1,
+      "im_start_id": 130072,
+      "im_end_id": 130073
+    },
+    "eos_token_id_actual": [
+      1
+    ],
+    "eos_token_id_for_generation": [
+      1,
+      130073
+    ],
+    "chat_template_sha256": "7451a05cf1e28a79d97d7c0bc951028c0b1915119bf9046acd06a0e3d931f47c",
+    "few_shot": false
+  },
+  "data": {
+    "schema": "agentic-sft-v1",
+    "max_seq_length": 4096,
+    "overlong_policy": "drop",
+    "train": {
+      "path": "C:\\Users\\hayve\\DATASETS\\agentic-computer-use\\train.jsonl",
+      "sha256": "de0cc3658ed8a5f005beeef1a610d97b6c668a7229b7fc73632e65762a4b62a1",
+      "bytes": 27112272,
+      "rows_raw": 2713,
+      "rows_used": 2713,
+      "rows_overlong_dropped": 0,
+      "overlong_ids": [],
+      "tokens": {
+        "n": 2713,
+        "min": 1479,
+        "mean": 3100.4,
+        "p50": 3090.0,
+        "p90": 3980.0,
+        "p95": 3991.0,
+        "p99": 3996.0,
+        "max": 4000
+      },
+      "supervised_tokens": {
+        "n": 2713,
+        "min": 22,
+        "mean": 38.2,
+        "p50": 37.0,
+        "p90": 44.0,
+        "p95": 46.0,
+        "p99": 60.0,
+        "max": 671
+      },
+      "assistant_turns": {
+        "n": 2713,
+        "min": 1,
+        "mean": 1.0,
+        "p50": 1.0,
+        "p90": 1.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 6
+      },
+      "total_tokens": 8411316,
+      "total_supervised_tokens": 103689,
+      "histogram_tokens": {
+        "0-512": 0,
+        "512-1024": 0,
+        "1024-2048": 35,
+        "2048-4096": 2678,
+        "4096-8192": 0,
+        "8192-16384": 0,
+        ">16384": 0
+      }
+    },
+    "val": {
+      "path": "C:\\Users\\hayve\\DATASETS\\agentic-computer-use\\val.jsonl",
+      "sha256": "5d6aeed6184261127b74b8aabc5d77c1d11a3d6d8bf437e9e9b24a487bb763ed",
+      "bytes": 4922895,
+      "rows_raw": 536,
+      "rows_used": 536,
+      "rows_overlong_dropped": 0,
+      "overlong_ids": [],
+      "tokens": {
+        "n": 536,
+        "min": 1247,
+        "mean": 2822.8,
+        "p50": 2983.0,
+        "p90": 3733.5,
+        "p95": 3867.0,
+        "p99": 3978.3,
+        "max": 3991
+      },
+      "supervised_tokens": {
+        "n": 536,
+        "min": 22,
+        "mean": 38.3,
+        "p50": 37.0,
+        "p90": 44.0,
+        "p95": 49.0,
+        "p99": 51.0,
+        "max": 73
+      },
+      "assistant_turns": {
+        "n": 536,
+        "min": 1,
+        "mean": 1.0,
+        "p50": 1.0,
+        "p90": 1.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 1
+      },
+      "total_tokens": 1513025,
+      "total_supervised_tokens": 20507,
+      "histogram_tokens": {
+        "0-512": 0,
+        "512-1024": 0,
+        "1024-2048": 95,
+        "2048-4096": 441,
+        "4096-8192": 0,
+        "8192-16384": 0,
+        ">16384": 0
+      }
+    },
+    "lock": {
+      "path": "C:\\Users\\hayve\\OneDrive\\Documents\\deepseek-harness\\default-workspace\\worktrees\\minicpm5-agentic-sft\\training\\minicpm5-1b-lora24\\data.lock.json",
+      "exists": true,
+      "enforced": true,
+      "overridden": false,
+      "mismatches": [],
+      "status": "verified",
+      "lock": {
+        "created_at": "2026-12-27T13:58:21-05:00",
+        "contract": "agentic-sft-v1",
+        "max_seq_length": 4096,
+        "overlong_policy": "drop"
+      }
+    },
+    "schema_errors": 0,
+    "schema_warnings": 0,
+    "schema_warning_details": [],
+    "leakage": {
+      "id_overlap": [],
+      "content_overlap": [],
+      "task_id_overlap": [],
+      "trajectory_id_overlap": []
+    },
+    "coverage": {
+      "train": {
+        "sources": {
+          "gui-wm/agentnet-success-v1": 1810,
+          "gui-wm/agentnet-partial-and-fail-v1": 903
+        },
+        "licenses": {
+          "Apache-2.0": 2713
+        },
+        "categories": {
+          "desktop_a11y": 2713
+        },
+        "task_types": {
+          "next_action": 2712,
+          "trajectory": 1
+        },
+        "apps": {
+          "chrome": 760,
+          "vs_code": 552,
+          "gimp": 436,
+          "libreoffice_calc": 419,
+          "libreoffice_impress": 376,
+          "vlc": 107,
+          "libreoffice_writer": 63
+        },
+        "provenances": {
+          "Qwen3.8-27B (open-weight) walker and judge over OSWorld Ubuntu; AgentNet human task instruction; accessibility tree captured from the OS": 2713
+        },
+        "kinds": {
+          "next_action": 2712,
+          "trajectory": 1
+        },
+        "outcomes": {
+          "success": 1810,
+          "failure": 620,
+          "partial": 283
+        },
+        "policy_models": {
+          "Qwen3.8-27B": 2713
+        },
+        "meta_actions": {
+          "click_element": 2136,
+          "click_at": 476,
+          "press_keys": 114,
+          "type_text": 61,
+          "scroll": 3
+        },
+        "tool_call_names": {
+          "click_element": 2136,
+          "click_at": 476,
+          "press_keys": 114,
+          "type_text": 61,
+          "scroll": 3
+        },
+        "rows_with_tool_calls": 2713,
+        "rows_text_only": 0,
+        "rows_with_reasoning": 2713,
+        "finish_tool_calls": 0
+      },
+      "val": {
+        "sources": {
+          "gui-wm/agentnet-success-v1": 487,
+          "gui-wm/agentnet-partial-and-fail-v1": 49
+        },
+        "licenses": {
+          "Apache-2.0": 536
+        },
+        "categories": {
+          "desktop_a11y": 536
+        },
+        "task_types": {
+          "next_action": 536
+        },
+        "apps": {
+          "libreoffice_writer": 198,
+          "chrome": 134,
+          "gimp": 120,
+          "os": 49,
+          "libreoffice_calc": 35
+        },
+        "provenances": {
+          "Qwen3.8-27B (open-weight) walker and judge over OSWorld Ubuntu; AgentNet human task instruction; accessibility tree captured from the OS": 536
+        },
+        "kinds": {
+          "next_action": 536
+        },
+        "outcomes": {
+          "success": 487,
+          "partial": 49
+        },
+        "policy_models": {
+          "Qwen3.8-27B": 536
+        },
+        "meta_actions": {
+          "click_element": 394,
+          "click_at": 125,
+          "type_text": 19,
+          "press_keys": 8
+        },
+        "tool_call_names": {
+          "click_element": 394,
+          "click_at": 125,
+          "type_text": 19,
+          "press_keys": 8
+        },
+        "rows_with_tool_calls": 536,
+        "rows_text_only": 0,
+        "rows_with_reasoning": 536,
+        "finish_tool_calls": 0
+      }
+    },
+    "row_counts": {
+      "train_raw": 2713,
+      "train_used": 2713,
+      "val_raw": 536,
+      "val_used": 536
+    }
+  },
+  "plan": {
+    "train_rows": 2713,
+    "val_rows": 536,
+    "epochs": 3,
+    "per_device_train_batch_size": 2,
+    "gradient_accumulation_steps": 8,
+    "effective_batch_size": 16,
+    "steps_per_epoch": 170,
+    "planned_steps": 510,
+    "total_steps": 510,
+    "warmup_steps": 15,
+    "max_steps_override": null,
+    "planned_train_tokens": 25234156,
+    "tokens_seen_estimate": 25299264,
+    "mean_tokens_per_row": 3100.4,
+    "learning_rate": 0.0002,
+    "scheduler": "cosine",
+    "eval_steps": 0,
+    "save_steps": 0,
+    "save_total_limit": 3,
+    "seed": 42,
+    "generate_eval_samples": 16
+  }
+}
+[14:01:15] dry-run: OK (no model loaded, no training, no files written)

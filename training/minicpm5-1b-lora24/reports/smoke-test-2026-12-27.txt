@@ -1,0 +1,45 @@
+== MiniCPM5-1B LoRA r=24 smoke test at 2026-12-27T13:34:39-05:00 ==
+1. config invariants
+  [PASS] config_invariants: r=24 alpha=48 targets=7 bf16=True max_seq=4096
+  [PASS] lora_alpha_is_2x_rank: alpha/r=2.0
+  [PASS] dropout_set: dropout=0.05
+  [PASS] seed_set: seed=42
+   tokenizer dir: C:\Users\hayve\OneDrive\Documents\deepseek-harness\default-workspace\worktrees\minicpm5-agentic-sft\training\minicpm5-1b-lora24\.scratch\tokenizer-ref
+  [PASS] real_tokenizer_loaded: pad='</s>' im_end=130073 template=7451a05cf1e28a79...
+2. schema on synthetic fixtures
+  [PASS] samples_parse: train=4 val=2 parse_errors=0
+  [PASS] samples_schema: errors=0 warnings=0
+  [PASS] samples_roles_and_tools: train tools={'click_element': 3, 'navigate': 1, 'open_app': 1, 'finish': 1, 'type_text': 1, 'press_key': 1, 'scroll': 1}
+  [PASS] samples_split_no_leakage: leakage={'id_overlap': [], 'content_overlap': [], 'task_id_overlap': [], 'trajectory_id_overlap': []}
+3. template rendering, assistant-only labels, padding
+  [PASS] template_assistant_only_mask: rows=6 supervised_tokens=497 tool_calls=13 think_blocks=6 errors=0
+  [PASS] assistant_header_masked: im_start, 'assistant' and header newline are -100; content through im_end is supervised
+  [PASS] tool_responses_masked: tool_response tokens=11 are -100; no tool definitions in supervised text
+  [PASS] tool_calls_rendered_once: supervised <function name=...> count matches 13 tool calls; default template rendering (no has_tool_sep)
+  [PASS] collate_padding: shape=(2, 816) max_len=816 pad_multiple=8 pad_labels_all_-100=True
+4. tiny random-model training run (CPU, through train_sft.py)
+   running: C:\Users\hayve\OneDrive\Documents\deepseek-harness\default-workspace\worktrees\minicpm5-agentic-sft\training\minicpm5-1b-lora24\train_sft.py --config C:\Users\hayve\OneDrive\Documents\deepseek-harness\default-workspace\worktrees\minicpm5-agentic-sft\training\minicpm5-1b-lora24\.scratch\smoke\config.smoke.json --model C:\Users\hayve\OneDrive\Documents\deepseek-harness\default-workspace\worktrees\minicpm5-agentic-sft\training\minicpm5-1b-lora24\.scratch\tokenizer-ref --data-dir C:\Users\hayve\OneDrive\Documents\deepseek-harness\default-workspace\worktrees\minicpm5-agentic-sft\training\minicpm5-1b-lora24\samples --output-dir C:\Users\hayve\OneDrive\Documents\deepseek-harness\default-workspace\worktrees\minicpm5-agentic-sft\training\minicpm5-1b-lora24\.scratch\smoke\run --tiny-model --max-steps 1
+   console tail:
+     [13:36:02] new best val loss 11.775249 at step 1; saved C:\Users\hayve\OneDrive\Documents\deepseek-harness\default-workspace\worktrees\minicpm5-agentic-sft\training\minicpm5-1b-lora24\.scratch\smoke\run\adapter_best
+     [13:36:02] saved checkpoint C:\Users\hayve\OneDrive\Documents\deepseek-harness\default-workspace\worktrees\minicpm5-agentic-sft\training\minicpm5-1b-lora24\.scratch\smoke\run\checkpoint-step-1
+     [13:36:03] saved final adapter: C:\Users\hayve\OneDrive\Documents\deepseek-harness\default-workspace\worktrees\minicpm5-agentic-sft\training\minicpm5-1b-lora24\.scratch\smoke\run\adapter_final
+     [13:36:03] running greedy next-action generation check on 1 val rows ...
+     [13:36:04] generation check: exact 0/1 (tool parse 0.0, name 0.0, args 0.0)
+     [13:36:04] wrote metrics: C:\Users\hayve\OneDrive\Documents\deepseek-harness\default-workspace\worktrees\minicpm5-agentic-sft\training\minicpm5-1b-lora24\.scratch\smoke\run\metrics.json
+     [13:36:04] completed 1 optimizer steps in 46.27 s; final val loss=11.775249; best step=1 loss=11.775249
+     [13:36:04] NOTE: this script does not stop or terminate the pod. Stop billing separately after downloading artifacts.
+  [PASS] tiny_train_exit_zero: exit=0; console=C:\Users\hayve\OneDrive\Documents\deepseek-harness\default-workspace\worktrees\minicpm5-agentic-sft\training\minicpm5-1b-lora24\.scratch\smoke\train_console.log
+  [PASS] tiny_train_completed: status=completed steps=1
+  [PASS] tiny_train_val_metrics_finite: base_loss=11.784094 final_loss=11.775249
+  [PASS] tiny_train_lock_verified: lock=verified
+  [PASS] tiny_generation_eval_ran: samples=1 errors=0 exact=0 (random tiny model; value is not a quality signal)
+  [PASS] adapter_config_r24_alpha48: r=24 alpha=48 targets=['q_proj', 'k_proj', 'down_proj', 'o_proj', 'v_proj', 'up_proj', 'gate_proj']
+  [PASS] adapter_saved_without_base_weights: adapter_final files=['README.md', 'adapter_config.json', 'adapter_model.safetensors', 'base_model.json']
+  [PASS] run_dir_has_no_base_model: base weights in run dir: []
+  [PASS] adapter_reloads_with_peft: logits shape=(1, 64, 130560) finite=True
+5. base model pollution checks
+  [PASS] tokenizer_dir_unchanged: 6 files hashed before and after
+  [PASS] output_not_model_dir: output=C:\Users\hayve\OneDrive\Documents\deepseek-harness\default-workspace\outputs\minicpm5-1b-agentic-lora24-v1 model=C:\Users\hayve\Models\MiniCPM5-1B\hf
+
+smoke test: 25/25 checks passed, 0 failed in 93.2 s
+report: C:\Users\hayve\OneDrive\Documents\deepseek-harness\default-workspace\worktrees\minicpm5-agentic-sft\training\minicpm5-1b-lora24\reports\smoke-test.json

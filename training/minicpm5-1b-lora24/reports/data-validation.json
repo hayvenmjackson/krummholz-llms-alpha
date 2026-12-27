@@ -1,0 +1,498 @@
+{
+  "generated_at": "2026-12-27T13:58:21-05:00",
+  "generated_at_local": "2026-12-27 13:58 Eastern Standard Time",
+  "contract": "agentic-sft-v1",
+  "config": {
+    "path": "C:\\Users\\hayve\\OneDrive\\Documents\\deepseek-harness\\default-workspace\\worktrees\\minicpm5-agentic-sft\\training\\minicpm5-1b-lora24\\config.json",
+    "sha256": "d118a4f2c5f24e07e35ba8249f37a3cc2255f65d3fbccd8efcc814b3a0affd82"
+  },
+  "max_seq_length": 4096,
+  "overlong_policy": "drop",
+  "data_dir": "C:\\Users\\hayve\\DATASETS\\agentic-computer-use",
+  "data": {
+    "train": {
+      "path": "C:\\Users\\hayve\\DATASETS\\agentic-computer-use\\train.jsonl",
+      "bytes": 27112272,
+      "sha256": "de0cc3658ed8a5f005beeef1a610d97b6c668a7229b7fc73632e65762a4b62a1",
+      "rows": 2713,
+      "parse_errors": [],
+      "truncated_to_max_rows": false
+    },
+    "val": {
+      "path": "C:\\Users\\hayve\\DATASETS\\agentic-computer-use\\val.jsonl",
+      "bytes": 4922895,
+      "sha256": "5d6aeed6184261127b74b8aabc5d77c1d11a3d6d8bf437e9e9b24a487bb763ed",
+      "rows": 536,
+      "parse_errors": [],
+      "truncated_to_max_rows": false
+    }
+  },
+  "tokenizer": {
+    "dir": "C:\\Users\\hayve\\Models\\MiniCPM5-1B\\hf",
+    "loaded": true,
+    "tokenizer.json": {
+      "bytes": 9894271,
+      "sha256": "3e065a558a034185fe299917b398685c1facd0169a9eea1e629eb30c171fed81"
+    },
+    "chat_template.jinja": {
+      "bytes": 9062,
+      "sha256": "7451a05cf1e28a79d97d7c0bc951028c0b1915119bf9046acd06a0e3d931f47c"
+    },
+    "hash_mismatches": [],
+    "class": "TokenizersBackend",
+    "bos_token": "<s>",
+    "eos_token": "</s>",
+    "pad_token": "</s>",
+    "special_tokens": {
+      "<|im_start|>": 130072,
+      "<|im_end|>": 130073,
+      "<s>": 0,
+      "</s>": 1,
+      "<tool_response>": 10,
+      "<function": 18
+    },
+    "chat_template_sha256": "7451a05cf1e28a79d97d7c0bc951028c0b1915119bf9046acd06a0e3d931f47c"
+  },
+  "lengths": {
+    "train": {
+      "tokens": {
+        "n": 2713,
+        "min": 1479,
+        "mean": 3100.4,
+        "p50": 3090.0,
+        "p90": 3980.0,
+        "p95": 3991.0,
+        "p99": 3996.0,
+        "max": 4000
+      },
+      "supervised_tokens": {
+        "n": 2713,
+        "min": 22,
+        "mean": 38.2,
+        "p50": 37.0,
+        "p90": 44.0,
+        "p95": 46.0,
+        "p99": 60.0,
+        "max": 671
+      },
+      "assistant_turns": {
+        "n": 2713,
+        "min": 1,
+        "mean": 1.0,
+        "p50": 1.0,
+        "p90": 1.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 6
+      },
+      "characters": {
+        "n": 2713,
+        "min": 5024,
+        "mean": 8655.5,
+        "p50": 8484.0,
+        "p90": 10372.0,
+        "p95": 10408.8,
+        "p99": 11667.3,
+        "max": 12263
+      },
+      "histogram_tokens": {
+        "0-512": 0,
+        "512-1024": 0,
+        "1024-2048": 35,
+        "2048-4096": 2678,
+        "4096-8192": 0,
+        "8192-16384": 0,
+        ">16384": 0
+      },
+      "over_max_rows": 0,
+      "over_max_ids": [],
+      "over_max_pct": 0.0,
+      "max_seq_length": 4096,
+      "total_tokens": 8411316,
+      "total_supervised_tokens": 103689,
+      "mean_tokens_per_row": 3100.4
+    },
+    "val": {
+      "tokens": {
+        "n": 536,
+        "min": 1247,
+        "mean": 2822.8,
+        "p50": 2983.0,
+        "p90": 3733.5,
+        "p95": 3867.0,
+        "p99": 3978.3,
+        "max": 3991
+      },
+      "supervised_tokens": {
+        "n": 536,
+        "min": 22,
+        "mean": 38.3,
+        "p50": 37.0,
+        "p90": 44.0,
+        "p95": 49.0,
+        "p99": 51.0,
+        "max": 73
+      },
+      "assistant_turns": {
+        "n": 536,
+        "min": 1,
+        "mean": 1.0,
+        "p50": 1.0,
+        "p90": 1.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 1
+      },
+      "characters": {
+        "n": 536,
+        "min": 4509,
+        "mean": 7929.5,
+        "p50": 8111.5,
+        "p90": 9702.5,
+        "p95": 9977.2,
+        "p99": 10236.9,
+        "max": 10274
+      },
+      "histogram_tokens": {
+        "0-512": 0,
+        "512-1024": 0,
+        "1024-2048": 95,
+        "2048-4096": 441,
+        "4096-8192": 0,
+        "8192-16384": 0,
+        ">16384": 0
+      },
+      "over_max_rows": 0,
+      "over_max_ids": [],
+      "over_max_pct": 0.0,
+      "max_seq_length": 4096,
+      "total_tokens": 1513025,
+      "total_supervised_tokens": 20507,
+      "mean_tokens_per_row": 2822.8
+    }
+  },
+  "template": {
+    "train": {
+      "rows_rendered": 2713,
+      "assistant_spans_checked": 2718,
+      "tool_calls_expected": 2790,
+      "tool_calls_rendered": 2790,
+      "tool_call_roundtrip_mismatches": [],
+      "tool_responses_expected": 34,
+      "tool_responses_rendered": 34,
+      "reasoning_turns": 2717,
+      "think_blocks_in_assistant_spans": 2717,
+      "finish_tool_turns": 0
+    },
+    "val": {
+      "rows_rendered": 536,
+      "assistant_spans_checked": 536,
+      "tool_calls_expected": 546,
+      "tool_calls_rendered": 546,
+      "tool_call_roundtrip_mismatches": [],
+      "tool_responses_expected": 0,
+      "tool_responses_rendered": 0,
+      "reasoning_turns": 536,
+      "think_blocks_in_assistant_spans": 536,
+      "finish_tool_turns": 0
+    }
+  },
+  "coverage": {
+    "train": {
+      "sources": {
+        "gui-wm/agentnet-success-v1": 1810,
+        "gui-wm/agentnet-partial-and-fail-v1": 903
+      },
+      "licenses": {
+        "Apache-2.0": 2713
+      },
+      "categories": {
+        "desktop_a11y": 2713
+      },
+      "task_types": {
+        "next_action": 2712,
+        "trajectory": 1
+      },
+      "apps": {
+        "chrome": 760,
+        "vs_code": 552,
+        "gimp": 436,
+        "libreoffice_calc": 419,
+        "libreoffice_impress": 376,
+        "vlc": 107,
+        "libreoffice_writer": 63
+      },
+      "provenances": {
+        "Qwen3.8-27B (open-weight) walker and judge over OSWorld Ubuntu; AgentNet human task instruction; accessibility tree captured from the OS": 2713
+      },
+      "kinds": {
+        "next_action": 2712,
+        "trajectory": 1
+      },
+      "outcomes": {
+        "success": 1810,
+        "failure": 620,
+        "partial": 283
+      },
+      "policy_models": {
+        "Qwen3.8-27B": 2713
+      },
+      "judged_behaviours": {
+        "reasonable": 1865,
+        "unreasonable": 848
+      },
+      "meta_actions": {
+        "click_element": 2136,
+        "click_at": 476,
+        "press_keys": 114,
+        "type_text": 61,
+        "scroll": 3
+      },
+      "tool_call_names": {
+        "click_element": 2136,
+        "click_at": 476,
+        "press_keys": 114,
+        "type_text": 61,
+        "scroll": 3
+      },
+      "tool_sets": {
+        "click_element": 2123,
+        "click_at": 474,
+        "press_keys": 79,
+        "type_text": 23,
+        "click_element+type_text": 5,
+        "click_element+press_keys+type_text": 4,
+        "scroll": 3,
+        "click_at+click_element+press_keys+type_text": 2
+      },
+      "tool_transitions": {
+        "press_keys->type_text": 30,
+        "type_text->press_keys": 29,
+        "click_element->type_text": 8,
+        "press_keys->click_element": 3,
+        "click_at->press_keys": 2,
+        "type_text->click_element": 2,
+        "click_element->press_keys": 2,
+        "press_keys->press_keys": 1
+      },
+      "rows_with_reasoning": 2713,
+      "rows_with_tool_calls": 2713,
+      "rows_text_only": 0,
+      "finish_tool_calls": 0
+    },
+    "val": {
+      "sources": {
+        "gui-wm/agentnet-success-v1": 487,
+        "gui-wm/agentnet-partial-and-fail-v1": 49
+      },
+      "licenses": {
+        "Apache-2.0": 536
+      },
+      "categories": {
+        "desktop_a11y": 536
+      },
+      "task_types": {
+        "next_action": 536
+      },
+      "apps": {
+        "libreoffice_writer": 198,
+        "chrome": 134,
+        "gimp": 120,
+        "os": 49,
+        "libreoffice_calc": 35
+      },
+      "provenances": {
+        "Qwen3.8-27B (open-weight) walker and judge over OSWorld Ubuntu; AgentNet human task instruction; accessibility tree captured from the OS": 536
+      },
+      "kinds": {
+        "next_action": 536
+      },
+      "outcomes": {
+        "success": 487,
+        "partial": 49
+      },
+      "policy_models": {
+        "Qwen3.8-27B": 536
+      },
+      "judged_behaviours": {
+        "reasonable": 536
+      },
+      "meta_actions": {
+        "click_element": 394,
+        "click_at": 125,
+        "type_text": 19,
+        "press_keys": 8
+      },
+      "tool_call_names": {
+        "click_element": 394,
+        "click_at": 125,
+        "type_text": 19,
+        "press_keys": 8
+      },
+      "tool_sets": {
+        "click_element": 388,
+        "click_at": 125,
+        "type_text": 10,
+        "click_element+type_text": 5,
+        "press_keys": 4,
+        "press_keys+type_text": 3,
+        "click_element+press_keys+type_text": 1
+      },
+      "tool_transitions": {
+        "click_element->type_text": 5,
+        "type_text->press_keys": 3,
+        "click_element->press_keys": 1,
+        "press_keys->type_text": 1
+      },
+      "rows_with_reasoning": 536,
+      "rows_with_tool_calls": 536,
+      "rows_text_only": 0,
+      "finish_tool_calls": 0
+    }
+  },
+  "checks": [
+    {
+      "name": "non_empty_splits",
+      "status": "pass",
+      "detail": "train=2713 val=536"
+    },
+    {
+      "name": "schema_and_roles",
+      "status": "pass",
+      "detail": "0 schema/split error(s), 0 warning(s)"
+    },
+    {
+      "name": "train_val_leakage",
+      "status": "pass",
+      "detail": "no id, content, task_id or trajectory_id overlap"
+    },
+    {
+      "name": "assistant_turns_present",
+      "status": "pass",
+      "detail": "3254 assistant turn(s) across both splits"
+    },
+    {
+      "name": "tokenizer_matches_pinned_revision",
+      "status": "pass",
+      "detail": "tokenizer.json and chat_template.jinja match config expected_sha256"
+    },
+    {
+      "name": "template_roundtrip_train",
+      "status": "pass",
+      "detail": "rows 2713, calls 2790/2790, responses 34/34, roundtrip mismatches 0"
+    },
+    {
+      "name": "template_roundtrip_val",
+      "status": "pass",
+      "detail": "rows 536, calls 546/546, responses 0/0, roundtrip mismatches 0"
+    },
+    {
+      "name": "length_budget_train",
+      "status": "pass",
+      "detail": "max_seq_length=4096; 0 overlong row(s), 0.0% of split"
+    },
+    {
+      "name": "length_budget_val",
+      "status": "pass",
+      "detail": "max_seq_length=4096; 0 overlong row(s), 0.0% of split"
+    },
+    {
+      "name": "reasoning_think_blocks",
+      "status": "pass",
+      "detail": "reasoning_content turns and <think> blocks in assistant spans match"
+    },
+    {
+      "name": "split_sizes",
+      "status": "pass",
+      "detail": "train=2713, val=536"
+    },
+    {
+      "name": "pii_scan",
+      "status": "pass",
+      "detail": "no email/phone/SSN regex signals"
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "summary": {
+    "status": "pass",
+    "errors": 0,
+    "warnings": 0,
+    "train_rows": 2713,
+    "val_rows": 536,
+    "train_over_max": 0,
+    "val_over_max": 0,
+    "train_ready_rows": 2713,
+    "val_ready_rows": 536,
+    "max_seq_length": 4096,
+    "overlong_policy": "drop",
+    "truncated_to_max_rows": false
+  },
+  "schema": {
+    "split": {
+      "train": {
+        "rows": 2713,
+        "unique_ids": 2713,
+        "duplicate_ids": [],
+        "content_hash": "23d02ca770be82c6175ada7a6975de1609981797fdb64f6dc47c026e64c9bf52"
+      },
+      "val": {
+        "rows": 536,
+        "unique_ids": 536,
+        "duplicate_ids": [],
+        "content_hash": "14b695591eaa51b2a84934f0ae94690a654344012ca26c5f3e795d5e9aa1fab5"
+      },
+      "ratio_train": 0.835
+    },
+    "leakage": {
+      "id_overlap": [],
+      "content_overlap": [],
+      "task_id_overlap": [],
+      "trajectory_id_overlap": []
+    },
+    "duplicates": {},
+    "errors": 0,
+    "warnings": 0,
+    "errors_by_split": {
+      "train": 0,
+      "val": 0
+    },
+    "warnings_by_split": {
+      "train": 0,
+      "val": 0
+    }
+  },
+  "pii": {
+    "train": {
+      "rows_with_email": 0,
+      "rows_with_phone": 0,
+      "rows_with_ssn": 0,
+      "examples": []
+    },
+    "val": {
+      "rows_with_email": 0,
+      "rows_with_phone": 0,
+      "rows_with_ssn": 0,
+      "examples": []
+    }
+  },
+  "rendered_samples": {
+    "train": [
+      {
+        "id": "guiwm-step-4fad41ec1f5e3d",
+        "path": "C:\\Users\\hayve\\OneDrive\\Documents\\deepseek-harness\\default-workspace\\worktrees\\minicpm5-agentic-sft\\training\\minicpm5-1b-lora24\\reports\\rendered\\train-guiwm-step-4fad41ec1f5e3d.txt",
+        "chars": 10380
+      }
+    ],
+    "val": [
+      {
+        "id": "guiwm-step-e88d8f152bf867",
+        "path": "C:\\Users\\hayve\\OneDrive\\Documents\\deepseek-harness\\default-workspace\\worktrees\\minicpm5-agentic-sft\\training\\minicpm5-1b-lora24\\reports\\rendered\\val-guiwm-step-e88d8f152bf867.txt",
+        "chars": 6982
+      }
+    ]
+  },
+  "errors_truncated": false,
+  "warnings_truncated": false,
+  "lock_path": "C:\\Users\\hayve\\OneDrive\\Documents\\deepseek-harness\\default-workspace\\worktrees\\minicpm5-agentic-sft\\training\\minicpm5-1b-lora24\\data.lock.json"
+}
