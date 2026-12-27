@@ -21,6 +21,12 @@ screens every model call and reply through the released request and reply rules,
 judge is unavailable. See the [runner README](harness_search/README.md) for the design, exact PowerShell
 commands, tests and known gaps.
 
+## Post-training experiments
+
+- **MiniCPM5-1B LoRA rank 24 SFT (in preparation, December 27, 2026):** configs, a Transformers + PEFT trainer, a data validator and format adapter, a CPU smoke test and a RunPod runbook for the first agentic computer-use experiment. See [training/minicpm5-1b-lora24/README.md](training/minicpm5-1b-lora24/README.md). No GPU training has been run and no benchmark results are claimed.
+- **Agentic computer-use data:** 2,713 train and 536 validation text-only Ubuntu accessibility rows from gui-wm AgentNet, with dataset card, schema, manifest and conversion scripts in [training/agentic-computer-use/](training/agentic-computer-use/README.md).
+- **MiniCPM5-1B provenance and non-Chinese alternatives:** [docs/MINICPM5_PROVENANCE_2026-12-27.md](docs/MINICPM5_PROVENANCE_2026-12-27.md).
+
 ## Earlier development
 
 The sections below record the alpha work that led to the 1.0 release. Acadia and Katahdin are no longer planned, and earlier Atlantic editions stay on Hugging Face as superseded releases.

@@ -1,0 +1,7 @@
+.scratch/
+outputs/
+prepared/
+__pycache__/
+*.pyc
+*.log
+reports/rendered/

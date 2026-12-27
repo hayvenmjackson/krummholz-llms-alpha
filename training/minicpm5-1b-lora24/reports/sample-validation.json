@@ -1,0 +1,467 @@
+{
+  "generated_at": "2026-12-27T12:39:30-05:00",
+  "generated_at_local": "2026-12-27 12:39 Eastern Standard Time",
+  "contract": "agentic-sft-v1",
+  "config": {
+    "path": "C:\\Users\\hayve\\OneDrive\\Documents\\deepseek-harness\\default-workspace\\worktrees\\minicpm5-agentic-sft\\training\\minicpm5-1b-lora24\\config.json",
+    "sha256": "1e47756cf13ba61dc50068e90099e7e0489e4de355ad4c31f06a412e53d4ec56"
+  },
+  "max_seq_length": 4096,
+  "overlong_policy": "drop",
+  "data_dir": "C:\\Users\\hayve\\OneDrive\\Documents\\deepseek-harness\\default-workspace\\worktrees\\minicpm5-agentic-sft\\training\\minicpm5-1b-lora24\\samples",
+  "data": {
+    "train": {
+      "path": "C:\\Users\\hayve\\OneDrive\\Documents\\deepseek-harness\\default-workspace\\worktrees\\minicpm5-agentic-sft\\training\\minicpm5-1b-lora24\\samples\\train.jsonl",
+      "bytes": 12731,
+      "sha256": "72b72ea26894ded3ae361d1de9faa88f3a462b12d5020963a46245bc35e80a3b",
+      "rows": 4,
+      "parse_errors": [],
+      "truncated_to_max_rows": false
+    },
+    "val": {
+      "path": "C:\\Users\\hayve\\OneDrive\\Documents\\deepseek-harness\\default-workspace\\worktrees\\minicpm5-agentic-sft\\training\\minicpm5-1b-lora24\\samples\\val.jsonl",
+      "bytes": 6015,
+      "sha256": "5610708389e6e6effda0ce78296391ba1c100cefa313020153dd98b22b60f7f5",
+      "rows": 2,
+      "parse_errors": [],
+      "truncated_to_max_rows": false
+    }
+  },
+  "tokenizer": {
+    "dir": "C:\\Users\\hayve\\Models\\MiniCPM5-1B\\hf",
+    "loaded": true,
+    "tokenizer.json": {
+      "bytes": 9894271,
+      "sha256": "3e065a558a034185fe299917b398685c1facd0169a9eea1e629eb30c171fed81"
+    },
+    "chat_template.jinja": {
+      "bytes": 9062,
+      "sha256": "7451a05cf1e28a79d97d7c0bc951028c0b1915119bf9046acd06a0e3d931f47c"
+    },
+    "hash_mismatches": [],
+    "class": "TokenizersBackend",
+    "bos_token": "<s>",
+    "eos_token": "</s>",
+    "pad_token": "</s>",
+    "special_tokens": {
+      "<|im_start|>": 130072,
+      "<|im_end|>": 130073,
+      "<s>": 0,
+      "</s>": 1,
+      "<tool_response>": 10,
+      "<function": 18
+    },
+    "chat_template_sha256": "7451a05cf1e28a79d97d7c0bc951028c0b1915119bf9046acd06a0e3d931f47c"
+  },
+  "lengths": {
+    "train": {
+      "tokens": {
+        "n": 4,
+        "min": 754,
+        "mean": 778.5,
+        "p50": 772.0,
+        "p90": 803.7,
+        "p95": 809.8499999999999,
+        "p99": 814.77,
+        "max": 816
+      },
+      "supervised_tokens": {
+        "n": 4,
+        "min": 76,
+        "mean": 86.0,
+        "p50": 88.0,
+        "p90": 91.10000000000001,
+        "p95": 91.55,
+        "p99": 91.91,
+        "max": 92
+      },
+      "assistant_turns": {
+        "n": 4,
+        "min": 2,
+        "mean": 2.8,
+        "p50": 3.0,
+        "p90": 3.0,
+        "p95": 3.0,
+        "p99": 3.0,
+        "max": 3
+      },
+      "characters": {
+        "n": 4,
+        "min": 3308,
+        "mean": 3378.2,
+        "p50": 3344.5,
+        "p90": 3472.2000000000003,
+        "p95": 3494.1,
+        "p99": 3511.62,
+        "max": 3516
+      },
+      "histogram_tokens": {
+        "0-512": 0,
+        "512-1024": 4,
+        "1024-2048": 0,
+        "2048-4096": 0,
+        "4096-8192": 0,
+        "8192-16384": 0,
+        ">16384": 0
+      },
+      "over_max_rows": 0,
+      "over_max_ids": [],
+      "over_max_pct": 0.0,
+      "max_seq_length": 4096,
+      "total_tokens": 3114,
+      "total_supervised_tokens": 344,
+      "mean_tokens_per_row": 778.5
+    },
+    "val": {
+      "tokens": {
+        "n": 2,
+        "min": 750,
+        "mean": 751.0,
+        "p50": 751.0,
+        "p90": 751.8000000000001,
+        "p95": 751.9,
+        "p99": 751.98,
+        "max": 752
+      },
+      "supervised_tokens": {
+        "n": 2,
+        "min": 67,
+        "mean": 76.5,
+        "p50": 76.5,
+        "p90": 84.10000000000001,
+        "p95": 85.05000000000001,
+        "p99": 85.81,
+        "max": 86
+      },
+      "assistant_turns": {
+        "n": 2,
+        "min": 2,
+        "mean": 2.0,
+        "p50": 2.0,
+        "p90": 2.0,
+        "p95": 2.0,
+        "p99": 2.0,
+        "max": 2
+      },
+      "characters": {
+        "n": 2,
+        "min": 3204,
+        "mean": 3214.5,
+        "p50": 3214.5,
+        "p90": 3222.9,
+        "p95": 3223.9500000000003,
+        "p99": 3224.79,
+        "max": 3225
+      },
+      "histogram_tokens": {
+        "0-512": 0,
+        "512-1024": 2,
+        "1024-2048": 0,
+        "2048-4096": 0,
+        "4096-8192": 0,
+        "8192-16384": 0,
+        ">16384": 0
+      },
+      "over_max_rows": 0,
+      "over_max_ids": [],
+      "over_max_pct": 0.0,
+      "max_seq_length": 4096,
+      "total_tokens": 1502,
+      "total_supervised_tokens": 153,
+      "mean_tokens_per_row": 751.0
+    }
+  },
+  "template": {
+    "train": {
+      "rows_rendered": 4,
+      "assistant_spans_checked": 11,
+      "tool_calls_expected": 9,
+      "tool_calls_rendered": 9,
+      "tool_call_roundtrip_mismatches": [],
+      "tool_responses_expected": 8,
+      "tool_responses_rendered": 8,
+      "reasoning_turns": 4,
+      "think_blocks_in_assistant_spans": 4,
+      "finish_tool_turns": 1
+    },
+    "val": {
+      "rows_rendered": 2,
+      "assistant_spans_checked": 4,
+      "tool_calls_expected": 4,
+      "tool_calls_rendered": 4,
+      "tool_call_roundtrip_mismatches": [],
+      "tool_responses_expected": 3,
+      "tool_responses_rendered": 3,
+      "reasoning_turns": 2,
+      "think_blocks_in_assistant_spans": 2,
+      "finish_tool_turns": 1
+    }
+  },
+  "coverage": {
+    "train": {
+      "sources": {
+        "synthetic-test-fixture": 4
+      },
+      "licenses": {
+        "CC0-1.0 (test fixture only)": 4
+      },
+      "categories": {
+        "browser_text": 2,
+        "desktop_a11y": 2
+      },
+      "task_types": {
+        "settings_change": 1,
+        "open_and_click": 1,
+        "form_submit": 1,
+        "inspect_and_scroll": 1
+      },
+      "apps": {
+        "Example Browser": 2,
+        "Example Notes": 1,
+        "Example Files": 1
+      },
+      "provenances": {
+        "synthetic-test-fixture": 4
+      },
+      "meta_actions": {
+        "click_element": 3,
+        "navigate": 1,
+        "open_app": 1,
+        "finish": 1,
+        "type_text": 1,
+        "press_key": 1,
+        "scroll": 1
+      },
+      "tool_call_names": {
+        "click_element": 3,
+        "navigate": 1,
+        "open_app": 1,
+        "finish": 1,
+        "type_text": 1,
+        "press_key": 1,
+        "scroll": 1
+      },
+      "tool_sets": {
+        "click_element+navigate": 1,
+        "click_element+finish+open_app": 1,
+        "press_key+type_text": 1,
+        "click_element+scroll": 1
+      },
+      "tool_transitions": {
+        "navigate->click_element": 1,
+        "open_app->click_element": 1,
+        "click_element->finish": 1,
+        "type_text->press_key": 1,
+        "click_element->scroll": 1
+      },
+      "rows_with_reasoning": 4,
+      "rows_with_tool_calls": 4,
+      "rows_text_only": 0,
+      "finish_tool_calls": 1
+    },
+    "val": {
+      "sources": {
+        "synthetic-test-fixture": 2
+      },
+      "licenses": {
+        "CC0-1.0 (test fixture only)": 2
+      },
+      "categories": {
+        "browser_text": 1,
+        "desktop_a11y": 1
+      },
+      "task_types": {
+        "scroll_and_finish": 1,
+        "type_and_submit": 1
+      },
+      "apps": {
+        "Example Browser": 1,
+        "Example Mail": 1
+      },
+      "provenances": {
+        "synthetic-test-fixture": 2
+      },
+      "meta_actions": {
+        "scroll": 1,
+        "finish": 1,
+        "type_text": 1,
+        "press_key": 1
+      },
+      "tool_call_names": {
+        "scroll": 1,
+        "finish": 1,
+        "type_text": 1,
+        "press_key": 1
+      },
+      "tool_sets": {
+        "finish+scroll": 1,
+        "press_key+type_text": 1
+      },
+      "tool_transitions": {
+        "scroll->finish": 1,
+        "type_text->press_key": 1
+      },
+      "rows_with_reasoning": 2,
+      "rows_with_tool_calls": 2,
+      "rows_text_only": 0,
+      "finish_tool_calls": 1
+    }
+  },
+  "checks": [
+    {
+      "name": "non_empty_splits",
+      "status": "pass",
+      "detail": "train=4 val=2"
+    },
+    {
+      "name": "schema_and_roles",
+      "status": "pass",
+      "detail": "0 schema/split error(s), 0 warning(s)"
+    },
+    {
+      "name": "train_val_leakage",
+      "status": "pass",
+      "detail": "no id, content, task_id or trajectory_id overlap"
+    },
+    {
+      "name": "assistant_turns_present",
+      "status": "pass",
+      "detail": "15 assistant turn(s) across both splits"
+    },
+    {
+      "name": "tokenizer_matches_pinned_revision",
+      "status": "pass",
+      "detail": "tokenizer.json and chat_template.jinja match config expected_sha256"
+    },
+    {
+      "name": "template_roundtrip_train",
+      "status": "pass",
+      "detail": "rows 4, calls 9/9, responses 8/8, roundtrip mismatches 0"
+    },
+    {
+      "name": "template_roundtrip_val",
+      "status": "pass",
+      "detail": "rows 2, calls 4/4, responses 3/3, roundtrip mismatches 0"
+    },
+    {
+      "name": "length_budget_train",
+      "status": "pass",
+      "detail": "max_seq_length=4096; 0 overlong row(s), 0.0% of split"
+    },
+    {
+      "name": "length_budget_val",
+      "status": "pass",
+      "detail": "max_seq_length=4096; 0 overlong row(s), 0.0% of split"
+    },
+    {
+      "name": "reasoning_think_blocks",
+      "status": "pass",
+      "detail": "reasoning_content turns and <think> blocks in assistant spans match"
+    },
+    {
+      "name": "split_sizes",
+      "status": "warn",
+      "detail": "train=4, val=2"
+    },
+    {
+      "name": "pii_scan",
+      "status": "pass",
+      "detail": "no email/phone/SSN regex signals"
+    }
+  ],
+  "errors": [],
+  "warnings": [
+    {
+      "split": "val",
+      "id": "<split>",
+      "warning": "val has only 2 rows; eval will be noisy"
+    },
+    {
+      "split": "train",
+      "id": "<split>",
+      "warning": "train has only 4 rows; expect a small pilot signal only"
+    }
+  ],
+  "summary": {
+    "status": "pass",
+    "errors": 0,
+    "warnings": 2,
+    "train_rows": 4,
+    "val_rows": 2,
+    "train_over_max": 0,
+    "val_over_max": 0,
+    "train_ready_rows": 4,
+    "val_ready_rows": 2,
+    "max_seq_length": 4096,
+    "overlong_policy": "drop",
+    "truncated_to_max_rows": false
+  },
+  "schema": {
+    "split": {
+      "train": {
+        "rows": 4,
+        "unique_ids": 4,
+        "duplicate_ids": [],
+        "content_hash": "403061ba1d9b8ee523cbad278f4f8e425a32f4649e6b3130cc18d134750dbd46"
+      },
+      "val": {
+        "rows": 2,
+        "unique_ids": 2,
+        "duplicate_ids": [],
+        "content_hash": "cfb1c74b5f25a2a31fc51eafc5b4d389039e72129364ad686812b35e0f82406d"
+      },
+      "ratio_train": 0.6667
+    },
+    "leakage": {
+      "id_overlap": [],
+      "content_overlap": [],
+      "task_id_overlap": [],
+      "trajectory_id_overlap": []
+    },
+    "duplicates": {},
+    "errors": 0,
+    "warnings": 0,
+    "errors_by_split": {
+      "train": 0,
+      "val": 0
+    },
+    "warnings_by_split": {
+      "train": 0,
+      "val": 0
+    }
+  },
+  "pii": {
+    "train": {
+      "rows_with_email": 0,
+      "rows_with_phone": 0,
+      "rows_with_ssn": 0,
+      "examples": []
+    },
+    "val": {
+      "rows_with_email": 0,
+      "rows_with_phone": 0,
+      "rows_with_ssn": 0,
+      "examples": []
+    }
+  },
+  "rendered_samples": {
+    "train": [
+      {
+        "id": "sample-browser-001",
+        "path": "C:\\Users\\hayve\\OneDrive\\Documents\\deepseek-harness\\default-workspace\\worktrees\\minicpm5-agentic-sft\\training\\minicpm5-1b-lora24\\.scratch\\reports\\rendered\\train-sample-browser-001.txt",
+        "chars": 3516
+      }
+    ],
+    "val": [
+      {
+        "id": "sample-browser-005",
+        "path": "C:\\Users\\hayve\\OneDrive\\Documents\\deepseek-harness\\default-workspace\\worktrees\\minicpm5-agentic-sft\\training\\minicpm5-1b-lora24\\.scratch\\reports\\rendered\\val-sample-browser-005.txt",
+        "chars": 3204
+      }
+    ]
+  },
+  "errors_truncated": false,
+  "warnings_truncated": false,
+  "ready_dir": "C:\\Users\\hayve\\OneDrive\\Documents\\deepseek-harness\\default-workspace\\worktrees\\minicpm5-agentic-sft\\training\\minicpm5-1b-lora24\\.scratch\\ready-sample",
+  "lock_path": "C:\\Users\\hayve\\OneDrive\\Documents\\deepseek-harness\\default-workspace\\worktrees\\minicpm5-agentic-sft\\training\\minicpm5-1b-lora24\\.scratch\\sample.lock.json"
+}
