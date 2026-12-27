@@ -13,6 +13,14 @@ Source, release files and evaluation evidence for the language models and apps o
 - **Sebago 40K**, a 40,530-parameter on-device field-record reader: [app](https://krummholz.ai/apps/sebago/) · [source and model card](releases/sebago/README.md) · [weights](https://huggingface.co/krummholz-ai/Sebago-40K)
 - [Release notes for 1.0](https://krummholz.ai/field-notes/atlantic-1-0/), [how the models were trained](https://krummholz.ai/llms/training/) and the [Hugging Face organization](https://huggingface.co/krummholz-ai)
 
+## Harness and search kit runner
+
+The released harness gateway and the released search kit run together through one local runner in
+[`harness_search/`](harness_search/README.md). The runner keeps the search kit's trained prompt and tool loop,
+screens every model call and reply through the released request and reply rules, and fails closed when the
+judge is unavailable. See the [runner README](harness_search/README.md) for the design, exact PowerShell
+commands, tests and known gaps.
+
 ## Earlier development
 
 The sections below record the alpha work that led to the 1.0 release. Acadia and Katahdin are no longer planned, and earlier Atlantic editions stay on Hugging Face as superseded releases.
