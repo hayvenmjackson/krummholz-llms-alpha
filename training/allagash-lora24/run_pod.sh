@@ -14,6 +14,8 @@ DATA=/workspace/data
 OUT=/workspace/output/allagash-lora24
 export HF_HOME=/workspace/hf
 export TOKENIZERS_PARALLELISM=false
+# Transformers 5.27 otherwise fetches Hub kernels at model.train(); this run hit a 429.
+export USE_HUB_KERNELS=NO
 
 mkdir -p "$RUN" "$DATA" "$OUT" "$REPO/training/allagash-lora24/reports"
 exec > >(tee -a "$RUN/run.log") 2>&1
@@ -53,7 +55,8 @@ echo "=== validate and lock ==="
   --config training/allagash-lora24/config.json \
   --data-dir "$DATA/allagash-sft" \
   --report training/allagash-lora24/reports/data-validation.json \
-  --write-lock "$DATA/allagash-sft/data.lock.json"
+  --write-lock "$REPO/training/allagash-lora24/data.lock.json"
+cp "$REPO/training/allagash-lora24/data.lock.json" "$DATA/allagash-sft/data.lock.json"
 
 echo "=== dry run ==="
 "$TRAIN" training/minicpm5-1b-lora24/train_sft.py --config training/allagash-lora24/config.json --dry-run

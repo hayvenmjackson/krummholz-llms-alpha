@@ -44,6 +44,11 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import data_contract as dc  # noqa: E402
 
+# Transformers 5.27 enables Hub kernelization by default. At model.train() it calls the
+# Hugging Face kernel registry, which made an anonymous training run fail with a 429 on
+# kernels-community/activation. This trainer is a local BF16 LoRA loop; keep it offline.
+os.environ.setdefault("USE_HUB_KERNELS", "NO")
+
 DEFAULT_CONFIG = HERE / "config.json"
 REPO_ROOT = HERE.parents[1]
 EXPERIMENT_RE = re.compile(r"^[a-z0-9][a-z0-9._-]*$")

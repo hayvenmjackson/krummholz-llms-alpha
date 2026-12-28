@@ -39,6 +39,11 @@ Pod: `allagash-lora24-sft`, NVIDIA A40 48 GB, Secure Cloud, CA-MTL-1, $0.59/hr, 
 
 The setup script (`/workspace/setup.sh`) installs the training and vLLM environments and downloads MiniCPM5-1B and the OLMo 3 7B teacher. `run_pod.sh` then runs the pipeline. Artifacts are exported to `/workspace/export` and served on port 8000; the lead downloads them, then terminates the pod.
 
+Two operational notes from the live run:
+
+- **Data transfer.** Seven of the 30 gui-wm shards on Hugging Face now serve different byte sizes than the pinned `source_manifest.json` (for example `chrome-part-00034.parquet` is 36,633,908 bytes on the Hub versus 40,566,068 bytes in the manifest). The canonical local `train.jsonl` and `val.jsonl` were therefore uploaded to the pod over its HTTP port (SHA-256 matched `de0cc365...` and `5d6aeed6...`) and used for the run. `fetch_shards.py` will fail closed on that drift; it is kept for the day the Hub files match the manifest, not as the source for this run.
+- **Transformers 5.27 kernel fetch.** The first training start crashed at `model.train()` because Transformers 5.27 tries to fetch `kernels-community/activation` metadata from Hugging Face, and the anonymous IP hit a 429. The run sets `USE_HUB_KERNELS=NO` in `run_pod.sh`, `train_sft.py` and `eval_identity.py`. That keeps the local BF16 LoRA loop offline and is required for this environment.
+
 ## Local checks before the run
 
 - `python -m unittest tests.test_identity` passes 5 tests (identity-v3 plus Allagash v4).

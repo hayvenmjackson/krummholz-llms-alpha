@@ -9,8 +9,12 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
+
+# Avoid the Transformers 5.27 Hub-kernel fetch described in train_sft.py.
+os.environ.setdefault("USE_HUB_KERNELS", "NO")
 
 import torch
 from peft import PeftModel
