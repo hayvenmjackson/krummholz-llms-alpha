@@ -150,6 +150,25 @@ def filter_identity(records: list[dict]) -> tuple[list[dict], dict]:
     return kept, dropped
 
 
+def dedupe_content(rows: list[dict]) -> tuple[list[dict], int]:
+    """Drop exact duplicate training content across the identity sets.
+
+    A general-spec Allagash row and an Allagash-only row can have the same question, system
+    prompt and target. The trainer rejects duplicate content, so keep the first one.
+    """
+    seen: set[str] = set()
+    kept: list[dict] = []
+    dropped = 0
+    for row in rows:
+        digest = content_hash(row)
+        if digest in seen:
+            dropped += 1
+            continue
+        seen.add(digest)
+        kept.append(row)
+    return kept, dropped
+
+
 def cap(rows: list[dict], limit: int, seed: int = SEED) -> list[dict]:
     if not limit or len(rows) <= limit:
         return rows
@@ -196,6 +215,17 @@ def main() -> int:
     print("identity post-filter dropped", {"general": gen_dropped, "allagash": all_dropped}, flush=True)
     gen_train = cap(gen_train, args.general_cap)
     all_train = cap(all_train, args.allagash_cap)
+    gen_train, gen_dup = dedupe_content(gen_train)
+    all_train, all_dup = dedupe_content(gen_train + all_train)
+    # The second dedupe keeps the general row when the same content exists in both sets.
+    all_train = [r for r in all_train if r["meta"].get("spec") == "identity-allagash-v4"]
+    gen_train = [r for r in gen_train if r["meta"].get("spec") == "identity-v4"]
+    gen_val, gen_val_dup = dedupe_content(gen_val)
+    all_val, all_val_dup = dedupe_content(gen_val + all_val)
+    all_val = [r for r in all_val if r["meta"].get("spec") == "identity-allagash-v4"]
+    gen_val = [r for r in gen_val if r["meta"].get("spec") == "identity-v4"]
+    print("identity duplicate content dropped", {"general_train": gen_dup, "allagash_train": all_dup,
+                                                 "general_val": gen_val_dup, "allagash_val": all_val_dup}, flush=True)
     print("identity rows", {"general": {"train": len(gen_train), "val": len(gen_val)},
                             "allagash": {"train": len(all_train), "val": len(all_val)}}, flush=True)
 
