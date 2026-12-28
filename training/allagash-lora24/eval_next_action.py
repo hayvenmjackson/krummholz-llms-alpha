@@ -10,6 +10,7 @@ import argparse
 import json
 import os
 import random
+import re
 import sys
 from pathlib import Path
 
@@ -41,6 +42,9 @@ def load(model_dir: str, adapter: str | None):
     return tokenizer, model
 
 
+CONTROL_TOKEN_RE = re.compile(r"<\|im_(?:start|end)\|>|<s>|</s>|<unk>|<\|im_sep\|>")
+
+
 def generate(tokenizer, model, prompt: str, max_new_tokens: int) -> str:
     inputs = tokenizer(prompt, return_tensors="pt", add_special_tokens=False).to("cuda")
     with torch.inference_mode():
@@ -52,7 +56,10 @@ def generate(tokenizer, model, prompt: str, max_new_tokens: int) -> str:
             eos_token_id=eos_ids(tokenizer),
             use_cache=True,
         )
-    return tokenizer.decode(out[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True).strip()
+    # The MiniCPM tokenizer treats <function> and <param> as special tokens. Decode them
+    # (skip_special_tokens=False) and strip only role/control tokens, as train_sft.py does.
+    raw = tokenizer.decode(out[0][inputs["input_ids"].shape[1]:], skip_special_tokens=False)
+    return CONTROL_TOKEN_RE.sub("", raw).strip()
 
 
 def main() -> int:
