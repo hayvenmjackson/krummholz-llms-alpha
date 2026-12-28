@@ -1,4 +1,4 @@
-﻿# Krummholz LLMs
+# Krummholz LLMs
 
 [![Offline harness checks](https://github.com/hayvenmjackson/krummholz-llms-alpha/actions/workflows/harness-checks.yml/badge.svg)](https://github.com/hayvenmjackson/krummholz-llms-alpha/actions/workflows/harness-checks.yml)
 
@@ -23,7 +23,7 @@ commands, tests and known gaps.
 
 ## Post-training experiments
 
-- **MiniCPM5-1B LoRA rank 24 SFT (in preparation, December 27, 2026):** configs, a Transformers + PEFT trainer, a data validator and format adapter, a CPU smoke test and a RunPod runbook for the first agentic computer-use experiment. See [training/minicpm5-1b-lora24/README.md](training/minicpm5-1b-lora24/README.md). No GPU training has been run and no benchmark results are claimed.
+- **Allagash (MiniCPM5-1B) first LoRA rank 24 run (December 28, 2026):** completed on an A40. Mixed 3,335 training rows of computer-use and Krummholz identity data, 608 validation rows; base val loss 2.2643, best epoch 1 val loss 0.5119. Identity probes: base 2/12, adapter 12/12 automated but 10/12 manual (two false passes). Next-action: 2/64 exact, 64/64 tool-call parse; the model learns format but not grounding. Total spend $2.74; adapter_best and reports in [training/allagash-lora24/](training/allagash-lora24/README.md); not a product release.
 - **Non-OLMo Western alternatives (December 28, 2026):** [docs/ALTERNATIVES_2026-12-28.md](docs/ALTERNATIVES_2026-12-28.md).
 - **Agentic computer-use data:** 2,713 train and 536 validation text-only Ubuntu accessibility rows from gui-wm AgentNet, with dataset card, schema, manifest and conversion scripts in [training/agentic-computer-use/](training/agentic-computer-use/README.md).
 - **MiniCPM5-1B provenance and non-Chinese alternatives:** [docs/MINICPM5_PROVENANCE_2026-12-27.md](docs/MINICPM5_PROVENANCE_2026-12-27.md).
