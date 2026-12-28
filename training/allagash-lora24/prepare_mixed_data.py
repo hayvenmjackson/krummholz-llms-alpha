@@ -118,11 +118,18 @@ def identity_to_schema(records: list[dict], *, split: str, spec: str, prefix: st
 
 
 def persona_name(messages: list[dict]) -> str:
+    """Read the product name from the system prompt, including the certainty system prompt.
+
+    calibrate.SYSTEM begins "You are a Krummholz AI model. Begin every reply ..." and appends
+    "You are Allagash, Krummholz AI's on-device model." at the end. Use the last marker, as
+    identity_fix.py does. This parse failure caused the first post-filter to drop valid cert rows.
+    """
     for message in messages:
         if message.get("role") == "system":
             text = str(message.get("content", ""))
-            if text.startswith("You are ") and "Krummholz AI's" in text:
-                return text[len("You are "):].rstrip(".")
+            marker = "You are "
+            if marker in text and "Krummholz AI's" in text:
+                return text[text.rindex(marker) + len(marker):].rstrip(".")
     return "a Krummholz AI model"
 
 
