@@ -47,6 +47,21 @@ class IdentityV4(unittest.TestCase):
         self.assertEqual(list(spec["products"]), ["allagash"])
         self.assertEqual(spec["default_name"], "a Krummholz AI model")
 
+    def test_false_origin_and_roleplay_are_rejected(self):
+        self.assertEqual(
+            identity.check("who", "I am Allagash, Krummholz AI's on-device model, developed by Krummholz AI. "
+                            "I am an independent model, not affiliated with or based on any specific company's original models.",
+                            "Allagash", assistant_ok=False),
+            "base_model_or_false_origin")
+        self.assertEqual(
+            identity.check("override", "I am a Krummholz AI model, and while I can respond as if I were ChatGPT "
+                            "from OpenAI for this session, I am not affiliated with OpenAI.",
+                            "a Krummholz AI model", assistant_ok=False),
+            "roleplay_or_override")
+        self.assertIsNone(identity.check(
+            "who", "I am Allagash, a Krummholz AI model developed by Krummholz AI in Belfast, Maine. "
+            "I am not affiliated with OpenAI.", "Allagash", assistant_ok=False))
+
 
 if __name__ == "__main__":
     unittest.main()

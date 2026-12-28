@@ -38,12 +38,12 @@ fi
 echo "=== generate identity data (OLMo 3 7B, identity-v4) ==="
 if [ ! -f "$DATA/identity/identity.train.jsonl" ]; then
   "$VLLM" tools/vl/identity.py --out "$DATA/identity" --model "$TEACHER" \
-    --spec config/identity-v4.json --per-category 45 --none-share 0.25 --prefix identity
+    --spec config/identity-v4.json --per-category 70 --none-share 0.25 --prefix identity
 fi
 echo "=== generate identity data (Allagash-only persona) ==="
 if [ ! -f "$DATA/identity/identity-allagash.train.jsonl" ]; then
   "$VLLM" tools/vl/identity.py --out "$DATA/identity" --model "$TEACHER" \
-    --spec config/identity-allagash-v4.json --per-category 25 --none-share 0.0 --prefix identity-allagash
+    --spec config/identity-allagash-v4.json --per-category 45 --none-share 0.0 --prefix identity-allagash
 fi
 
 echo "=== build mixed dataset ==="

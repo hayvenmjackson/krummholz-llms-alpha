@@ -29,7 +29,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "training" / "minicpm5-1b-lora24"))
+sys.path.insert(0, str(ROOT / "tools" / "vl"))
 from data_contract import content_hash  # noqa: E402
+import identity as identity_rules  # noqa: E402
 
 EMAIL_RE = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")
 SEED = 42
@@ -115,6 +117,32 @@ def identity_to_schema(records: list[dict], *, split: str, spec: str, prefix: st
     return rows
 
 
+def persona_name(messages: list[dict]) -> str:
+    for message in messages:
+        if message.get("role") == "system":
+            text = str(message.get("content", ""))
+            if text.startswith("You are ") and "Krummholz AI's" in text:
+                return text[len("You are "):].rstrip(".")
+    return "a Krummholz AI model"
+
+
+def filter_identity(records: list[dict]) -> tuple[list[dict], dict]:
+    """Re-run the deterministic identity check on the generated targets before mixing."""
+    kept, dropped = [], {}
+    for rec in records:
+        body = rec.get("target", "")
+        if body.startswith("<certainty>"):
+            body = body.split("</certainty>", 1)[-1].strip()
+        name = persona_name(rec.get("messages", []))
+        why = identity_rules.check(rec.get("category", ""), body, name,
+                                   assistant_ok=name.lower() in {"acadia", "katahdin"})
+        if why:
+            dropped[why] = dropped.get(why, 0) + 1
+            continue
+        kept.append(rec)
+    return kept, dropped
+
+
 def cap(rows: list[dict], limit: int, seed: int = SEED) -> list[dict]:
     if not limit or len(rows) <= limit:
         return rows
@@ -140,14 +168,25 @@ def main() -> int:
     cu_val, cu_val_stats = clean_split(load_jsonl(converted / "val.jsonl"), "val")
     print("computer-use", cu_train_stats, cu_val_stats, flush=True)
 
-    gen_train = identity_to_schema(load_jsonl(identity_dir / "identity.train.jsonl"), split="train",
+    gen_train_src = load_jsonl(identity_dir / "identity.train.jsonl")
+    gen_val_src = load_jsonl(identity_dir / "identity.val.jsonl")
+    gen_src, gen_dropped = filter_identity(gen_train_src + gen_val_src)
+    gen_train_ids = {x.get("id") for x in gen_train_src}
+    gen_val_ids = {x.get("id") for x in gen_val_src}
+    gen_train = identity_to_schema([r for r in gen_src if r.get("id") in gen_train_ids], split="train",
                                    spec="identity-v4", prefix="identity")
-    gen_val = identity_to_schema(load_jsonl(identity_dir / "identity.val.jsonl"), split="val",
+    gen_val = identity_to_schema([r for r in gen_src if r.get("id") in gen_val_ids], split="val",
                                  spec="identity-v4", prefix="identity")
-    all_train = identity_to_schema(load_jsonl(identity_dir / "identity-allagash.train.jsonl"), split="train",
+    all_train_src = load_jsonl(identity_dir / "identity-allagash.train.jsonl")
+    all_val_src = load_jsonl(identity_dir / "identity-allagash.val.jsonl")
+    all_src, all_dropped = filter_identity(all_train_src + all_val_src)
+    all_train_ids = {x.get("id") for x in all_train_src}
+    all_val_ids = {x.get("id") for x in all_val_src}
+    all_train = identity_to_schema([r for r in all_src if r.get("id") in all_train_ids], split="train",
                                    spec="identity-allagash-v4", prefix="identity-allagash")
-    all_val = identity_to_schema(load_jsonl(identity_dir / "identity-allagash.val.jsonl"), split="val",
+    all_val = identity_to_schema([r for r in all_src if r.get("id") in all_val_ids], split="val",
                                  spec="identity-allagash-v4", prefix="identity-allagash")
+    print("identity post-filter dropped", {"general": gen_dropped, "allagash": all_dropped}, flush=True)
     gen_train = cap(gen_train, args.general_cap)
     all_train = cap(all_train, args.allagash_cap)
     print("identity rows", {"general": {"train": len(gen_train), "val": len(gen_val)},
