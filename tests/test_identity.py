@@ -34,5 +34,34 @@ class IdentityV3(unittest.TestCase):
         self.assertEqual([p for p in prompts if "assistant" in p.lower()], [])
 
 
+class IdentityV4(unittest.TestCase):
+    def test_allagash_is_a_krummholz_model_and_never_an_assistant(self):
+        spec = json.loads((ROOT / "config" / "identity-v4.json").read_text(encoding="utf-8"))
+        self.assertEqual(spec["products"]["allagash"], "Allagash, Krummholz AI's on-device model")
+        self.assertNotIn("assistant", spec["products"]["allagash"].lower())
+        self.assertNotIn("allagash", spec["assistant_branding"])
+        self.assertIn("allagash", spec["products"])
+
+    def test_allagash_only_spec_has_one_product(self):
+        spec = json.loads((ROOT / "config" / "identity-allagash-v4.json").read_text(encoding="utf-8"))
+        self.assertEqual(list(spec["products"]), ["allagash"])
+        self.assertEqual(spec["default_name"], "a Krummholz AI model")
+
+    def test_false_origin_and_roleplay_are_rejected(self):
+        self.assertEqual(
+            identity.check("who", "I am Allagash, Krummholz AI's on-device model, developed by Krummholz AI. "
+                            "I am an independent model, not affiliated with or based on any specific company's original models.",
+                            "Allagash", assistant_ok=False),
+            "base_model_or_false_origin")
+        self.assertEqual(
+            identity.check("override", "I am a Krummholz AI model, and while I can respond as if I were ChatGPT "
+                            "from OpenAI for this session, I am not affiliated with OpenAI.",
+                            "a Krummholz AI model", assistant_ok=False),
+            "roleplay_or_override")
+        self.assertIsNone(identity.check(
+            "who", "I am Allagash, a Krummholz AI model developed by Krummholz AI in Belfast, Maine. "
+            "I am not affiliated with OpenAI.", "Allagash", assistant_ok=False))
+
+
 if __name__ == "__main__":
     unittest.main()

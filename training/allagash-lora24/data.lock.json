@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-28T18:10:32+00:00",
+  "contract": "agentic-sft-v1",
+  "max_seq_length": 4096,
+  "overlong_policy": "drop",
+  "train": {
+    "file": "/workspace/data/allagash-sft/train.jsonl",
+    "bytes": 28328536,
+    "sha256": "071702ae5696e76348cca59bbc2aec13831c0a34b19e3ed3a683109471054f12",
+    "rows": 3335,
+    "over_max_rows": 0
+  },
+  "val": {
+    "file": "/workspace/data/allagash-sft/val.jsonl",
+    "bytes": 5061839,
+    "sha256": "22a99df2d974f96e534311339af1b0b6b429841c816c104c9628b9dd4546c451",
+    "rows": 608,
+    "over_max_rows": 0
+  },
+  "tokenizer": {
+    "tokenizer_json_sha256": "3e065a558a034185fe299917b398685c1facd0169a9eea1e629eb30c171fed81",
+    "chat_template_sha256": "7451a05cf1e28a79d97d7c0bc951028c0b1915119bf9046acd06a0e3d931f47c"
+  },
+  "config_sha256": "f8784a6509022f860abf6854a10d583d9ae810b03f41a94035660058dedf8299"
+}

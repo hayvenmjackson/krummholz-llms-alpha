@@ -1,0 +1,155 @@
+[18:11:40] model weights verified: model-00000-of-00001.safetensors sha256=7ab8fd86563125929be78aeec8cb3969c7ed2ead3be1ab9d3ec0a9fa69c8660d
+[18:11:45] GPU: {'name': 'NVIDIA A40', 'vram_bytes': 50901745664, 'vram_gb': 50.9, 'compute_capability': '8.6', 'device_count': 1}
+[18:11:45] LoRA: r=24 alpha=48 dropout=0.05 targets=['q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj']
+[18:11:45] trainable params: 16,809,984 (1.5556% of base), tensors: 336, dtypes: ['float32'], adapter BF16 33.62 MB; frozen base: 1,080,632,832
+[18:12:08] data: train 3335 rows / 8,584,216 tokens; val 608 rows / 1,532,815 tokens; max_seq_length=4096
+[18:12:08] plan: 627 steps (209 per epoch x 3 epochs, effective batch 16), warmup 19, lr 0.0002, scheduler cosine, seed 42
+[18:12:08] manifest: /workspace/output/allagash-lora24/run_manifest.json
+[18:12:08] resolved config: /workspace/output/allagash-lora24/config.resolved.json
+[18:12:08] evaluating base adapter state (LoRA B is zero, so this is the base model) ...
+[18:14:08] base val: loss=2.264347 ppl=9.6248 token_acc=0.620513
+[18:14:08] epoch 1/3: 1668 micro-batches, 209 optimizer steps
+[18:14:28] step 1/627 epoch 1: loss=2.2544 lr=1.053e-05 grad_norm=5.794 tokens=44445 supervised=657 tok/s=2222 secs=20.00
+[18:15:45] step 5/627 epoch 1: loss=1.9819 lr=5.263e-05 grad_norm=4.081 tokens=32022 supervised=733 tok/s=1780 secs=17.99
+[18:17:21] step 10/627 epoch 1: loss=1.3847 lr=1.053e-04 grad_norm=2.048 tokens=38598 supervised=719 tok/s=2159 secs=17.88
+[18:19:02] step 15/627 epoch 1: loss=0.9484 lr=1.579e-04 grad_norm=1.320 tokens=44850 supervised=646 tok/s=1979 secs=22.67
+[18:20:44] step 20/627 epoch 1: loss=1.0057 lr=2.000e-04 grad_norm=1.827 tokens=38111 supervised=762 tok/s=2305 secs=16.53
+[18:22:19] step 25/627 epoch 1: loss=0.7913 lr=2.000e-04 grad_norm=1.429 tokens=40811 supervised=1343 tok/s=2268 secs=17.99
+[18:23:56] step 30/627 epoch 1: loss=0.7331 lr=1.999e-04 grad_norm=1.039 tokens=40951 supervised=718 tok/s=2254 secs=18.17
+[18:25:30] step 35/627 epoch 1: loss=0.7304 lr=1.997e-04 grad_norm=0.942 tokens=44805 supervised=685 tok/s=2486 secs=18.02
+[18:27:11] step 40/627 epoch 1: loss=0.8298 lr=1.995e-04 grad_norm=0.982 tokens=38963 supervised=744 tok/s=2019 secs=19.30
+[18:28:40] step 45/627 epoch 1: loss=0.6105 lr=1.992e-04 grad_norm=0.810 tokens=38139 supervised=735 tok/s=2293 secs=16.64
+[18:30:13] step 50/627 epoch 1: loss=0.6381 lr=1.988e-04 grad_norm=1.025 tokens=37780 supervised=745 tok/s=2289 secs=16.51
+[18:31:43] step 55/627 epoch 1: loss=0.8065 lr=1.984e-04 grad_norm=1.405 tokens=40235 supervised=776 tok/s=2171 secs=18.53
+[18:33:19] step 60/627 epoch 1: loss=0.4601 lr=1.979e-04 grad_norm=0.737 tokens=43983 supervised=662 tok/s=2249 secs=19.56
+[18:35:01] step 65/627 epoch 1: loss=0.8143 lr=1.973e-04 grad_norm=0.897 tokens=41754 supervised=706 tok/s=1990 secs=20.99
+[18:36:41] step 70/627 epoch 1: loss=0.6221 lr=1.967e-04 grad_norm=0.856 tokens=34648 supervised=699 tok/s=2012 secs=17.22
+[18:38:06] step 75/627 epoch 1: loss=0.7550 lr=1.960e-04 grad_norm=1.243 tokens=41494 supervised=755 tok/s=2122 secs=19.56
+[18:39:49] step 80/627 epoch 1: loss=0.5097 lr=1.952e-04 grad_norm=0.922 tokens=44297 supervised=619 tok/s=2262 secs=19.59
+[18:41:21] step 85/627 epoch 1: loss=0.6537 lr=1.944e-04 grad_norm=0.886 tokens=34500 supervised=793 tok/s=2007 secs=17.19
+[18:42:57] step 90/627 epoch 1: loss=0.6164 lr=1.935e-04 grad_norm=0.818 tokens=44943 supervised=696 tok/s=2354 secs=19.09
+[18:44:34] step 95/627 epoch 1: loss=0.8046 lr=1.926e-04 grad_norm=0.820 tokens=39058 supervised=799 tok/s=2206 secs=17.71
+[18:46:07] step 100/627 epoch 1: loss=0.6227 lr=1.916e-04 grad_norm=1.042 tokens=41874 supervised=688 tok/s=2222 secs=18.85
+[18:47:44] step 105/627 epoch 1: loss=0.5214 lr=1.905e-04 grad_norm=0.865 tokens=41098 supervised=716 tok/s=2139 secs=19.21
+[18:49:18] step 110/627 epoch 1: loss=0.3797 lr=1.894e-04 grad_norm=0.523 tokens=50843 supervised=641 tok/s=2452 secs=20.74
+[18:50:57] step 115/627 epoch 1: loss=0.6684 lr=1.882e-04 grad_norm=0.836 tokens=40543 supervised=701 tok/s=2058 secs=19.70
+[18:52:41] step 120/627 epoch 1: loss=0.3584 lr=1.869e-04 grad_norm=0.660 tokens=50863 supervised=571 tok/s=2292 secs=22.19
+[18:54:27] step 125/627 epoch 1: loss=0.4560 lr=1.856e-04 grad_norm=0.802 tokens=50122 supervised=622 tok/s=2202 secs=22.76
+[18:56:03] step 130/627 epoch 1: loss=0.4081 lr=1.843e-04 grad_norm=0.761 tokens=44408 supervised=655 tok/s=2065 secs=21.51
+[18:57:39] step 135/627 epoch 1: loss=0.3911 lr=1.829e-04 grad_norm=0.729 tokens=46339 supervised=667 tok/s=2433 secs=19.04
+[18:59:20] step 140/627 epoch 1: loss=0.5612 lr=1.814e-04 grad_norm=1.039 tokens=33275 supervised=778 tok/s=1578 secs=21.08
+[19:01:00] step 145/627 epoch 1: loss=0.5035 lr=1.799e-04 grad_norm=0.935 tokens=39820 supervised=697 tok/s=1992 secs=19.99
+[19:02:35] step 150/627 epoch 1: loss=0.6953 lr=1.783e-04 grad_norm=0.889 tokens=41034 supervised=801 tok/s=1892 secs=21.68
+[19:04:08] step 155/627 epoch 1: loss=0.5160 lr=1.766e-04 grad_norm=0.731 tokens=38885 supervised=752 tok/s=2298 secs=16.92
+[19:05:46] step 160/627 epoch 1: loss=0.4059 lr=1.750e-04 grad_norm=0.944 tokens=37606 supervised=664 tok/s=2079 secs=18.09
+[19:07:21] step 165/627 epoch 1: loss=0.3644 lr=1.732e-04 grad_norm=0.673 tokens=44007 supervised=633 tok/s=2106 secs=20.90
+[19:09:00] step 170/627 epoch 1: loss=0.6120 lr=1.714e-04 grad_norm=1.303 tokens=42627 supervised=718 tok/s=1978 secs=21.55
+[19:10:45] step 175/627 epoch 1: loss=0.5825 lr=1.696e-04 grad_norm=0.988 tokens=41061 supervised=708 tok/s=1768 secs=23.22
+[19:12:26] step 180/627 epoch 1: loss=0.4373 lr=1.677e-04 grad_norm=0.744 tokens=48359 supervised=624 tok/s=2317 secs=20.87
+[19:14:01] step 185/627 epoch 1: loss=0.4272 lr=1.658e-04 grad_norm=0.687 tokens=39129 supervised=670 tok/s=2577 secs=15.18
+[19:15:35] step 190/627 epoch 1: loss=0.6859 lr=1.638e-04 grad_norm=0.981 tokens=37042 supervised=713 tok/s=2033 secs=18.22
+[19:17:06] step 195/627 epoch 1: loss=0.4230 lr=1.618e-04 grad_norm=0.690 tokens=38558 supervised=683 tok/s=2360 secs=16.34
+[19:18:42] step 200/627 epoch 1: loss=0.6539 lr=1.598e-04 grad_norm=0.879 tokens=34001 supervised=875 tok/s=2098 secs=16.21
+[19:20:08] step 205/627 epoch 1: loss=0.6368 lr=1.577e-04 grad_norm=0.949 tokens=31939 supervised=819 tok/s=1828 secs=17.47
+[19:21:10] step 209/627 epoch 1: loss=0.4652 lr=1.560e-04 grad_norm=1.115 tokens=18776 supervised=275 tok/s=2235 secs=8.40
+[19:23:11] eval [epoch-end] step 209/627: loss=0.511918 ppl=1.6685 token_acc=0.876766 rows=608 secs=121.08
+[19:23:12] new best val loss 0.511918 at step 209; saved /workspace/output/allagash-lora24/adapter_best
+[19:23:12] saved checkpoint /workspace/output/allagash-lora24/checkpoint-step-209
+[19:23:12] epoch 2/3: 1668 micro-batches, 209 optimizer steps
+[19:23:27] step 210/627 epoch 2: loss=0.4155 lr=1.556e-04 grad_norm=0.601 tokens=44486 supervised=726 tok/s=2862 secs=15.55
+[19:24:44] step 215/627 epoch 2: loss=0.5463 lr=1.534e-04 grad_norm=0.936 tokens=36237 supervised=765 tok/s=2548 secs=14.22
+[19:26:05] step 220/627 epoch 2: loss=0.4005 lr=1.512e-04 grad_norm=0.793 tokens=39778 supervised=672 tok/s=2614 secs=15.22
+[19:27:23] step 225/627 epoch 2: loss=0.3423 lr=1.490e-04 grad_norm=0.778 tokens=44793 supervised=682 tok/s=2634 secs=17.00
+[19:28:39] step 230/627 epoch 2: loss=0.4097 lr=1.467e-04 grad_norm=0.847 tokens=33476 supervised=747 tok/s=2650 secs=12.63
+[19:29:52] step 235/627 epoch 2: loss=0.2845 lr=1.444e-04 grad_norm=0.515 tokens=47085 supervised=600 tok/s=3024 secs=15.57
+[19:31:08] step 240/627 epoch 2: loss=0.4877 lr=1.421e-04 grad_norm=0.739 tokens=41532 supervised=1280 tok/s=2854 secs=14.55
+[19:32:31] step 245/627 epoch 2: loss=0.5233 lr=1.397e-04 grad_norm=0.922 tokens=44674 supervised=692 tok/s=2462 secs=18.14
+[19:33:49] step 250/627 epoch 2: loss=0.3639 lr=1.373e-04 grad_norm=0.696 tokens=37196 supervised=796 tok/s=2743 secs=13.56
+[19:35:08] step 255/627 epoch 2: loss=0.3275 lr=1.349e-04 grad_norm=0.752 tokens=41229 supervised=734 tok/s=2795 secs=14.75
+[19:36:32] step 260/627 epoch 2: loss=0.3847 lr=1.325e-04 grad_norm=0.780 tokens=43769 supervised=727 tok/s=2590 secs=16.90
+[19:37:48] step 265/627 epoch 2: loss=0.4415 lr=1.300e-04 grad_norm=0.899 tokens=38010 supervised=641 tok/s=2686 secs=14.15
+[19:38:58] step 270/627 epoch 2: loss=0.3428 lr=1.275e-04 grad_norm=0.938 tokens=33518 supervised=712 tok/s=2278 secs=14.71
+[19:40:18] step 275/627 epoch 2: loss=0.4114 lr=1.250e-04 grad_norm=1.022 tokens=31991 supervised=787 tok/s=2565 secs=12.47
+[19:41:40] step 280/627 epoch 2: loss=0.3154 lr=1.225e-04 grad_norm=0.757 tokens=43792 supervised=713 tok/s=2333 secs=18.77
+[19:43:01] step 285/627 epoch 2: loss=0.3435 lr=1.200e-04 grad_norm=0.790 tokens=49912 supervised=762 tok/s=2606 secs=19.15
+[19:44:21] step 290/627 epoch 2: loss=0.3518 lr=1.175e-04 grad_norm=0.829 tokens=39053 supervised=736 tok/s=3052 secs=12.80
+[19:45:41] step 295/627 epoch 2: loss=0.4267 lr=1.149e-04 grad_norm=0.893 tokens=44980 supervised=626 tok/s=3111 secs=14.46
+[19:47:00] step 300/627 epoch 2: loss=0.3461 lr=1.124e-04 grad_norm=0.831 tokens=44024 supervised=644 tok/s=2956 secs=14.89
+[19:48:14] step 305/627 epoch 2: loss=0.2900 lr=1.098e-04 grad_norm=0.614 tokens=44066 supervised=555 tok/s=2958 secs=14.90
+[19:49:32] step 310/627 epoch 2: loss=0.3934 lr=1.072e-04 grad_norm=0.882 tokens=41752 supervised=716 tok/s=2629 secs=15.88
+[19:50:55] step 315/627 epoch 2: loss=0.3380 lr=1.046e-04 grad_norm=0.853 tokens=42337 supervised=639 tok/s=2546 secs=16.63
+[19:52:09] step 320/627 epoch 2: loss=0.3055 lr=1.021e-04 grad_norm=0.698 tokens=45831 supervised=661 tok/s=2960 secs=15.48
+[19:53:24] step 325/627 epoch 2: loss=0.2795 lr=9.948e-05 grad_norm=0.652 tokens=43246 supervised=616 tok/s=2720 secs=15.90
+[19:54:44] step 330/627 epoch 2: loss=0.3315 lr=9.690e-05 grad_norm=0.645 tokens=49657 supervised=660 tok/s=2819 secs=17.61
+[19:56:01] step 335/627 epoch 2: loss=0.4117 lr=9.432e-05 grad_norm=0.881 tokens=35854 supervised=758 tok/s=2747 secs=13.05
+[19:57:17] step 340/627 epoch 2: loss=0.3145 lr=9.174e-05 grad_norm=0.736 tokens=41394 supervised=606 tok/s=2937 secs=14.09
+[19:58:40] step 345/627 epoch 2: loss=0.2947 lr=8.917e-05 grad_norm=0.827 tokens=38969 supervised=664 tok/s=2224 secs=17.52
+[20:00:05] step 350/627 epoch 2: loss=0.2959 lr=8.661e-05 grad_norm=0.925 tokens=40959 supervised=645 tok/s=2433 secs=16.84
+[20:01:19] step 355/627 epoch 2: loss=0.3279 lr=8.405e-05 grad_norm=0.783 tokens=37896 supervised=727 tok/s=2709 secs=13.99
+[20:02:40] step 360/627 epoch 2: loss=0.2948 lr=8.151e-05 grad_norm=0.869 tokens=42676 supervised=695 tok/s=2522 secs=16.92
+[20:04:01] step 365/627 epoch 2: loss=0.3359 lr=7.897e-05 grad_norm=0.843 tokens=41623 supervised=692 tok/s=2710 secs=15.36
+[20:05:21] step 370/627 epoch 2: loss=0.3186 lr=7.645e-05 grad_norm=0.801 tokens=41116 supervised=642 tok/s=2777 secs=14.81
+[20:06:32] step 375/627 epoch 2: loss=0.3427 lr=7.395e-05 grad_norm=0.788 tokens=42138 supervised=677 tok/s=2377 secs=17.73
+[20:07:43] step 380/627 epoch 2: loss=0.5802 lr=7.147e-05 grad_norm=1.296 tokens=36341 supervised=827 tok/s=2755 secs=13.19
+[20:08:58] step 385/627 epoch 2: loss=0.4657 lr=6.900e-05 grad_norm=1.138 tokens=36017 supervised=748 tok/s=2579 secs=13.97
+[20:10:09] step 390/627 epoch 2: loss=0.4150 lr=6.655e-05 grad_norm=1.004 tokens=35513 supervised=682 tok/s=2713 secs=13.09
+[20:11:22] step 395/627 epoch 2: loss=0.3081 lr=6.413e-05 grad_norm=0.833 tokens=34448 supervised=840 tok/s=2689 secs=12.81
+[20:12:36] step 400/627 epoch 2: loss=0.3571 lr=6.173e-05 grad_norm=0.938 tokens=40522 supervised=743 tok/s=2342 secs=17.30
+[20:13:57] step 405/627 epoch 2: loss=0.2628 lr=5.936e-05 grad_norm=0.715 tokens=46843 supervised=683 tok/s=2654 secs=17.65
+[20:15:14] step 410/627 epoch 2: loss=0.2930 lr=5.701e-05 grad_norm=0.696 tokens=43020 supervised=695 tok/s=2664 secs=16.15
+[20:16:35] step 415/627 epoch 2: loss=0.2756 lr=5.469e-05 grad_norm=0.950 tokens=36463 supervised=769 tok/s=2657 secs=13.72
+[20:17:14] step 418/627 epoch 2: loss=0.2992 lr=5.332e-05 grad_norm=0.961 tokens=19518 supervised=254 tok/s=3229 secs=6.04
+[20:19:15] eval [epoch-end] step 418/627: loss=0.532631 ppl=1.7034 token_acc=0.882678 rows=608 secs=120.99
+[20:19:16] saved checkpoint /workspace/output/allagash-lora24/checkpoint-step-418
+[20:19:16] epoch 3/3: 1668 micro-batches, 209 optimizer steps
+[20:19:49] step 420/627 epoch 3: loss=0.2777 lr=5.241e-05 grad_norm=0.891 tokens=36594 supervised=909 tok/s=2298 secs=15.92
+[20:21:05] step 425/627 epoch 3: loss=0.2987 lr=5.015e-05 grad_norm=0.600 tokens=48301 supervised=578 tok/s=2965 secs=16.29
+[20:22:21] step 430/627 epoch 3: loss=0.2066 lr=4.793e-05 grad_norm=0.704 tokens=45412 supervised=674 tok/s=2638 secs=17.21
+[20:23:34] step 435/627 epoch 3: loss=0.1881 lr=4.574e-05 grad_norm=0.792 tokens=40551 supervised=683 tok/s=2910 secs=13.94
+[20:24:55] step 440/627 epoch 3: loss=0.2389 lr=4.359e-05 grad_norm=0.733 tokens=44607 supervised=675 tok/s=2919 secs=15.28
+[20:26:10] step 445/627 epoch 3: loss=0.2124 lr=4.147e-05 grad_norm=0.940 tokens=32559 supervised=711 tok/s=2729 secs=11.93
+[20:27:26] step 450/627 epoch 3: loss=0.2574 lr=3.940e-05 grad_norm=0.855 tokens=40541 supervised=728 tok/s=2862 secs=14.17
+[20:28:42] step 455/627 epoch 3: loss=0.2258 lr=3.736e-05 grad_norm=1.023 tokens=39988 supervised=683 tok/s=2660 secs=15.04
+[20:29:57] step 460/627 epoch 3: loss=0.2308 lr=3.537e-05 grad_norm=0.801 tokens=40239 supervised=729 tok/s=2553 secs=15.76
+[20:31:16] step 465/627 epoch 3: loss=0.2014 lr=3.342e-05 grad_norm=0.826 tokens=40866 supervised=740 tok/s=2427 secs=16.84
+[20:32:27] step 470/627 epoch 3: loss=0.2116 lr=3.152e-05 grad_norm=0.772 tokens=36125 supervised=729 tok/s=2430 secs=14.87
+[20:33:43] step 475/627 epoch 3: loss=0.2362 lr=2.966e-05 grad_norm=0.936 tokens=36742 supervised=689 tok/s=2836 secs=12.95
+[20:35:06] step 480/627 epoch 3: loss=0.2361 lr=2.784e-05 grad_norm=1.097 tokens=39026 supervised=786 tok/s=2370 secs=16.47
+[20:36:17] step 485/627 epoch 3: loss=0.1818 lr=2.608e-05 grad_norm=0.745 tokens=40333 supervised=647 tok/s=2602 secs=15.50
+[20:37:41] step 490/627 epoch 3: loss=0.2584 lr=2.436e-05 grad_norm=0.854 tokens=43487 supervised=705 tok/s=2935 secs=14.81
+[20:38:57] step 495/627 epoch 3: loss=0.2755 lr=2.270e-05 grad_norm=1.064 tokens=36488 supervised=741 tok/s=2813 secs=12.97
+[20:40:19] step 500/627 epoch 3: loss=0.1887 lr=2.109e-05 grad_norm=0.649 tokens=41947 supervised=652 tok/s=2435 secs=17.22
+[20:41:39] step 505/627 epoch 3: loss=0.2338 lr=1.953e-05 grad_norm=0.877 tokens=42549 supervised=690 tok/s=2634 secs=16.16
+[20:42:55] step 510/627 epoch 3: loss=0.1958 lr=1.802e-05 grad_norm=0.724 tokens=44675 supervised=693 tok/s=2902 secs=15.40
+[20:44:12] step 515/627 epoch 3: loss=0.2128 lr=1.657e-05 grad_norm=0.689 tokens=40717 supervised=684 tok/s=2769 secs=14.70
+[20:45:25] step 520/627 epoch 3: loss=0.1956 lr=1.517e-05 grad_norm=0.739 tokens=45177 supervised=702 tok/s=2832 secs=15.95
+[20:46:48] step 525/627 epoch 3: loss=0.2247 lr=1.383e-05 grad_norm=0.802 tokens=45140 supervised=764 tok/s=2559 secs=17.64
+[20:48:00] step 530/627 epoch 3: loss=0.2225 lr=1.255e-05 grad_norm=0.955 tokens=37933 supervised=740 tok/s=2510 secs=15.12
+[20:49:27] step 535/627 epoch 3: loss=0.1994 lr=1.133e-05 grad_norm=0.637 tokens=47846 supervised=644 tok/s=2672 secs=17.91
+[20:50:45] step 540/627 epoch 3: loss=0.2667 lr=1.016e-05 grad_norm=1.035 tokens=44962 supervised=657 tok/s=2692 secs=16.70
+[20:51:59] step 545/627 epoch 3: loss=0.2069 lr=9.056e-06 grad_norm=1.327 tokens=36000 supervised=719 tok/s=2778 secs=12.96
+[20:53:08] step 550/627 epoch 3: loss=0.1844 lr=8.012e-06 grad_norm=0.933 tokens=40423 supervised=648 tok/s=2564 secs=15.76
+[20:54:23] step 555/627 epoch 3: loss=0.3115 lr=7.030e-06 grad_norm=1.011 tokens=50289 supervised=671 tok/s=2782 secs=18.08
+[20:55:45] step 560/627 epoch 3: loss=0.1980 lr=6.110e-06 grad_norm=0.678 tokens=46486 supervised=652 tok/s=2998 secs=15.51
+[20:57:01] step 565/627 epoch 3: loss=0.1731 lr=5.252e-06 grad_norm=0.807 tokens=31339 supervised=798 tok/s=2432 secs=12.88
+[20:58:23] step 570/627 epoch 3: loss=0.3072 lr=4.457e-06 grad_norm=1.240 tokens=42059 supervised=656 tok/s=2855 secs=14.73
+[20:59:42] step 575/627 epoch 3: loss=0.2071 lr=3.726e-06 grad_norm=0.757 tokens=44379 supervised=671 tok/s=2845 secs=15.60
+[21:01:02] step 580/627 epoch 3: loss=0.2431 lr=3.060e-06 grad_norm=0.713 tokens=50980 supervised=619 tok/s=3082 secs=16.54
+[21:02:23] step 585/627 epoch 3: loss=0.2434 lr=2.458e-06 grad_norm=0.776 tokens=46098 supervised=694 tok/s=2904 secs=15.88
+[21:03:37] step 590/627 epoch 3: loss=0.2253 lr=1.921e-06 grad_norm=0.666 tokens=48897 supervised=622 tok/s=2965 secs=16.49
+[21:05:01] step 595/627 epoch 3: loss=0.1995 lr=1.450e-06 grad_norm=1.019 tokens=39826 supervised=741 tok/s=2411 secs=16.52
+[21:06:16] step 600/627 epoch 3: loss=0.1767 lr=1.045e-06 grad_norm=0.664 tokens=40084 supervised=708 tok/s=2410 secs=16.63
+[21:07:37] step 605/627 epoch 3: loss=0.2039 lr=7.054e-07 grad_norm=0.794 tokens=42856 supervised=780 tok/s=2353 secs=18.22
+[21:08:54] step 610/627 epoch 3: loss=0.2407 lr=4.322e-07 grad_norm=1.080 tokens=30987 supervised=887 tok/s=2510 secs=12.35
+[21:10:04] step 615/627 epoch 3: loss=0.2159 lr=2.255e-07 grad_norm=0.681 tokens=44520 supervised=668 tok/s=2998 secs=14.85
+[21:11:24] step 620/627 epoch 3: loss=0.2126 lr=8.542e-08 grad_norm=0.740 tokens=48074 supervised=722 tok/s=2715 secs=17.71
+[21:12:39] step 625/627 epoch 3: loss=0.2371 lr=1.201e-08 grad_norm=0.776 tokens=44192 supervised=635 tok/s=2877 secs=15.36
+[21:12:57] step 627/627 epoch 3: loss=0.2487 lr=1.335e-09 grad_norm=0.988 tokens=21004 supervised=271 tok/s=3418 secs=6.14
+[21:14:58] eval [epoch-end] step 627/627: loss=0.567514 ppl=1.7639 token_acc=0.88166 rows=608 secs=121.01
+[21:14:59] saved checkpoint /workspace/output/allagash-lora24/checkpoint-step-627
+[21:14:59] saved final adapter: /workspace/output/allagash-lora24/adapter_final
+[21:14:59] running greedy next-action generation check on 8 val rows ...
+[21:15:12] generation check: exact 0/8 (tool parse 1.0, name 0.5, args 0.0)
+[21:15:12] wrote metrics: /workspace/output/allagash-lora24/metrics.json
+[21:15:12] completed 627 optimizer steps in 10983.77 s; final val loss=0.567514; best step=209 loss=0.511918; peak GPU allocated=40.69 GB reserved=50.3 GB
+[21:15:12] NOTE: this script does not stop or terminate the pod. Stop billing separately after downloading artifacts.

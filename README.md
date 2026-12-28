@@ -2,15 +2,15 @@
 
 [![Offline harness checks](https://github.com/hayvenmjackson/krummholz-llms-alpha/actions/workflows/harness-checks.yml/badge.svg)](https://github.com/hayvenmjackson/krummholz-llms-alpha/actions/workflows/harness-checks.yml)
 
-[Website](https://krummholz.ai/) · [Model overview](https://krummholz.ai/llms/)
+[Website](https://krummholz.ai/) Â· [Model overview](https://krummholz.ai/llms/)
 
 Source, release files and evaluation evidence for the language models and apps of Krummholz AI LLC. Krummholz AI LLC is a Maine limited liability company. Maine approved its formation on October 29, 2026.
 
 ## Current releases
 
-- **Atlantic 27B 1.0**, open-weight text and image model under Apache 2.0, released December 7, 2026: [model card](https://krummholz.ai/llms/model-cards/atlantic-1-0/) · [release files](releases/atlantic-27b-1.0/README.md) · [weights](https://huggingface.co/krummholz-ai/Atlantic-27B-1.0)
-- **Atlantic Lite 4B 1.0**, the smaller open-weight model for phones and laptops: [model card](https://krummholz.ai/llms/model-cards/atlantic-lite-1-0/) · [release files](releases/atlantic-lite-4b-1.0/README.md) · [weights](https://huggingface.co/krummholz-ai/Atlantic-Lite-4B-1.0)
-- **Sebago 40K**, a 40,530-parameter on-device field-record reader: [app](https://krummholz.ai/apps/sebago/) · [source and model card](releases/sebago/README.md) · [weights](https://huggingface.co/krummholz-ai/Sebago-40K)
+- **Atlantic 27B 1.0**, open-weight text and image model under Apache 2.0, released December 7, 2026: [model card](https://krummholz.ai/llms/model-cards/atlantic-1-0/) Â· [release files](releases/atlantic-27b-1.0/README.md) Â· [weights](https://huggingface.co/krummholz-ai/Atlantic-27B-1.0)
+- **Atlantic Lite 4B 1.0**, the smaller open-weight model for phones and laptops: [model card](https://krummholz.ai/llms/model-cards/atlantic-lite-1-0/) Â· [release files](releases/atlantic-lite-4b-1.0/README.md) Â· [weights](https://huggingface.co/krummholz-ai/Atlantic-Lite-4B-1.0)
+- **Sebago 40K**, a 40,530-parameter on-device field-record reader: [app](https://krummholz.ai/apps/sebago/) Â· [source and model card](releases/sebago/README.md) Â· [weights](https://huggingface.co/krummholz-ai/Sebago-40K)
 - [Release notes for 1.0](https://krummholz.ai/field-notes/atlantic-1-0/), [how the models were trained](https://krummholz.ai/llms/training/) and the [Hugging Face organization](https://huggingface.co/krummholz-ai)
 
 ## Harness and search kit runner
@@ -23,7 +23,8 @@ commands, tests and known gaps.
 
 ## Post-training experiments
 
-- **MiniCPM5-1B LoRA rank 24 SFT (in preparation, December 27, 2026):** configs, a Transformers + PEFT trainer, a data validator and format adapter, a CPU smoke test and a RunPod runbook for the first agentic computer-use experiment. See [training/minicpm5-1b-lora24/README.md](training/minicpm5-1b-lora24/README.md). No GPU training has been run and no benchmark results are claimed.
+- **Allagash (MiniCPM5-1B) first LoRA rank 24 run (December 28, 2026):** completed on an A40. Mixed 3,335 training rows of computer-use and Krummholz identity data, 608 validation rows; base val loss 2.2643, best epoch 1 val loss 0.5119. Identity probes: base 2/12, adapter 12/12 automated but 10/12 manual (two false passes). Next-action: 2/64 exact, 64/64 tool-call parse; the model learns format but not grounding. Total spend $2.74; adapter_best and reports in [training/allagash-lora24/](training/allagash-lora24/README.md); not a product release.
+- **Non-OLMo Western alternatives (December 28, 2026):** [docs/ALTERNATIVES_2026-12-28.md](docs/ALTERNATIVES_2026-12-28.md).
 - **Agentic computer-use data:** 2,713 train and 536 validation text-only Ubuntu accessibility rows from gui-wm AgentNet, with dataset card, schema, manifest and conversion scripts in [training/agentic-computer-use/](training/agentic-computer-use/README.md).
 - **MiniCPM5-1B provenance and non-Chinese alternatives:** [docs/MINICPM5_PROVENANCE_2026-12-27.md](docs/MINICPM5_PROVENANCE_2026-12-27.md).
 
@@ -186,3 +187,4 @@ model, and its parser does not attest the provenance of an imported capture.
 
 This milestone does not include Krummholz training, an S26 performance benchmark,
 a production deployment, or autonomous actions.
+

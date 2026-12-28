@@ -36,6 +36,10 @@ Standalone final validation from this directory:
 python scripts/validate_final.py --data-dir .
 ```
 
+## Reproducibility note, December 28, 2026
+
+Seven of the 30 gui-wm shards now serve different byte sizes from Hugging Face than the pinned `logs/source_manifest.json` records (at both `main` and the pinned dataset revisions). The canonical local `train.jsonl` (2,713 rows, SHA-256 `de0cc365...`) and `val.jsonl` (536 rows, SHA-256 `5d6aeed6...`) remain the frozen artifacts. `training/allagash-lora24/fetch_shards.py` fails closed on the drift; the Allagash A40 run therefore used an upload of the canonical local files over the pod HTTP port and verified both hashes on the pod. Treat the local JSONL and `MANIFEST.json` as the source of truth until the Hub files match the manifest again.
+
 ## Provenance in one paragraph
 
 `gui-wm/agentnet-success-v1` and `gui-wm/agentnet-partial-and-fail-v1` (Apache 2.0) are OSWorld Ubuntu accessibility-tree walks over human AgentNet task instructions. The walker and judge is `Qwen/Qwen3.8-27B` (Apache 2.0, open weight). AgentNet human task instructions are MIT. OSWorld is Apache 2.0. The dataset was converted to text-only next-action rows; AgentNet's Claude 3.7 Sonnet reasoning, screenshots, raw XML and all evaluation sets were excluded. The data was downloaded and converted on December 27, 2026.

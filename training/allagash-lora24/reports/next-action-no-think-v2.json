@@ -1,0 +1,2158 @@
+{
+  "summary": {
+    "n": 64,
+    "mode": "no_think",
+    "adapter": "/workspace/output/allagash-lora24/adapter_best",
+    "parse_rate": 1.0,
+    "name_rate": 0.453125,
+    "args_rate": 0.03125,
+    "exact_rate": 0.03125,
+    "parse_ok": 64,
+    "name_match": 29,
+    "args_match": 2,
+    "exact": 2
+  },
+  "results": [
+    {
+      "id": "guiwm-step-92b9e2cff7fba9",
+      "app": "libreoffice_calc",
+      "generated": "<function name=\"click_element\"><param name=\"element_id\">e042</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_element",
+              "arguments": {
+                "element_id": "e042"
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 79,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_element"
+      ],
+      "parsed_tool_names": [
+        "click_element"
+      ],
+      "parse_ok": true,
+      "name_match": true,
+      "args_match": true,
+      "exact": true
+    },
+    {
+      "id": "guiwm-step-4096d47ce042c7",
+      "app": "gimp",
+      "generated": "<function name=\"click_element\"><param name=\"element_id\">e058</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_element",
+              "arguments": {
+                "element_id": "e017"
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 79,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_element"
+      ],
+      "parsed_tool_names": [
+        "click_element"
+      ],
+      "parse_ok": true,
+      "name_match": true,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-65ec5433a1957e",
+      "app": "gimp",
+      "generated": "<function name=\"click_element\"><param name=\"element_id\">e053</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_element",
+              "arguments": {
+                "element_id": "e077"
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 79,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_element"
+      ],
+      "parsed_tool_names": [
+        "click_element"
+      ],
+      "parse_ok": true,
+      "name_match": true,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-1e49921edec358",
+      "app": "libreoffice_writer",
+      "generated": "<function name=\"click_element\"><param name=\"element_id\">e093</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_at",
+              "arguments": {
+                "x": 1486,
+                "y": 122
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 79,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_at"
+      ],
+      "parsed_tool_names": [
+        "click_element"
+      ],
+      "parse_ok": true,
+      "name_match": false,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-42c55e4df0c72e",
+      "app": "libreoffice_writer",
+      "generated": "<function name=\"click_element\"><param name=\"element_id\">e085</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_element",
+              "arguments": {
+                "element_id": "e043"
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 79,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_element"
+      ],
+      "parsed_tool_names": [
+        "click_element"
+      ],
+      "parse_ok": true,
+      "name_match": true,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-9ef50e6de96b51",
+      "app": "libreoffice_writer",
+      "generated": "<function name=\"click_at\"><param name=\"x\">960</param><param name=\"y\">1105</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_element",
+              "arguments": {
+                "element_id": "e052"
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 92,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_element"
+      ],
+      "parsed_tool_names": [
+        "click_at"
+      ],
+      "parse_ok": true,
+      "name_match": false,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-dbf02cbb3f4b7b",
+      "app": "chrome",
+      "generated": "<function name=\"click_element\"><param name=\"element_id\">e019</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_at",
+              "arguments": {
+                "x": 990,
+                "y": 581
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 79,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_at"
+      ],
+      "parsed_tool_names": [
+        "click_element"
+      ],
+      "parse_ok": true,
+      "name_match": false,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-39df7c08d6e404",
+      "app": "chrome",
+      "generated": "<function name=\"click_element\"><param name=\"element_id\">e019</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_element",
+              "arguments": {
+                "element_id": "e032"
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 79,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_element"
+      ],
+      "parsed_tool_names": [
+        "click_element"
+      ],
+      "parse_ok": true,
+      "name_match": true,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-7944a133c36240",
+      "app": "libreoffice_writer",
+      "generated": "<function name=\"click_element\"><param name=\"element_id\">e073</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_element",
+              "arguments": {
+                "element_id": "e065"
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 79,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_element"
+      ],
+      "parsed_tool_names": [
+        "click_element"
+      ],
+      "parse_ok": true,
+      "name_match": true,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-bb6a0006eb2ffb",
+      "app": "chrome",
+      "generated": "<function name=\"click_at\"><param name=\"x\">960</param><param name=\"y\">88</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_element",
+              "arguments": {
+                "element_id": "e012"
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 90,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_element"
+      ],
+      "parsed_tool_names": [
+        "click_at"
+      ],
+      "parse_ok": true,
+      "name_match": false,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-aa065cd9a3eac0",
+      "app": "os",
+      "generated": "<function name=\"click_element\"><param name=\"element_id\">e007</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "type_text",
+              "arguments": {
+                "text": "lspci -v | grep -i -A 5 vga"
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 79,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "type_text"
+      ],
+      "parsed_tool_names": [
+        "click_element"
+      ],
+      "parse_ok": true,
+      "name_match": false,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-44991e1df5926d",
+      "app": "gimp",
+      "generated": "<function name=\"click_at\"><param name=\"x\">960</param><param name=\"y\">640</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_element",
+              "arguments": {
+                "element_id": "e074"
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 91,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_element"
+      ],
+      "parsed_tool_names": [
+        "click_at"
+      ],
+      "parse_ok": true,
+      "name_match": false,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-288e546f915d4c",
+      "app": "libreoffice_writer",
+      "generated": "<function name=\"click_element\"><param name=\"element_id\">e085</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_at",
+              "arguments": {
+                "x": 1091,
+                "y": 307
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 79,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_at"
+      ],
+      "parsed_tool_names": [
+        "click_element"
+      ],
+      "parse_ok": true,
+      "name_match": false,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-93b7b2e0311881",
+      "app": "libreoffice_writer",
+      "generated": "<function name=\"click_element\"><param name=\"element_id\">e112</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_element",
+              "arguments": {
+                "element_id": "e044"
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 79,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_element"
+      ],
+      "parsed_tool_names": [
+        "click_element"
+      ],
+      "parse_ok": true,
+      "name_match": true,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-2a887f1a91e626",
+      "app": "chrome",
+      "generated": "<function name=\"click_element\"><param name=\"element_id\">e019</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_element",
+              "arguments": {
+                "element_id": "e021"
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 79,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_element"
+      ],
+      "parsed_tool_names": [
+        "click_element"
+      ],
+      "parse_ok": true,
+      "name_match": true,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-1c65a085daa3c8",
+      "app": "gimp",
+      "generated": "<function name=\"click_at\"><param name=\"x\">960</param><param name=\"y\">540</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_element",
+              "arguments": {
+                "element_id": "e063"
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 91,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_element"
+      ],
+      "parsed_tool_names": [
+        "click_at"
+      ],
+      "parse_ok": true,
+      "name_match": false,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-f7acc2cd9da8c0",
+      "app": "libreoffice_writer",
+      "generated": "<function name=\"click_element\"><param name=\"element_id\">e093</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_at",
+              "arguments": {
+                "x": 965,
+                "y": 162
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 79,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_at"
+      ],
+      "parsed_tool_names": [
+        "click_element"
+      ],
+      "parse_ok": true,
+      "name_match": false,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-faed80a781099e",
+      "app": "chrome",
+      "generated": "<function name=\"click_element\"><param name=\"element_id\">e019</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_at",
+              "arguments": {
+                "x": 992,
+                "y": 141
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 79,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_at"
+      ],
+      "parsed_tool_names": [
+        "click_element"
+      ],
+      "parse_ok": true,
+      "name_match": false,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-6009b7831cbb2a",
+      "app": "libreoffice_writer",
+      "generated": "<function name=\"click_element\"><param name=\"element_id\">e085</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_at",
+              "arguments": {
+                "x": 1846,
+                "y": 186
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 79,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_at"
+      ],
+      "parsed_tool_names": [
+        "click_element"
+      ],
+      "parse_ok": true,
+      "name_match": false,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-f89cddf9a500ba",
+      "app": "gimp",
+      "generated": "<function name=\"click_element\"><param name=\"element_id\">e043</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_at",
+              "arguments": {
+                "x": 1812,
+                "y": 251
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 79,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_at"
+      ],
+      "parsed_tool_names": [
+        "click_element"
+      ],
+      "parse_ok": true,
+      "name_match": false,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-d11a87f0d23226",
+      "app": "chrome",
+      "generated": "<function name=\"click_element\"><param name=\"element_id\">e019</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_at",
+              "arguments": {
+                "x": 995,
+                "y": 13
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 79,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_at"
+      ],
+      "parsed_tool_names": [
+        "click_element"
+      ],
+      "parse_ok": true,
+      "name_match": false,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-a2d31c16a0c326",
+      "app": "libreoffice_writer",
+      "generated": "<function name=\"click_element\"><param name=\"element_id\">e085</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_element",
+              "arguments": {
+                "element_id": "e129"
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 79,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_element"
+      ],
+      "parsed_tool_names": [
+        "click_element"
+      ],
+      "parse_ok": true,
+      "name_match": true,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-cd72ad8ed34ba1",
+      "app": "libreoffice_writer",
+      "generated": "<function name=\"click_element\"><param name=\"element_id\">e039</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_element",
+              "arguments": {
+                "element_id": "e036"
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 79,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_element"
+      ],
+      "parsed_tool_names": [
+        "click_element"
+      ],
+      "parse_ok": true,
+      "name_match": true,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-90211c36fbac48",
+      "app": "libreoffice_writer",
+      "generated": "<function name=\"click_element\"><param name=\"element_id\">e039</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_element",
+              "arguments": {
+                "element_id": "e006"
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 79,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_element"
+      ],
+      "parsed_tool_names": [
+        "click_element"
+      ],
+      "parse_ok": true,
+      "name_match": true,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-e84f4e69bd3a4a",
+      "app": "libreoffice_writer",
+      "generated": "<function name=\"click_element\"><param name=\"element_id\">e093</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_at",
+              "arguments": {
+                "x": 1176,
+                "y": 336
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 79,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_at"
+      ],
+      "parsed_tool_names": [
+        "click_element"
+      ],
+      "parse_ok": true,
+      "name_match": false,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-b871ce6cc3fadc",
+      "app": "libreoffice_writer",
+      "generated": "<function name=\"click_element\"><param name=\"element_id\">e112</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_at",
+              "arguments": {
+                "x": 789,
+                "y": 303
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 79,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_at"
+      ],
+      "parsed_tool_names": [
+        "click_element"
+      ],
+      "parse_ok": true,
+      "name_match": false,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-e9d79ea6007f40",
+      "app": "os",
+      "generated": "<function name=\"click_at\"><param name=\"x\">960</param><param name=\"y\">104</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_element",
+              "arguments": {
+                "element_id": "e004"
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 91,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_element"
+      ],
+      "parsed_tool_names": [
+        "click_at"
+      ],
+      "parse_ok": true,
+      "name_match": false,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-19fb1f9a97cf26",
+      "app": "libreoffice_calc",
+      "generated": "<function name=\"click_at\"><param name=\"x\">960</param><param name=\"y\">182</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_at",
+              "arguments": {
+                "x": 426,
+                "y": 144
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 91,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_at"
+      ],
+      "parsed_tool_names": [
+        "click_at"
+      ],
+      "parse_ok": true,
+      "name_match": true,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-6b8216a72f7102",
+      "app": "chrome",
+      "generated": "<function name=\"click_element\"><param name=\"element_id\">e019</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_element",
+              "arguments": {
+                "element_id": "e006"
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 79,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_element"
+      ],
+      "parsed_tool_names": [
+        "click_element"
+      ],
+      "parse_ok": true,
+      "name_match": true,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-484404bf462238",
+      "app": "libreoffice_writer",
+      "generated": "<function name=\"click_at\"><param name=\"x\">960</param><param name=\"y\">1105</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_element",
+              "arguments": {
+                "element_id": "e067"
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 92,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_element"
+      ],
+      "parsed_tool_names": [
+        "click_at"
+      ],
+      "parse_ok": true,
+      "name_match": false,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-e180b1a274590f",
+      "app": "chrome",
+      "generated": "<function name=\"click_element\"><param name=\"element_id\">e022</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_element",
+              "arguments": {
+                "element_id": "e026"
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "type_text",
+              "arguments": {
+                "text": "San Diego"
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 79,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_element",
+        "type_text"
+      ],
+      "parsed_tool_names": [
+        "click_element"
+      ],
+      "parse_ok": true,
+      "name_match": false,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-1b9cd5ea81dee9",
+      "app": "libreoffice_writer",
+      "generated": "<function name=\"click_element\"><param name=\"element_id\">e085</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_element",
+              "arguments": {
+                "element_id": "e067"
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 79,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_element"
+      ],
+      "parsed_tool_names": [
+        "click_element"
+      ],
+      "parse_ok": true,
+      "name_match": true,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-68e70c4e5b8466",
+      "app": "libreoffice_writer",
+      "generated": "<function name=\"click_element\"><param name=\"element_id\">e085</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_at",
+              "arguments": {
+                "x": 948,
+                "y": 551
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 79,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_at"
+      ],
+      "parsed_tool_names": [
+        "click_element"
+      ],
+      "parse_ok": true,
+      "name_match": false,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-f19f6b91a01196",
+      "app": "gimp",
+      "generated": "<function name=\"click_at\"><param name=\"x\">960</param><param name=\"y\">540</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_element",
+              "arguments": {
+                "element_id": "e056",
+                "clicks": 3
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 91,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_element"
+      ],
+      "parsed_tool_names": [
+        "click_at"
+      ],
+      "parse_ok": true,
+      "name_match": false,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-db0697f23bb984",
+      "app": "os",
+      "generated": "<function name=\"click_element\"><param name=\"element_id\">e015</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "press_keys",
+              "arguments": {
+                "keys": "ctrl+alt+t"
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 79,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "press_keys"
+      ],
+      "parsed_tool_names": [
+        "click_element"
+      ],
+      "parse_ok": true,
+      "name_match": false,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-4f6a1935b69c0a",
+      "app": "os",
+      "generated": "<function name=\"click_at\"><param name=\"x\">960</param><param name=\"y\">104</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_element",
+              "arguments": {
+                "element_id": "e008"
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 91,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_element"
+      ],
+      "parsed_tool_names": [
+        "click_at"
+      ],
+      "parse_ok": true,
+      "name_match": false,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-6e309550be1dd3",
+      "app": "libreoffice_writer",
+      "generated": "<function name=\"click_at\"><param name=\"x\">960</param><param name=\"y\">1105</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_element",
+              "arguments": {
+                "element_id": "e047"
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 92,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_element"
+      ],
+      "parsed_tool_names": [
+        "click_at"
+      ],
+      "parse_ok": true,
+      "name_match": false,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-596944e1790dc0",
+      "app": "libreoffice_writer",
+      "generated": "<function name=\"click_element\"><param name=\"element_id\">e112</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_at",
+              "arguments": {
+                "x": 792,
+                "y": 305
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 79,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_at"
+      ],
+      "parsed_tool_names": [
+        "click_element"
+      ],
+      "parse_ok": true,
+      "name_match": false,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-bd0d055c02067f",
+      "app": "gimp",
+      "generated": "<function name=\"click_element\"><param name=\"element_id\">e043</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_at",
+              "arguments": {
+                "x": 1837,
+                "y": 537
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 79,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_at"
+      ],
+      "parsed_tool_names": [
+        "click_element"
+      ],
+      "parse_ok": true,
+      "name_match": false,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-d1c780eedaf06d",
+      "app": "libreoffice_writer",
+      "generated": "<function name=\"click_at\"><param name=\"x\">960</param><param name=\"y\">1105</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_element",
+              "arguments": {
+                "element_id": "e055"
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 92,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_element"
+      ],
+      "parsed_tool_names": [
+        "click_at"
+      ],
+      "parse_ok": true,
+      "name_match": false,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-f96e6638c5c2d1",
+      "app": "libreoffice_writer",
+      "generated": "<function name=\"click_element\"><param name=\"element_id\">e093</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_element",
+              "arguments": {
+                "element_id": "e095"
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 79,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_element"
+      ],
+      "parsed_tool_names": [
+        "click_element"
+      ],
+      "parse_ok": true,
+      "name_match": true,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-fce51c04a74833",
+      "app": "libreoffice_writer",
+      "generated": "<function name=\"click_element\"><param name=\"element_id\">e039</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_at",
+              "arguments": {
+                "x": 189,
+                "y": 1014
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 79,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_at"
+      ],
+      "parsed_tool_names": [
+        "click_element"
+      ],
+      "parse_ok": true,
+      "name_match": false,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-a5f8c8918f5c74",
+      "app": "chrome",
+      "generated": "<function name=\"click_element\"><param name=\"element_id\">e058</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_element",
+              "arguments": {
+                "element_id": "e057"
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 79,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_element"
+      ],
+      "parsed_tool_names": [
+        "click_element"
+      ],
+      "parse_ok": true,
+      "name_match": true,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-da7018af42ad2f",
+      "app": "libreoffice_writer",
+      "generated": "<function name=\"click_element\"><param name=\"element_id\">e120</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_element",
+              "arguments": {
+                "element_id": "e120",
+                "clicks": 3
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 79,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_element"
+      ],
+      "parsed_tool_names": [
+        "click_element"
+      ],
+      "parse_ok": true,
+      "name_match": true,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-db12032ec9aa30",
+      "app": "libreoffice_calc",
+      "generated": "<function name=\"click_at\"><param name=\"x\">960</param><param name=\"y\">182</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_element",
+              "arguments": {
+                "element_id": "e028"
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 91,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_element"
+      ],
+      "parsed_tool_names": [
+        "click_at"
+      ],
+      "parse_ok": true,
+      "name_match": false,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-f6907c829bd87b",
+      "app": "gimp",
+      "generated": "<function name=\"click_element\"><param name=\"element_id\">e043</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_element",
+              "arguments": {
+                "element_id": "e020"
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 79,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_element"
+      ],
+      "parsed_tool_names": [
+        "click_element"
+      ],
+      "parse_ok": true,
+      "name_match": true,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-0ff08cadaf4e81",
+      "app": "libreoffice_writer",
+      "generated": "<function name=\"click_element\"><param name=\"element_id\">e093</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_element",
+              "arguments": {
+                "element_id": "e003"
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 79,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_element"
+      ],
+      "parsed_tool_names": [
+        "click_element"
+      ],
+      "parse_ok": true,
+      "name_match": true,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-ef64e1c50f709c",
+      "app": "chrome",
+      "generated": "<function name=\"click_element\"><param name=\"element_id\">e028</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_element",
+              "arguments": {
+                "element_id": "e009"
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 79,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_element"
+      ],
+      "parsed_tool_names": [
+        "click_element"
+      ],
+      "parse_ok": true,
+      "name_match": true,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-66524fa62711f9",
+      "app": "libreoffice_writer",
+      "generated": "<function name=\"click_at\"><param name=\"x\">960</param><param name=\"y\">1105</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_element",
+              "arguments": {
+                "element_id": "e017"
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 92,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_element"
+      ],
+      "parsed_tool_names": [
+        "click_at"
+      ],
+      "parse_ok": true,
+      "name_match": false,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-4aa19bcd5f6e80",
+      "app": "gimp",
+      "generated": "<function name=\"click_element\"><param name=\"element_id\">e043</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_at",
+              "arguments": {
+                "x": 230,
+                "y": 154
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 79,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_at"
+      ],
+      "parsed_tool_names": [
+        "click_element"
+      ],
+      "parse_ok": true,
+      "name_match": false,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-b8a384d1880675",
+      "app": "libreoffice_writer",
+      "generated": "<function name=\"click_element\"><param name=\"element_id\">e093</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_element",
+              "arguments": {
+                "element_id": "e114"
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 79,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_element"
+      ],
+      "parsed_tool_names": [
+        "click_element"
+      ],
+      "parse_ok": true,
+      "name_match": true,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-ff350664205665",
+      "app": "libreoffice_writer",
+      "generated": "<function name=\"click_element\"><param name=\"element_id\">e085</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_element",
+              "arguments": {
+                "element_id": "e085"
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 79,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_element"
+      ],
+      "parsed_tool_names": [
+        "click_element"
+      ],
+      "parse_ok": true,
+      "name_match": true,
+      "args_match": true,
+      "exact": true
+    },
+    {
+      "id": "guiwm-step-904b8798c31b90",
+      "app": "libreoffice_writer",
+      "generated": "<function name=\"click_element\"><param name=\"element_id\">e085</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_element",
+              "arguments": {
+                "element_id": "e010"
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 79,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_element"
+      ],
+      "parsed_tool_names": [
+        "click_element"
+      ],
+      "parse_ok": true,
+      "name_match": true,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-8f79fbe694dd1f",
+      "app": "libreoffice_writer",
+      "generated": "<function name=\"click_element\"><param name=\"element_id\">e085</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_element",
+              "arguments": {
+                "element_id": "e044"
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 79,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_element"
+      ],
+      "parsed_tool_names": [
+        "click_element"
+      ],
+      "parse_ok": true,
+      "name_match": true,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-012c3a13ac46a2",
+      "app": "chrome",
+      "generated": "<function name=\"click_element\"><param name=\"element_id\">e026</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_at",
+              "arguments": {
+                "x": 1102,
+                "y": 716
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 79,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_at"
+      ],
+      "parsed_tool_names": [
+        "click_element"
+      ],
+      "parse_ok": true,
+      "name_match": false,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-72571f6642b913",
+      "app": "libreoffice_calc",
+      "generated": "<function name=\"click_at\"><param name=\"x\">960</param><param name=\"y\">149</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_element",
+              "arguments": {
+                "element_id": "e025"
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 91,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_element"
+      ],
+      "parsed_tool_names": [
+        "click_at"
+      ],
+      "parse_ok": true,
+      "name_match": false,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-c186a5a446ec35",
+      "app": "chrome",
+      "generated": "<function name=\"click_element\"><param name=\"element_id\">e045</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "type_text",
+              "arguments": {
+                "text": "United States"
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 79,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "type_text"
+      ],
+      "parsed_tool_names": [
+        "click_element"
+      ],
+      "parse_ok": true,
+      "name_match": false,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-444115ff550161",
+      "app": "os",
+      "generated": "<function name=\"click_at\"><param name=\"x\">960</param><param name=\"y\">104</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_element",
+              "arguments": {
+                "element_id": "e006"
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 91,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_element"
+      ],
+      "parsed_tool_names": [
+        "click_at"
+      ],
+      "parse_ok": true,
+      "name_match": false,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-2cc14c4cadb4df",
+      "app": "gimp",
+      "generated": "<function name=\"click_element\"><param name=\"element_id\">e043</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_element",
+              "arguments": {
+                "element_id": "e003"
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 79,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_element"
+      ],
+      "parsed_tool_names": [
+        "click_element"
+      ],
+      "parse_ok": true,
+      "name_match": true,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-4c76dbcd7200ac",
+      "app": "gimp",
+      "generated": "<function name=\"click_at\"><param name=\"x\">960</param><param name=\"y\">640</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_element",
+              "arguments": {
+                "element_id": "e039"
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 91,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_element"
+      ],
+      "parsed_tool_names": [
+        "click_at"
+      ],
+      "parse_ok": true,
+      "name_match": false,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-7aadea274bd68e",
+      "app": "gimp",
+      "generated": "<function name=\"click_element\"><param name=\"element_id\">e043</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_element",
+              "arguments": {
+                "element_id": "e029"
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 79,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_element"
+      ],
+      "parsed_tool_names": [
+        "click_element"
+      ],
+      "parse_ok": true,
+      "name_match": true,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-0ed8a64d75327c",
+      "app": "libreoffice_writer",
+      "generated": "<function name=\"click_element\"><param name=\"element_id\">e085</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_element",
+              "arguments": {
+                "element_id": "e021"
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 79,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_element"
+      ],
+      "parsed_tool_names": [
+        "click_element"
+      ],
+      "parse_ok": true,
+      "name_match": true,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-138d74ee69ce1c",
+      "app": "libreoffice_writer",
+      "generated": "<function name=\"click_element\"><param name=\"element_id\">e093</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_element",
+              "arguments": {
+                "element_id": "e007"
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 79,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_element"
+      ],
+      "parsed_tool_names": [
+        "click_element"
+      ],
+      "parse_ok": true,
+      "name_match": true,
+      "args_match": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-5c88d0c702acf4",
+      "app": "chrome",
+      "generated": "<function name=\"click_element\"><param name=\"element_id\">e058</param></function>",
+      "gold": {
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "click_element",
+              "arguments": {
+                "element_id": "e061"
+              }
+            }
+          }
+        ]
+      },
+      "kind": "tool_call",
+      "generated_chars": 79,
+      "parsed_tool_calls": 1,
+      "parse_errors": [],
+      "gold_tool_names": [
+        "click_element"
+      ],
+      "parsed_tool_names": [
+        "click_element"
+      ],
+      "parse_ok": true,
+      "name_match": true,
+      "args_match": false,
+      "exact": false
+    }
+  ]
+}

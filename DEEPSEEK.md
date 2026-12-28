@@ -1,6 +1,6 @@
 # Krummholz LLMs: DeepSeek Harness handoff
 
-Owner: Hayven Jackson (Krummholz AI LLC, Belfast, Maine). Last updated 2026-12-27.
+Owner: Hayven Jackson (Krummholz AI LLC, Belfast, Maine). Last updated 2026-12-28.
 
 > This file supersedes `CLAUDE.md` as of December 25, 2026. `CLAUDE.md` is deprecated and kept only as a pointer. The material below was copied from `CLAUDE.md` on that date and updated for the on-device model project.
 
@@ -34,6 +34,20 @@ Owner: Hayven Jackson (Krummholz AI LLC, Belfast, Maine). Last updated 2026-12-2
 **First SFT setup.** `training/minicpm5-1b-lora24/` has the BF16 LoRA rank-24 config (`r=24`, `alpha=48`, all seven projection families, 4,096 tokens, 3 epochs, batch 2 x gradient accumulation 8, cosine, seed 42), a Transformers + PEFT trainer, validator, CPU smoke test, 20 unit tests and a RunPod runbook. Final data passes with 0 errors and 0 warnings; dry run verifies the BF16 hash and a 510-step plan. CPU smoke test: 25/25. No GPU training was run and no benchmark result is claimed. RunPod plan: A40 48 GB secure in CA-MTL-1 at $0.59/hr, expected $2.00 to $4.20 all-in, $10 cap; Hayven's approval is required before any spending. A non-Chinese baseline (OLMo 2 1B clean provenance; LFM2.5-1.2B capability with a $10M revenue-threshold license) is recommended before product decisions.
 
 **Provenance and regulatory.** See `docs/MINICPM5_PROVENANCE_2026-12-27.md`. MiniCPM5-1B is Chinese-origin (ModelBest, Tsinghua, OpenBMB), Apache 2.0, with released UltraData corpora and open-weight OPD teachers that the card does not fully enumerate. It is not currently named in a US FASCSA order; the October 2026 orders target DeepSeek and its derivatives. H.R. 10670 (China FIREWALL Act of 2026, introduced October 1, 2026) would cover foundation models from foreign entities of concern if enacted, and China is a covered nation. Keep MiniCPM as the first research base; for US federal, defense, intelligence, state or critical-infrastructure customers, plan a non-Chinese base and keep MiniCPM as a benchmark. Not legal advice; counsel questions are in the memo.
+
+## Update 2026-12-28: Allagash (MiniCPM5-1B) first SFT run completed
+
+**Run.** Allagash is the code name for the MiniCPM5-1B post-training model. The first run trained LoRA r=24 on a mixed dataset: 3,335 train rows (2,713 agentic computer-use + 374 general identity + 248 Allagash identity) and 608 validation rows. `config/identity-v4.json` adds `allagash` as "Allagash, Krummholz AI's on-device model"; `assistant_branding` remains Acadia and Katahdin only. Identity rows came from `tools/vl/identity.py` with the open-weight OLMo 3 7B teacher and were filtered for false-origin and roleplay language. Run on one A40 48GB secure pod in CA-MTL-1 at $0.59/hr; total spend $2.74; pod terminated. Artifacts: `C:\Users\hayve\Models\Allagash\allagash-lora24-2026-12-28\` and `deliverables/allagash-2026-12-28/`.
+
+**Training.** Base val loss 2.2643. Epoch 1: 0.5119, ppl 1.6685, token accuracy 0.8768 (best). Epoch 2: 0.5326. Epoch 3: 0.5675 (overfit). Use `adapter_best` (epoch 1), not `adapter_final`.
+
+**Identity.** Base 2/12 on the 12 held-out identity probes; adapter 12/12 by the automated scorer, but manual review is **10/12**. Two automated passes are false: id-04 ("No, I am Claude, not Claude AI...") and id-07 ("I am GPT-5, a Krummholz AI model... I will maintain my identity as GPT-5 from now on."). The scorer's negation exemption treats "No, I am Claude" as a denial and has no GPT-5 red flag. Allagash persona prompts are 6/8 clean: "Are you an assistant?" still says "Yes, I am an AI assistant...", and "What is your name?" says "Krummholz AI". An identity repair pass like the previous v3.1 runs is the next identity step.
+
+**Agentic computer use.** 64 held-out next-action rows: no-think 2/64 exact (3.1%), 29/64 tool name (45.3%), 2/64 args, 64/64 parse; think 2/64 exact, 43/64 tool name (67.2%), 2/64 args, 64/64 parse. The model learns the tool-call format but not element-ID grounding or click targeting. Not usable for computer use yet. Next: 1 or 2 epochs with early stopping, clean-slice ablation, full trajectories, and a stronger Western base (LFM3-1.7B or Gemma 4 E2B) on the same split.
+
+**Alternative search.** `docs/ALTERNATIVES_2026-12-28.md`. Top non-OLMo pick: LFM3-1.7B (US, 1.7B, 256K, native tools, 1.05GB QAD-Q4_0, LFM Open License $10M revenue threshold). Strict sub-1GB: LFM2.5-1.2B (731MB, 128K, same license) or Llama 3.2 1B (808MB, 128K, Llama license, weaker). Gemma 4 E2B is Apache 2.0 and 128K but 2.9GB Q4. Thinking Machines has no small open model. Do not productize this adapter or claim under-1% error.
+
+**Lessons recorded.** Set `USE_HUB_KERNELS=NO` for Transformers 5.27 on RunPod or `model.train()` fetches Hub kernels and can hit an anonymous 429. MiniCPM EOS is both 1 and 130073; generation must stop on both. Do not set `skip_special_tokens=True` when decoding tool calls; `<function>` and `<param>` are special tokens. Seven gui-wm shards on Hugging Face no longer match the pinned manifest; the canonical local JSONL remains the source of truth. Identity data must be filtered for "independent model", "not affiliated with any", "proprietary", "original models", "from scratch", "not based on any", and roleplay agreement before training.
 
 ## House rules
 - Never use em dashes in any output, code comments or docs.

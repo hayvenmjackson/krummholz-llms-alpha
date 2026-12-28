@@ -1,0 +1,265 @@
+{
+  "experiment": "allagash-identity-agentic-lora24-v1",
+  "status": "completed",
+  "mode": "bf16-lora",
+  "base_val": {
+    "loss": 2.264347,
+    "perplexity": 9.6248,
+    "token_accuracy": 0.620513,
+    "rows": 608,
+    "supervised_tokens": 25545,
+    "seconds": 120.25
+  },
+  "final_val": {
+    "step": 627,
+    "epoch": 3,
+    "loss": 0.567514,
+    "perplexity": 1.7639,
+    "token_accuracy": 0.88166,
+    "rows": 608,
+    "supervised_tokens": 25545,
+    "seconds": 121.01
+  },
+  "best_val": {
+    "step": 209,
+    "epoch": 1,
+    "metrics": {
+      "loss": 0.511918,
+      "perplexity": 1.6685,
+      "token_accuracy": 0.876766,
+      "rows": 608,
+      "supervised_tokens": 25545,
+      "seconds": 121.08
+    }
+  },
+  "generation_eval": {
+    "samples": 8,
+    "gold_tool_rows": 8,
+    "gold_text_rows": 0,
+    "tool_parse_ok": 8,
+    "tool_name_match": 4,
+    "tool_args_match": 0,
+    "tool_exact": 0,
+    "text_exact": 0,
+    "overall_exact": 0,
+    "overall_exact_rate": 0.0,
+    "tool_parse_rate": 1.0,
+    "tool_name_rate": 0.5,
+    "tool_args_rate": 0.0,
+    "tool_exact_rate": 0.0,
+    "text_exact_rate": null,
+    "generation_errors": 0,
+    "seconds": 12.83,
+    "max_new_tokens": 192,
+    "decoding": "greedy, no-think prompt, first assistant turn only",
+    "note": "Small development signal only; not a benchmark or a claim of task success."
+  },
+  "history": [
+    {
+      "step": 209,
+      "epoch": 1,
+      "tag": "epoch-end",
+      "loss": 0.511918,
+      "perplexity": 1.6685,
+      "token_accuracy": 0.876766,
+      "rows": 608,
+      "supervised_tokens": 25545,
+      "seconds": 121.08
+    },
+    {
+      "step": 418,
+      "epoch": 2,
+      "tag": "epoch-end",
+      "loss": 0.532631,
+      "perplexity": 1.7034,
+      "token_accuracy": 0.882678,
+      "rows": 608,
+      "supervised_tokens": 25545,
+      "seconds": 120.99
+    },
+    {
+      "step": 627,
+      "epoch": 3,
+      "tag": "epoch-end",
+      "loss": 0.567514,
+      "perplexity": 1.7639,
+      "token_accuracy": 0.88166,
+      "rows": 608,
+      "supervised_tokens": 25545,
+      "seconds": 121.01
+    }
+  ],
+  "training": {
+    "plan": {
+      "train_rows": 3335,
+      "val_rows": 608,
+      "epochs": 3,
+      "per_device_train_batch_size": 2,
+      "gradient_accumulation_steps": 8,
+      "effective_batch_size": 16,
+      "steps_per_epoch": 209,
+      "planned_steps": 627,
+      "total_steps": 627,
+      "warmup_steps": 19,
+      "max_steps_override": null,
+      "planned_train_tokens": 25752870,
+      "tokens_seen_estimate": 25822368,
+      "mean_tokens_per_row": 2574.0,
+      "learning_rate": 0.0002,
+      "scheduler": "cosine",
+      "eval_steps": 0,
+      "save_steps": 0,
+      "save_total_limit": 3,
+      "seed": 42,
+      "generate_eval_samples": 8
+    },
+    "device": "cuda",
+    "optimizer": "adamw_torch",
+    "bf16": true,
+    "gradient_checkpointing": true,
+    "effective_batch_size": 16,
+    "seed": 42,
+    "data_seed": 42,
+    "max_grad_norm": 1.0,
+    "learning_rate": 0.0002,
+    "warmup_steps": 19,
+    "total_steps": 627,
+    "completed_steps": 627,
+    "tokens_seen": 25752648,
+    "supervised_tokens_seen": 444423,
+    "elapsed_seconds": 10983.77,
+    "mean_input_tokens_per_second": 2344.6,
+    "best_step": 209
+  },
+  "data": {
+    "train_sha256": "071702ae5696e76348cca59bbc2aec13831c0a34b19e3ed3a683109471054f12",
+    "val_sha256": "22a99df2d974f96e534311339af1b0b6b429841c816c104c9628b9dd4546c451",
+    "train_rows_used": 3335,
+    "val_rows_used": 608,
+    "train_tokens": 8584216,
+    "val_tokens": 1532815,
+    "max_seq_length": 4096,
+    "overlong_policy": "drop"
+  },
+  "artifacts": {
+    "output_dir": "/workspace/output/allagash-lora24",
+    "adapter_final": {
+      "path": "/workspace/output/allagash-lora24/adapter_final",
+      "exists": true,
+      "files": {
+        "adapter_config.json": {
+          "bytes": 1212,
+          "sha256": "3c1ae45181c37f3c3b8be3672fd79680ebcfc59efea47ca9629d19be72ad4b26"
+        },
+        "adapter_model.safetensors": {
+          "bytes": 67284520,
+          "sha256": "1f5afc36a238275d27c319e9fb745e09c7d2eeec8989335def2d43d8db6d6f97"
+        },
+        "README.md": {
+          "bytes": 5218,
+          "sha256": "f4b5648ec53d3dd51dee02640240857bd94b56c956be33d836c90d4fc58f12ad"
+        },
+        "base_model.json": {
+          "bytes": 1078,
+          "sha256": "25122ae970cde26be630c32fc34c163867ba00479aecd7771babab3506a81401"
+        }
+      }
+    },
+    "adapter_best": {
+      "path": "/workspace/output/allagash-lora24/adapter_best",
+      "exists": true,
+      "files": {
+        "adapter_config.json": {
+          "bytes": 1212,
+          "sha256": "3c1ae45181c37f3c3b8be3672fd79680ebcfc59efea47ca9629d19be72ad4b26"
+        },
+        "adapter_model.safetensors": {
+          "bytes": 67284520,
+          "sha256": "c6579607d6311d95bbde3a53faae8853a9e38eeb947399487437d0a9bbcb8a94"
+        },
+        "README.md": {
+          "bytes": 5218,
+          "sha256": "f4b5648ec53d3dd51dee02640240857bd94b56c956be33d836c90d4fc58f12ad"
+        },
+        "base_model.json": {
+          "bytes": 1078,
+          "sha256": "25122ae970cde26be630c32fc34c163867ba00479aecd7771babab3506a81401"
+        }
+      }
+    },
+    "adapter_interrupted": null,
+    "checkpoints": [
+      {
+        "path": "/workspace/output/allagash-lora24/checkpoint-step-209",
+        "exists": true,
+        "files": {
+          "adapter_config.json": {
+            "bytes": 1212,
+            "sha256": "3c1ae45181c37f3c3b8be3672fd79680ebcfc59efea47ca9629d19be72ad4b26"
+          },
+          "adapter_model.safetensors": {
+            "bytes": 67284520,
+            "sha256": "c6579607d6311d95bbde3a53faae8853a9e38eeb947399487437d0a9bbcb8a94"
+          },
+          "README.md": {
+            "bytes": 5218,
+            "sha256": "f4b5648ec53d3dd51dee02640240857bd94b56c956be33d836c90d4fc58f12ad"
+          },
+          "base_model.json": {
+            "bytes": 1078,
+            "sha256": "25122ae970cde26be630c32fc34c163867ba00479aecd7771babab3506a81401"
+          }
+        }
+      },
+      {
+        "path": "/workspace/output/allagash-lora24/checkpoint-step-418",
+        "exists": true,
+        "files": {
+          "adapter_config.json": {
+            "bytes": 1212,
+            "sha256": "3c1ae45181c37f3c3b8be3672fd79680ebcfc59efea47ca9629d19be72ad4b26"
+          },
+          "adapter_model.safetensors": {
+            "bytes": 67284520,
+            "sha256": "fc00d62bd474431a27e96686097a6398f81a1cb5ffa51dd9e401812450f7c6e8"
+          },
+          "README.md": {
+            "bytes": 5218,
+            "sha256": "f4b5648ec53d3dd51dee02640240857bd94b56c956be33d836c90d4fc58f12ad"
+          },
+          "base_model.json": {
+            "bytes": 1078,
+            "sha256": "25122ae970cde26be630c32fc34c163867ba00479aecd7771babab3506a81401"
+          }
+        }
+      },
+      {
+        "path": "/workspace/output/allagash-lora24/checkpoint-step-627",
+        "exists": true,
+        "files": {
+          "adapter_config.json": {
+            "bytes": 1212,
+            "sha256": "3c1ae45181c37f3c3b8be3672fd79680ebcfc59efea47ca9629d19be72ad4b26"
+          },
+          "adapter_model.safetensors": {
+            "bytes": 67284520,
+            "sha256": "1f5afc36a238275d27c319e9fb745e09c7d2eeec8989335def2d43d8db6d6f97"
+          },
+          "README.md": {
+            "bytes": 5218,
+            "sha256": "f4b5648ec53d3dd51dee02640240857bd94b56c956be33d836c90d4fc58f12ad"
+          },
+          "base_model.json": {
+            "bytes": 1078,
+            "sha256": "25122ae970cde26be630c32fc34c163867ba00479aecd7771babab3506a81401"
+          }
+        }
+      }
+    ],
+    "train_log": "/workspace/output/allagash-lora24/train_log.jsonl",
+    "resolved_config": "/workspace/output/allagash-lora24/config.resolved.json",
+    "metrics": "/workspace/output/allagash-lora24/metrics.json",
+    "manifest": "/workspace/output/allagash-lora24/run_manifest.json",
+    "generations": "/workspace/output/allagash-lora24/eval_generations.jsonl"
+  }
+}

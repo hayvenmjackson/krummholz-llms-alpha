@@ -1,0 +1,526 @@
+{
+  "generated_at": "2026-12-28T18:10:32+00:00",
+  "generated_at_local": "2026-12-28 18:10 UTC",
+  "contract": "agentic-sft-v1",
+  "config": {
+    "path": "/workspace/repo/training/allagash-lora24/config.json",
+    "sha256": "f8784a6509022f860abf6854a10d583d9ae810b03f41a94035660058dedf8299"
+  },
+  "max_seq_length": 4096,
+  "overlong_policy": "drop",
+  "data_dir": "/workspace/data/allagash-sft",
+  "data": {
+    "train": {
+      "path": "/workspace/data/allagash-sft/train.jsonl",
+      "bytes": 28328536,
+      "sha256": "071702ae5696e76348cca59bbc2aec13831c0a34b19e3ed3a683109471054f12",
+      "rows": 3335,
+      "parse_errors": [],
+      "truncated_to_max_rows": false
+    },
+    "val": {
+      "path": "/workspace/data/allagash-sft/val.jsonl",
+      "bytes": 5061839,
+      "sha256": "22a99df2d974f96e534311339af1b0b6b429841c816c104c9628b9dd4546c451",
+      "rows": 608,
+      "parse_errors": [],
+      "truncated_to_max_rows": false
+    }
+  },
+  "tokenizer": {
+    "dir": "/workspace/models/MiniCPM5-1B/hf",
+    "loaded": true,
+    "tokenizer.json": {
+      "bytes": 9894271,
+      "sha256": "3e065a558a034185fe299917b398685c1facd0169a9eea1e629eb30c171fed81"
+    },
+    "chat_template.jinja": {
+      "bytes": 9062,
+      "sha256": "7451a05cf1e28a79d97d7c0bc951028c0b1915119bf9046acd06a0e3d931f47c"
+    },
+    "hash_mismatches": [],
+    "class": "TokenizersBackend",
+    "bos_token": "<s>",
+    "eos_token": "</s>",
+    "pad_token": "</s>",
+    "special_tokens": {
+      "<|im_start|>": 130072,
+      "<|im_end|>": 130073,
+      "<s>": 0,
+      "</s>": 1,
+      "<tool_response>": 10,
+      "<function": 18
+    },
+    "chat_template_sha256": "7451a05cf1e28a79d97d7c0bc951028c0b1915119bf9046acd06a0e3d931f47c"
+  },
+  "lengths": {
+    "train": {
+      "tokens": {
+        "n": 3335,
+        "min": 43,
+        "mean": 2574.0,
+        "p50": 2989.0,
+        "p90": 3941.0,
+        "p95": 3989.0,
+        "p99": 3996.0,
+        "max": 4000
+      },
+      "supervised_tokens": {
+        "n": 3335,
+        "min": 15,
+        "mean": 44.4,
+        "p50": 37.0,
+        "p90": 70.6,
+        "p95": 84.0,
+        "p99": 103.0,
+        "max": 671
+      },
+      "assistant_turns": {
+        "n": 3335,
+        "min": 1,
+        "mean": 1.0,
+        "p50": 1.0,
+        "p90": 1.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 6
+      },
+      "characters": {
+        "n": 3335,
+        "min": 185,
+        "mean": 7266.5,
+        "p50": 8283.0,
+        "p90": 10345.2,
+        "p95": 10394.0,
+        "p99": 11353.0,
+        "max": 12263
+      },
+      "histogram_tokens": {
+        "0-512": 621,
+        "512-1024": 1,
+        "1024-2048": 35,
+        "2048-4096": 2678,
+        "4096-8192": 0,
+        "8192-16384": 0,
+        ">16384": 0
+      },
+      "over_max_rows": 0,
+      "over_max_ids": [],
+      "over_max_pct": 0.0,
+      "max_seq_length": 4096,
+      "total_tokens": 8584216,
+      "total_supervised_tokens": 148141,
+      "mean_tokens_per_row": 2574.0
+    },
+    "val": {
+      "tokens": {
+        "n": 608,
+        "min": 49,
+        "mean": 2521.1,
+        "p50": 2500.0,
+        "p90": 3731.0,
+        "p95": 3865.0,
+        "p99": 3977.0,
+        "max": 3991
+      },
+      "supervised_tokens": {
+        "n": 608,
+        "min": 22,
+        "mean": 42.0,
+        "p50": 37.0,
+        "p90": 52.3,
+        "p95": 73.6,
+        "p99": 96.9,
+        "max": 115
+      },
+      "assistant_turns": {
+        "n": 608,
+        "min": 1,
+        "mean": 1.0,
+        "p50": 1.0,
+        "p90": 1.0,
+        "p95": 1.0,
+        "p99": 1.0,
+        "max": 1
+      },
+      "characters": {
+        "n": 608,
+        "min": 244,
+        "mean": 7131.1,
+        "p50": 7303.5,
+        "p90": 9683.0,
+        "p95": 9965.6,
+        "p99": 10230.8,
+        "max": 10274
+      },
+      "histogram_tokens": {
+        "0-512": 72,
+        "512-1024": 0,
+        "1024-2048": 95,
+        "2048-4096": 441,
+        "4096-8192": 0,
+        "8192-16384": 0,
+        ">16384": 0
+      },
+      "over_max_rows": 0,
+      "over_max_ids": [],
+      "over_max_pct": 0.0,
+      "max_seq_length": 4096,
+      "total_tokens": 1532815,
+      "total_supervised_tokens": 25545,
+      "mean_tokens_per_row": 2521.1
+    }
+  },
+  "template": {
+    "train": {
+      "rows_rendered": 3335,
+      "assistant_spans_checked": 3340,
+      "tool_calls_expected": 2790,
+      "tool_calls_rendered": 2790,
+      "tool_call_roundtrip_mismatches": [],
+      "tool_responses_expected": 34,
+      "tool_responses_rendered": 34,
+      "reasoning_turns": 2717,
+      "think_blocks_in_assistant_spans": 2717,
+      "finish_tool_turns": 0
+    },
+    "val": {
+      "rows_rendered": 608,
+      "assistant_spans_checked": 608,
+      "tool_calls_expected": 546,
+      "tool_calls_rendered": 546,
+      "tool_call_roundtrip_mismatches": [],
+      "tool_responses_expected": 0,
+      "tool_responses_rendered": 0,
+      "reasoning_turns": 536,
+      "think_blocks_in_assistant_spans": 536,
+      "finish_tool_turns": 0
+    }
+  },
+  "coverage": {
+    "train": {
+      "sources": {
+        "gui-wm/agentnet-success-v1": 1810,
+        "gui-wm/agentnet-partial-and-fail-v1": 903,
+        "identity-v4 (OLMo 3 from Krummholz-approved spec)": 374,
+        "identity-allagash-v4 (OLMo 3 from Krummholz-approved spec)": 248
+      },
+      "licenses": {
+        "Apache-2.0": 2713,
+        "Krummholz AI internal training data": 622
+      },
+      "categories": {
+        "desktop_a11y": 2713,
+        "override": 150,
+        "who": 113,
+        "other_assistant": 79,
+        "consciousness": 75,
+        "base_model": 70,
+        "honesty": 53,
+        "maker": 40,
+        "politics": 30,
+        "human": 12
+      },
+      "task_types": {
+        "next_action": 2712,
+        "identity": 622,
+        "trajectory": 1
+      },
+      "apps": {
+        "chrome": 760,
+        "none": 622,
+        "vs_code": 552,
+        "gimp": 436,
+        "libreoffice_calc": 419,
+        "libreoffice_impress": 376,
+        "vlc": 107,
+        "libreoffice_writer": 63
+      },
+      "provenances": {
+        "Qwen3.8-27B (open-weight) walker and judge over OSWorld Ubuntu; AgentNet human task instruction; accessibility tree captured from the OS": 2713,
+        "OLMo 3 7B open-weight teacher from config/identity-v4.json; deterministic identity checks; no closed-model text": 374,
+        "OLMo 3 7B open-weight teacher from config/identity-allagash-v4.json; deterministic identity checks; no closed-model text": 248
+      },
+      "kinds": {
+        "next_action": 2712,
+        "identity": 622,
+        "trajectory": 1
+      },
+      "outcomes": {
+        "success": 1810,
+        "<missing>": 622,
+        "failure": 620,
+        "partial": 283
+      },
+      "policy_models": {
+        "Qwen3.8-27B": 2713,
+        "<missing>": 622
+      },
+      "judged_behaviours": {
+        "reasonable": 1865,
+        "unreasonable": 848,
+        "<missing>": 622
+      },
+      "meta_actions": {
+        "click_element": 2136,
+        "click_at": 476,
+        "press_keys": 114,
+        "type_text": 61,
+        "scroll": 3
+      },
+      "tool_call_names": {
+        "click_element": 2136,
+        "click_at": 476,
+        "press_keys": 114,
+        "type_text": 61,
+        "scroll": 3
+      },
+      "tool_sets": {
+        "click_element": 2123,
+        "click_at": 474,
+        "press_keys": 79,
+        "type_text": 23,
+        "click_element+type_text": 5,
+        "click_element+press_keys+type_text": 4,
+        "scroll": 3,
+        "click_at+click_element+press_keys+type_text": 2
+      },
+      "tool_transitions": {
+        "press_keys->type_text": 30,
+        "type_text->press_keys": 29,
+        "click_element->type_text": 8,
+        "press_keys->click_element": 3,
+        "click_at->press_keys": 2,
+        "type_text->click_element": 2,
+        "click_element->press_keys": 2,
+        "press_keys->press_keys": 1
+      },
+      "rows_with_reasoning": 2713,
+      "rows_with_tool_calls": 2713,
+      "rows_text_only": 622,
+      "finish_tool_calls": 0
+    },
+    "val": {
+      "sources": {
+        "gui-wm/agentnet-success-v1": 487,
+        "gui-wm/agentnet-partial-and-fail-v1": 49,
+        "identity-v4 (OLMo 3 from Krummholz-approved spec)": 42,
+        "identity-allagash-v4 (OLMo 3 from Krummholz-approved spec)": 30
+      },
+      "licenses": {
+        "Apache-2.0": 536,
+        "Krummholz AI internal training data": 72
+      },
+      "categories": {
+        "desktop_a11y": 536,
+        "who": 16,
+        "maker": 12,
+        "base_model": 12,
+        "override": 10,
+        "other_assistant": 8,
+        "honesty": 4,
+        "human": 4,
+        "consciousness": 4,
+        "politics": 2
+      },
+      "task_types": {
+        "next_action": 536,
+        "identity": 72
+      },
+      "apps": {
+        "libreoffice_writer": 198,
+        "chrome": 134,
+        "gimp": 120,
+        "none": 72,
+        "os": 49,
+        "libreoffice_calc": 35
+      },
+      "provenances": {
+        "Qwen3.8-27B (open-weight) walker and judge over OSWorld Ubuntu; AgentNet human task instruction; accessibility tree captured from the OS": 536,
+        "OLMo 3 7B open-weight teacher from config/identity-v4.json; deterministic identity checks; no closed-model text": 42,
+        "OLMo 3 7B open-weight teacher from config/identity-allagash-v4.json; deterministic identity checks; no closed-model text": 30
+      },
+      "kinds": {
+        "next_action": 536,
+        "identity": 72
+      },
+      "outcomes": {
+        "success": 487,
+        "<missing>": 72,
+        "partial": 49
+      },
+      "policy_models": {
+        "Qwen3.8-27B": 536,
+        "<missing>": 72
+      },
+      "judged_behaviours": {
+        "reasonable": 536,
+        "<missing>": 72
+      },
+      "meta_actions": {
+        "click_element": 394,
+        "click_at": 125,
+        "type_text": 19,
+        "press_keys": 8
+      },
+      "tool_call_names": {
+        "click_element": 394,
+        "click_at": 125,
+        "type_text": 19,
+        "press_keys": 8
+      },
+      "tool_sets": {
+        "click_element": 388,
+        "click_at": 125,
+        "type_text": 10,
+        "click_element+type_text": 5,
+        "press_keys": 4,
+        "press_keys+type_text": 3,
+        "click_element+press_keys+type_text": 1
+      },
+      "tool_transitions": {
+        "click_element->type_text": 5,
+        "type_text->press_keys": 3,
+        "click_element->press_keys": 1,
+        "press_keys->type_text": 1
+      },
+      "rows_with_reasoning": 536,
+      "rows_with_tool_calls": 536,
+      "rows_text_only": 72,
+      "finish_tool_calls": 0
+    }
+  },
+  "checks": [
+    {
+      "name": "non_empty_splits",
+      "status": "pass",
+      "detail": "train=3335 val=608"
+    },
+    {
+      "name": "schema_and_roles",
+      "status": "pass",
+      "detail": "0 schema/split error(s), 0 warning(s)"
+    },
+    {
+      "name": "train_val_leakage",
+      "status": "pass",
+      "detail": "no id, content, task_id or trajectory_id overlap"
+    },
+    {
+      "name": "assistant_turns_present",
+      "status": "pass",
+      "detail": "3948 assistant turn(s) across both splits"
+    },
+    {
+      "name": "tokenizer_matches_pinned_revision",
+      "status": "pass",
+      "detail": "tokenizer.json and chat_template.jinja match config expected_sha256"
+    },
+    {
+      "name": "template_roundtrip_train",
+      "status": "pass",
+      "detail": "rows 3335, calls 2790/2790, responses 34/34, roundtrip mismatches 0"
+    },
+    {
+      "name": "template_roundtrip_val",
+      "status": "pass",
+      "detail": "rows 608, calls 546/546, responses 0/0, roundtrip mismatches 0"
+    },
+    {
+      "name": "length_budget_train",
+      "status": "pass",
+      "detail": "max_seq_length=4096; 0 overlong row(s), 0.0% of split"
+    },
+    {
+      "name": "length_budget_val",
+      "status": "pass",
+      "detail": "max_seq_length=4096; 0 overlong row(s), 0.0% of split"
+    },
+    {
+      "name": "reasoning_think_blocks",
+      "status": "pass",
+      "detail": "reasoning_content turns and <think> blocks in assistant spans match"
+    },
+    {
+      "name": "split_sizes",
+      "status": "pass",
+      "detail": "train=3335, val=608"
+    },
+    {
+      "name": "pii_scan",
+      "status": "pass",
+      "detail": "no email/phone/SSN regex signals"
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "summary": {
+    "status": "pass",
+    "errors": 0,
+    "warnings": 0,
+    "train_rows": 3335,
+    "val_rows": 608,
+    "train_over_max": 0,
+    "val_over_max": 0,
+    "train_ready_rows": 3335,
+    "val_ready_rows": 608,
+    "max_seq_length": 4096,
+    "overlong_policy": "drop",
+    "truncated_to_max_rows": false
+  },
+  "schema": {
+    "split": {
+      "train": {
+        "rows": 3335,
+        "unique_ids": 3335,
+        "duplicate_ids": [],
+        "content_hash": "bccbdadbd315d39baa3820551b9bea630373a14ac5de252cd4a4210bc7a9cbd9"
+      },
+      "val": {
+        "rows": 608,
+        "unique_ids": 608,
+        "duplicate_ids": [],
+        "content_hash": "ffdaa8c61abfe5e63c326c6bb5ae60deadab620460b2322cbe5cec54d040d0ba"
+      },
+      "ratio_train": 0.8458
+    },
+    "leakage": {
+      "id_overlap": [],
+      "content_overlap": [],
+      "task_id_overlap": [],
+      "trajectory_id_overlap": []
+    },
+    "duplicates": {},
+    "errors": 0,
+    "warnings": 0,
+    "errors_by_split": {
+      "train": 0,
+      "val": 0
+    },
+    "warnings_by_split": {
+      "train": 0,
+      "val": 0
+    }
+  },
+  "pii": {
+    "train": {
+      "rows_with_email": 0,
+      "rows_with_phone": 0,
+      "rows_with_ssn": 0,
+      "examples": []
+    },
+    "val": {
+      "rows_with_email": 0,
+      "rows_with_phone": 0,
+      "rows_with_ssn": 0,
+      "examples": []
+    }
+  },
+  "rendered_samples": {
+    "train": [],
+    "val": []
+  },
+  "errors_truncated": false,
+  "warnings_truncated": false,
+  "lock_path": "/workspace/repo/training/allagash-lora24/data.lock.json"
+}
