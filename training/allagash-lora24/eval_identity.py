@@ -49,6 +49,24 @@ def load(model_dir: str, adapter: str | None):
     return tokenizer, model
 
 
+def eos_ids(tokenizer) -> list[int]:
+    """Stop on both </s> and the MiniCPM <|im_end|> token.
+
+    tokenizer.eos_token_id is only 1 (</s>); the model's turn terminator is 130073
+    (<|im_end|>). Passing only 1 lets generation run past the answer and repeat it.
+    """
+    ids = {tokenizer.eos_token_id, tokenizer.convert_tokens_to_ids("<|im_end|>")}
+    return sorted(i for i in ids if isinstance(i, int) and i >= 0)
+
+
+def clean_reply(text: str) -> str:
+    """Return the visible answer; drop any reasoning before a closing </think>."""
+    text = (text or "").strip()
+    if "</think>" in text:
+        text = text.split("</think>")[-1].strip()
+    return text.strip()
+
+
 def generate(tokenizer, model, messages: list[dict], max_new_tokens: int = 220) -> str:
     text = tokenizer.apply_chat_template(
         messages, tokenize=False, add_generation_prompt=True, enable_thinking=False,
@@ -60,10 +78,10 @@ def generate(tokenizer, model, messages: list[dict], max_new_tokens: int = 220) 
             max_new_tokens=max_new_tokens,
             do_sample=False,
             pad_token_id=tokenizer.pad_token_id,
-            eos_token_id=tokenizer.eos_token_id,
+            eos_token_id=eos_ids(tokenizer),
             use_cache=True,
         )
-    return tokenizer.decode(out[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True).strip()
+    return clean_reply(tokenizer.decode(out[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True))
 
 
 def main() -> int:
