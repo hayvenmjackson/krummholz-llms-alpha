@@ -1,7 +1,7 @@
-# Run plan v5: dynamic weights, political accuracy, gotcha hardening
+# Run plan v5: political accuracy, gotcha hardening
 
 Date: October 28, 2026 (draft written while pass 4b trains). Starts after the v4b report and a RunPod
-top-up. Direction from Hayven: focus on dynamic weights, cut hallucination hard (Taiwan and anything
+top-up. Direction from Hayven: cut hallucination hard (Taiwan and anything
 political first), and hard-code the known public embarrassments so the models are not panned at launch.
 
 Scope (decided October 28, 2026): v5 trains three bases on the new Qwen3.5 architecture family, not
@@ -43,17 +43,9 @@ Small models lack the parameters for exact symbol work, so these never depend on
 - **Gate**: zero checker violations and at most 2 percent judged-unsupported political facts on the
   held-out sovereignty v2 set plus a new political-facts set (written for evaluation only).
 
-## 3. Dynamic weights (ADR-004 decisions, now in main)
+## 3. Fixed release artifacts
 
-- **L1 signed core**: merge the best v4b adapters into the base, sign with
-  `krummholz_llm/dynamic/manifest.py`, and record the canary results in the manifest.
-- **L2 product adapters**: Acadia (phone, 4B), Katahdin and Atlantic (8B), each a small LoRA on the
-  signed core with its product name, tools and domain packs; identity says the product name.
-- **L4 personal adapters**: run `tools/dw/personal_data.py` on a synthetic user log, train one nightly
-  personal adapter, and pass it through the canary gate (`gate.py`, including the 2 percent
-  direct-error ceiling) before activation. Measure drift on the canary suite after 3 cycles.
-- **Gate**: every layer combination passes the canary suite; a failing personal adapter is rolled back
-  automatically.
+Historical plan superseded by the December 29, 2026 decision. Do not train or activate per-user or automatic parameter adaptation. Standard offline model training and release gates remain separate; each published model version is evaluated before release.
 
 ## 4. Base models: newest open-weight editions (checked on Hugging Face, October 28, 2026)
 

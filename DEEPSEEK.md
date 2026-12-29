@@ -21,7 +21,7 @@ Owner: Hayven Jackson (Krummholz AI LLC, Belfast, Maine). Last updated 2026-12-2
 
 **Immediate next steps.** Freeze the 1 GB definition and the 2,000-item truth gate; run the base bake-off; build the combined runner; add the missing `calculate` tool to the prompt; measure coding, math, tool use and structured computer use on the same runtime; test on the phone and laptop envelope.
 
-**Guardrails.** Do not use Claude or other closed models for training text. Do not use "living weights"; use "dynamic weights". Do not ship pixel computer use in v1. Do not put JEPA in product claims. Do not claim under 1% without coverage, unwarranted abstention and confidence intervals. Do not weaken search or tools.
+**Guardrails.** Do not use Claude or other closed models for training text. Do not develop, enable, train or ship runtime or per-user model-parameter adaptation. Keep deployed weights fixed; memory remains a separate user-controlled file. Do not ship pixel computer use in v1. Do not put JEPA in product claims. Do not claim under 1% without coverage, unwarranted abstention and confidence intervals. Do not weaken search or tools.
 
 ## Update 2026-12-27: harness runner, computer-use data, and first SFT setup
 
@@ -60,8 +60,7 @@ Owner: Hayven Jackson (Krummholz AI LLC, Belfast, Maine). Last updated 2026-12-2
 
 ## House rules
 - Never use em dashes in any output, code comments or docs.
-- Call the adaptive-model architecture "dynamic weights", never "living weights"
-  (someone else's trademark).
+- Owner decision (December 29, 2026): keep released model weights fixed during use for safety. Do not resume, enable or advertise the retired per-user or automatic parameter-adaptation research. Any separate memory tools must not alter deployed model parameters.
 - Counsel advises against Claude-generated training data. Training text comes from
   open-weight models (Ollama) or cleared sources; Claude may write code, verifiers,
   conversion scripts and reviews.
@@ -88,8 +87,7 @@ Owner: Hayven Jackson (Krummholz AI LLC, Belfast, Maine). Last updated 2026-12-2
 - Live notes for this work are in the internal repo (krummholz-training-data-internal/llms-test-internal/CLAUDE.md).
 
 ## Where things stand (updated 2026-10-27 evening)
-- Working branch `vl-pointcloud-v1` (training code, data, ADR-004/005); `dynamic-weights` branch holds
-  `krummholz_llm/dynamic/` (manifests, stack, stores, review, gate) and `tools/dw/` (canary, personal data).
+- Working branch `vl-pointcloud-v1` (training code, data, ADR-004/005); the historical parameter-adaptation research branch is retired and must not be used for product implementation.
   `training-data-v1` is merged into main; `kz-train-bundle` deleted.
 - Base: Qwen3-VL 8B and 4B (Apache 2.0) replace Qwen3 8B. Passes, all on the global volume `krummholz-models`:
   v1 `krummholz-qwen3vl-v1/{8B,4B}` (SFT+DPO, propaganda phrasing gone but terse and guessy);

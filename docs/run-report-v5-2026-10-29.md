@@ -127,4 +127,4 @@ The RunPod balance went from $68.07 at 21:40 UTC to $6.45 at 07:45 UTC, about $6
 2. Make the 27B search before answering history facts. Do it at inference with the calibration threshold, and in training data.
 3. Date arithmetic pairs for the 35B and 4B calculator use.
 4. Lighter DPO.
-5. Dynamic weights, as planned.
+5. Historical personalization proposal, retired December 29, 2026; no runtime parameter changes planned.

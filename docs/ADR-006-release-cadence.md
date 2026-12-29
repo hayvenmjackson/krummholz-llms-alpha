@@ -1,7 +1,7 @@
 # ADR 006: Release cadence on new open-weight bases
 
 Date: October 28, 2026. Status: accepted direction (Hayven, October 28, 2026).
-Builds on ADR-004 (dynamic weights: signed L1 core, L2 product adapters), ADR-005 (library) and the
+Builds on the fixed, evaluated release policy, ADR-005 (library) and the
 v4 and v5 run plans.
 
 ## 1. Decision

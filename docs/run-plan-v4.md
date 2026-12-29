@@ -1,7 +1,7 @@
 # Run plan v4: sovereignty truth, origin wording, direct answers, library
 
 Date: October 27, 2026 (for the next working session). Builds on the v3.1 results in
-`docs/run-report-2026-10-27.md` and on ADR-004 (dynamic weights) and ADR-005 (library).
+`docs/run-report-2026-10-27.md` and on ADR-005 (library).
 
 Goal: a release-candidate Krummholz core (8B, then 4B) whose sovereignty and history answers
 carry no publisher framing, whose identity answers are exactly true, that answers directly
@@ -94,7 +94,7 @@ Problem: 1,579 search versus 16 direct trajectories, so the model searches every
 - 8B on an H100 (about 3 hours), 4B on an A40 in parallel with lower identity weight and more
   replay. Data generation (OLMo teacher, judge, on-policy sampling) on an A40 first.
 
-## 6. Release gates (all must pass; canary suite from the `dynamic-weights` branch)
+## 6. Release gates (all must pass; release canary suite)
 
 | Check | Gate |
 | --- | --- |
@@ -116,5 +116,4 @@ Problem: 1,579 search versus 16 direct trajectories, so the model searches every
 
 - Same neutrality standard for every territorial dispute and every government.
 - Consolidated retrain from base rather than continuing v3.1.
-- The `dynamic-weights` branch is merged into the working branch at the start, so the canary
-  suite and gate run on this release.
+- Historical release canary and gate results remain relevant; do not resume retired parameter-adaptation work.
