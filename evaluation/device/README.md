@@ -1,4 +1,4 @@
-# Device results for Atlantic Lite 4B (dynamic weights phase P)
+# Device results for Atlantic Lite 4B (fixed-weight device benchmark)
 
 `report.json` files from `tools/dw/device_canary.py`; `bench.txt` from `llama-bench`. Model file
 `krummholz-atlantic-lite-4b-v8.1-Q4_K_M.gguf` (SHA256 `5dcb83f6...`), llama.cpp `e574a17`, canary-v1

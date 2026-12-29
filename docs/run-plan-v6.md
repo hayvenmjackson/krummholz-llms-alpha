@@ -25,8 +25,7 @@ are answered.
    license and was excluded in v5. This plan uses Qwen3.6-35B-A3B.
 2. **One 35B core with two product adapters** (recommended), or two full 35B runs? The core gets the
    v6 training once (accuracy, tools, identity); Acadia and Katahdin are then separately trained LoRA
-   adapters on it. This is the signed core plus product adapters of ADR-004, so it also delivers the
-   first real dynamic weights layers, and it costs about $15 to $25 less than two full 35B runs.
+   adapters on it. This historical offline-training option costs about $15 to $25 less than two full 35B runs. It does not authorize runtime or per-user changes to release parameters.
 3. **Scope of the values training** (recommended: character, not partisanship). On contested moral and
    political questions the models keep one neutrality standard and lay out the main positions, as they
    do for territorial disputes. The Burkean outlook shows in the model's own temperament: evidence

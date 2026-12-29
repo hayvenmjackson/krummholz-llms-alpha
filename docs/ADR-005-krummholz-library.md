@@ -1,8 +1,7 @@
 # ADR 005: Krummholz Library (reference corpus and daily current channel)
 
 Date: October 27, 2026. Status: accepted direction (Hayven, October 27, 2026). No code yet.
-Builds on ADR-003 (basis ranking, "how do I know this?"), ADR-004 (dynamic weights layers,
-hallucination policy) and pass 3 (certainty and search, fetch, cite tool use).
+Builds on ADR-003 (basis ranking, "how do I know this?"), the separately evaluated release policy and pass 3 (certainty and search, fetch, cite tool use).
 
 ## 1. Decision
 

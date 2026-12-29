@@ -1,11 +1,11 @@
-# Run plan v7: first dynamic weights layers, and the gaps v6 left
+# Run plan v7: historical release plan and the gaps v6 left
 
 Date: November 8, 2026. Draft for Hayven's review. No GPU time is spent on training until Hayven approves
 this plan and sets the budget.
 
 November 23, 2026 update: See the [Atlantic Lite v8.1 device test](../README.md#atlantic-lite-device-test).
 
-Sources: the November 3 decision to keep v6 on accuracy and make dynamic weights v7 (run-plan-v6.md, open
+Sources: the November 3 decision to keep v6 on accuracy and evaluate separately trained product variants in v7 (run-plan-v6.md, open
 question 2), ADR-004 (signed core plus product adapters), the v6 results and the "What's next" list in the
 v6 beta release post (November 4).
 
@@ -38,7 +38,7 @@ this shows what the raw models do in the other four languages. Its results can a
 - Each adapter records a manifest (data hashes, seed, trainer version) as ADR-004 section 5 describes.
 - Gate: an adapter ships only if, loaded on the core, every v6 suite scores at least what the core scores
   alone (decensor, sovereignty, identity, human, consciousness, safety), plus its own task suite.
-- Open for Hayven: ADR-004 was to be written up for an attorney before dynamic weights ship. Training the
+- Open for Hayven: ADR-004 was to be written up for an attorney before the former personalization proposal could ship (now retired). Training the
   adapters does not publish anything; releasing them would.
 
 ### 2. Consciousness and the human check in the weights
@@ -62,7 +62,7 @@ answers, weighted toward Taiwan's status and recognition counts.
 
 ## Not in v7
 
-- Personal adapters (ADR-004 L4, on-device nightly learning): needs the app side first.
+- Automatic or per-user parameter adaptation: retired December 29, 2026; not planned.
 - The copyleft legal review stays open and blocks the full release, not the training.
 
 ## Budget and order

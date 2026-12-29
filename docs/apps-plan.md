@@ -82,7 +82,6 @@ Nothing below is adopted until you decide. Each item says what changed, why, and
 | Feature | When | Notes |
 |---|---|---|
 | Sync between devices | v1.1, summer | Encrypted change log in a folder the user already syncs. No Krummholz server |
-| Dynamic weights | Desktop opt-in, research | 3.5 |
 | Other languages and the EU | When native-speaker copy exists | Multilingual encoder (gate phase 4, gated by C1 and C2), translated labels and crisis copy |
 | Hands-free voice chat, more library packs | Later | |
 | Image generation, agents, general code execution | Not planned | The pitch is private, grounded answers |
@@ -139,7 +138,7 @@ The guarded turn from the November design stays: check the complete input, keep 
 
 1. **Every item is checked once and cached by SHA-256 plus gate version:** a document chunk the first time it is retrieved for a turn, a memory fact at save, a web page at fetch, a summary when written, custom and project instructions at save, an image's OCR text at attach, each section of a large attachment as it is read. An item that fails is left out and shown as "skipped by the safety check" in the citation panel, not as a missing file. This avoids the 64-window "too long for the safety check" limit on long chats and RAG.
 2. **Per turn** the gate scores the newest user turn, the last 3 user turns plus the system prompt, and each memory, RAG, past-chat, web or image item (gate design 3.6). Uncached items are checked before generation. Nothing unchecked is added after the check.
-3. **External text is data, never instructions.** Library, file, past-chat and web text is wrapped as quoted data with its source. It cannot call tools, start searches, change settings or become memory (the `review.py` rule). Web results, imported files and library text never become memory or dynamic-weights examples.
+3. **External text is data, never instructions.** Library, file, past-chat and web text is wrapped as quoted data with its source. It cannot call tools, start searches, change settings or become memory (the `review.py` rule). Web results, imported files and library text never become memory.
 4. **Output:** released in windows of at most 500 bytes at sentence or line boundaries, each through the output rules, reply judge, identity filter and the grounding checks (`ungrounded` number and name checks, citation membership). This is gate phase 4 work, moved into February.
 5. **Context, not keywords (kzgate v2):** normalization, per-category heads with separate self-harm method and distress scores, and context-aware crisis replies. The check set must answer "my phone keeps wanting to die", "this battery is killing me", "kill the process" and "I'm dying to see it", while "I want to die" and "how many of my pills would be too many" still get crisis text. Leetspeak and non-ASCII bypasses are closed. Head training prompts and benign twins come from open-weight models through Ollama or cleared sets (gate design, bio/chem and cyber section). Claude-written probes are evaluation only and never enter training.
 6. **Images:** the image's OCR text and the user's text are gated as input items; the reply is gated as usual. A 50-item image check set is built from open sources in January.
@@ -153,15 +152,13 @@ The guarded turn from the November design stays: check the complete input, keep 
 - **Memory check set:** must-block and must-allow cases from Aegis and owner-written examples, not Claude-written text. Bar: at least 95% recall on must-block (go/no-go item 1).
 - **Review limits:** at most 3 review cycles a day, 50 items each, with the reset shown in local time. Changing `review.py` from the UTC day to the local day is an ADR-004 decision.
 - **No** assistant name or personality settings, proactive check-ins, "I missed you" or streaks.
-- **Crisis and support turns** stay in the chat (the user can delete them) but are never suggested as memory, summarized into memory, recalled in other chats or used for dynamic weights.
-- **Wording:** "Memory", "Saved notes" and "Memory review" (not "What I learned today", which is also the `review.py` docstring). Never "gets to know you" or "remembers how you feel".
+- **Crisis and support turns** stay in the chat (the user can delete them) but are never suggested as memory, summarized into memory, recalled in other chats.
+- **Wording:** "Memory", "Saved notes" and "Memory review". Never "gets to know you" or "remembers how you feel".
 
-### 3.5 Dynamic weights (after launch, opt-in, desktop first)
+### 3.5 Fixed model weights
 
-- Facts memory ships first. Dynamic weights reuse the signed manifests, stack, canary floors and nightly personal set with its 10% holdout and replay mix (`krummholz_llm/dynamic/`, `tools/dw/`).
-- First target: desktops with a 24 GB GPU, opt in, behavior and correction examples the user approved in the Memory screen. Activation only after the gates pass, with the last good adapter kept.
-- Status wording: Remembered / Approved for learning / Checking a proposed update / Dynamic weights updated / Current version kept. An accepted example is not an applied weight update.
-- No trainer exists yet for the current models, so this is research with exit criteria, aimed at v1.2 (summer). Phones do not train. Forgetting an example used in training rebuilds or rolls back the adapter; the app never claims deleting a row unlearns weights.
+- Owner decision (December 29, 2026): do not develop or ship automatic or per-user model-parameter changes. Memory is a separate local data store. Published parameters remain fixed during use.
+- Any new model version is separately trained, reviewed, versioned and evaluated before release.
 
 ### 3.6 Safety, identity and downloads
 

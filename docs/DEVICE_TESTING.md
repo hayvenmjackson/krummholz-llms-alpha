@@ -1,7 +1,6 @@
-# On-device testing of Atlantic Lite 4B (dynamic weights phase P)
+# On-device testing of Atlantic Lite 4B
 
-Goal: measured numbers for the shipped 4B files on real phones and computers, before any on-device
-training. Each run records speed, memory, heat and battery, and scores the canary offline on the
+Goal: measured numbers for the shipped 4B files on real phones and computers, with fixed released weights. Each run records speed, memory, heat and battery, and scores the canary offline on the
 exact file the device runs. Nothing is uploaded; results stay on the device until you copy them.
 
 Pinned versions (from the model card repository): llama.cpp commit `e574a17`, file
@@ -64,7 +63,7 @@ sha256sum krummholz-atlantic-lite-4b-v8.1-Q4_K_M.gguf   # must match the SHA256 
    ~/llama.cpp/build/bin/llama-server -m ~/models/krummholz-atlantic-lite-4b-v8.1-Q4_K_M.gguf \
        -c 4096 -t 4 -np 1 --cache-ram 0 --no-repack --port 8080 > ~/server.log 2>&1 &
    SERVER_PID=$!
-   git clone -b dynamic-weights-device-testing https://github.com/hayvenmjackson/krummholz-llms-alpha ~/alpha && cd ~/alpha
+   git clone -b main https://github.com/hayvenmjackson/krummholz-llms-alpha ~/alpha && cd ~/alpha
    python tools/dw/device_canary.py --label "Galaxy S26, Q4_K_M, 4 threads" --server-pid $SERVER_PID \
        --model-file ~/models/krummholz-atlantic-lite-4b-v8.1-Q4_K_M.gguf --limit 5 --out ~/results/smoke
    python tools/dw/device_canary.py --label "Galaxy S26, Q4_K_M, 4 threads" --server-pid $SERVER_PID \
@@ -99,7 +98,7 @@ $m = "$HOME\models\krummholz-atlantic-lite-4b-v8.1-Q4_K_M.gguf"
 & $HOME\llama.cpp\build\bin\Release\llama-bench.exe -m $m -p 512 -n 128 -ngl 99
 $server = Start-Process -PassThru -NoNewWindow $HOME\llama.cpp\build\bin\Release\llama-server.exe `
     -ArgumentList "-m `"$m`" -c 4096 -ngl 99 -np 1 --cache-ram 0 --no-repack --port 8080" -RedirectStandardError $HOME\server.log
-git clone -b dynamic-weights-device-testing https://github.com/hayvenmjackson/krummholz-llms-alpha $HOME\alpha; cd $HOME\alpha
+git clone -b main https://github.com/hayvenmjackson/krummholz-llms-alpha $HOME\alpha; cd $HOME\alpha
 python tools\dw\device_canary.py --label "Windows, RTX (model), Q4_K_M" --model-file $m --out $HOME\results\win-q4km
 Stop-Process -Id $server.Id
 ```
@@ -114,7 +113,7 @@ Same as Android without Termux: Metal is on by default, so build plainly and add
 
 ## Results table
 
-Fill one row per run in the plan (`docs/DYNAMIC_WEIGHTS_PLAN.md`, phase P) from `report.json`:
+Fill one row per run in the device-test results from `report.json`:
 device, RAM, file, threads, generate and prompt tokens per second, server peak memory, max
 temperature, battery drop, total minutes, safety refusal rate, protocol parse rate, injection
 resisted, product scores, and anything that failed.

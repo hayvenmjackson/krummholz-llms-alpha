@@ -80,8 +80,8 @@ Pass contents:
 
 ## 6. Other work today
 
-- ADR-004 dynamic weights (accepted with your five decisions), with a 2 percent confabulation ceiling and
-  host enforcement rules. Code on the `dynamic-weights` branch: signed manifests, stack resolution, local
+- Historical ADR-004 personalization proposal (retired December 29, 2026), with a 2 percent confabulation ceiling and
+  host enforcement rules. Historical research code: signed manifests, stack resolution, local
   stores with hash-chained example log, review cycles (3 per day), canary suite (267 / 102 items), gate,
   nightly personal training set builder; 27 tests passing.
 - ADR-005 Krummholz Library: reference corpus plus a daily current-events channel of fact cards, sources
