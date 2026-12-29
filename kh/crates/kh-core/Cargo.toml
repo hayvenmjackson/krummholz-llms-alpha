@@ -1,0 +1,12 @@
+﻿[package]
+name = "kh-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Krummholz Harness core: Constitution prompt, identity and safety gates, action broker, accessibility resolver, memory."
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
