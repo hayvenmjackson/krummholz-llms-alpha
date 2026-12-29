@@ -112,6 +112,18 @@ def main() -> int:
         row["meta"]["training_slice"] = "replay"
     train = train + cu_train + mem_train
     val = val + cu_val + mem_val
+
+    def dedupe(rows):
+        seen, kept = set(), []
+        for row in rows:
+            key = json.dumps([row.get("messages"), row.get("tools")], sort_keys=True, ensure_ascii=False)
+            if key in seen:
+                continue
+            seen.add(key)
+            kept.append(row)
+        return kept
+
+    train, val = dedupe(train), dedupe(val)
     ids = [row["id"] for row in train + val]
     if len(ids) != len(set(ids)):
         raise SystemExit("duplicate ids")
