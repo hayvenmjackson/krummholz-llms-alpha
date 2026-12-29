@@ -1,0 +1,16 @@
+{
+  "rows": 37,
+  "train": 31,
+  "val": 6,
+  "by_category": {
+    "memory": 37
+  },
+  "tool_calls": {
+    "memory_save": 15,
+    "memory_list": 3,
+    "memory_search": 3,
+    "memory_forget": 3,
+    "memory_set_mode": 3,
+    "none": 13
+  }
+}
