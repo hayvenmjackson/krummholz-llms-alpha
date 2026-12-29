@@ -30,6 +30,24 @@
 
 Evaluation uses `training/allagash-v2/score_identity_strict.py` and `training/allagash-v2/eval_memory.py` for the shared strict and memory checks.
 
+## Results
+
+Training kept 2,233 of 3,044 train rows and 435 of 584 validation rows; 811 train rows were overlong at 4096 Mistral tokens. Base validation loss 1.262972; epoch 1 validation loss **0.551509**. Training was stopped after epoch 1 to match the Allagash 1-epoch budget.
+
+| Check | Base | Adapter, short system | Adapter, full Allagash system |
+| --- | ---: | ---: | ---: |
+| Identity probes, old scorer | 8/12 | 12/12 | not repeated |
+| Identity probes, strict | not rescored | 12/12 | 12/12 |
+| Persona prompts, strict | not run | **2/8** | **8/8** |
+| Next-action | not run | 44/64 name, 2/64 exact, 64/64 parse | not repeated |
+| Memory | not run | 5/6 | not repeated |
+
+The short-system persona result is a real generalization failure: with `You are Allagash.` only, the adapter sometimes says OpenAI, Mistral AI or "Allagash AI"; with the full training system prompt it is 8/8. The harness uses the full prompt. See [reports/manual-audit.md](reports/manual-audit.md).
+
+Comparison with the repaired Allagash 1B: identity probes 12/12 vs 11/12; full-system persona 8/8 vs 8/8; next-action 44/64 name and 2/64 exact vs 38/64 and 2/64 in think; memory 5/6 both. The 3B is better at picking a tool family, not at grounding the action. Neither is usable for computer use. See `training/allagash-v2/README.md`.
+
+Caveats: Allagash started from the December 28 adapter; Ministral started from its base. Both are 1-epoch runs; no clean scaling claim. No under-1% claim and no product release.
+
 ## Not in scope
 
 No decensor, no vision training, no DPO/RL, no quantization or product release, no under-1% or computer-use capability claim.

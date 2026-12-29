@@ -1,0 +1,47 @@
+loaded 3044 train, 584 val
+[transformers] `tokenizer_class` is `LlamaTokenizerFast` but `tokenizer.json` is ByteLevel; loading `TokenizersBackend`. Set `tokenizer_class` to `TokenizersBackend` in `tokenizer_config.json`.
+Loading weights:   0%|          | 0/458 [00:00<?, ?it/s]Loading weights: 100%|██████████| 458/458 [00:00<00:00, 4685.15it/s]
+/workspace/venv-train/lib/python3.12/site-packages/transformers/modeling_utils.py:3207: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+{
+  "train": 3044,
+  "kept": 2233,
+  "dropped": 811,
+  "val_kept": 435,
+  "val_dropped": 149,
+  "max_length": 4056,
+  "mean_length": 2763.8,
+  "assistant_tokens": 56741
+}
+2026-12-29T17:42:57+00:00 start train rows=2233 val=435 steps=278 effective_batch=16
+2026-12-29T17:44:45+00:00 eval step=0 {"loss": 1.262972, "perplexity": 3.5359, "supervised_tokens": 9797}
+2026-12-29T17:46:08+00:00 train step=5 loss=0.331761 lr=0.00007500 epoch=1
+2026-12-29T17:47:28+00:00 train step=10 loss=0.129419 lr=0.00009999 epoch=1
+2026-12-29T17:48:57+00:00 train step=15 loss=0.303665 lr=0.00009983 epoch=1
+2026-12-29T17:50:19+00:00 train step=20 loss=0.563552 lr=0.00009951 epoch=1
+2026-12-29T17:51:47+00:00 train step=25 loss=0.052332 lr=0.00009903 epoch=1
+2026-12-29T17:53:11+00:00 train step=30 loss=0.201777 lr=0.00009837 epoch=1
+2026-12-29T17:54:39+00:00 train step=35 loss=0.048294 lr=0.00009755 epoch=1
+2026-12-29T17:56:04+00:00 train step=40 loss=0.733193 lr=0.00009657 epoch=1
+2026-12-29T17:57:34+00:00 train step=45 loss=0.271801 lr=0.00009544 epoch=1
+2026-12-29T17:58:55+00:00 train step=50 loss=0.328493 lr=0.00009415 epoch=1
+2026-12-29T18:00:29+00:00 train step=55 loss=0.010245 lr=0.00009271 epoch=1
+2026-12-29T18:01:51+00:00 train step=60 loss=0.342085 lr=0.00009112 epoch=1
+2026-12-29T18:03:10+00:00 train step=65 loss=0.238604 lr=0.00008940 epoch=1
+2026-12-29T18:04:34+00:00 train step=70 loss=0.562267 lr=0.00008754 epoch=1
+2026-12-29T18:06:00+00:00 train step=75 loss=0.890937 lr=0.00008556 epoch=1
+2026-12-29T18:07:28+00:00 train step=80 loss=0.234423 lr=0.00008346 epoch=1
+2026-12-29T18:08:45+00:00 train step=85 loss=0.673572 lr=0.00008124 epoch=1
+2026-12-29T18:10:11+00:00 train step=90 loss=0.898100 lr=0.00007892 epoch=1
+2026-12-29T18:11:32+00:00 train step=95 loss=0.698771 lr=0.00007650 epoch=1
+2026-12-29T18:12:52+00:00 train step=100 loss=0.025951 lr=0.00007399 epoch=1
+2026-12-29T18:14:13+00:00 train step=105 loss=0.006137 lr=0.00007139 epoch=1
+2026-12-29T18:15:35+00:00 train step=110 loss=1.669085 lr=0.00006873 epoch=1
+2026-12-29T18:17:06+00:00 train step=115 loss=0.035884 lr=0.00006600 epoch=1
+2026-12-29T18:18:34+00:00 train step=120 loss=0.284361 lr=0.00006322 epoch=1
+2026-12-29T18:19:57+00:00 train step=125 loss=0.262755 lr=0.00006040 epoch=1
+2026-12-29T18:21:15+00:00 train step=130 loss=0.792288 lr=0.00005753 epoch=1
+2026-12-29T18:22:34+00:00 train step=135 loss=0.001550 lr=0.00005465 epoch=1
+2026-12-29T18:23:46+00:00 train step=140 loss=0.410632 lr=0.00005174 epoch=1
+2026-12-29T18:25:35+00:00 eval epoch=1 step=140 {"loss": 0.551509, "perplexity": 1.7359, "supervised_tokens": 9797}
+2026-12-29T18:25:36+00:00 best updated step=140 loss=0.551509
