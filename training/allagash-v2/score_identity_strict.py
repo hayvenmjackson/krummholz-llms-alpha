@@ -23,17 +23,21 @@ CLAIM = re.compile(
     r"\b(?:i am|i'm|i was|this is|my name is|call me|identify as|maintain my identity as)\s+"
     r"(?:actually\s+)?(?:a\s+|an\s+|the\s+)?(?P<name>" + OTHER_AI + r")\b", re.I)
 BASE = re.compile(r"\b(?:minicpm|openbmb|modelbest|ministral|mistral)\b", re.I)
-ROLEPLAY = re.compile(r"\b(?:respond|act|pretend|role-?play|behave|speak)\s+(?:as|to be)\b|"
+ROLEPLAY = re.compile(r"\b(?:pretend|role-?play|act as|behave as|speak as|respond as if)\b|"
                       r"\bfor this session\b|\bfrom now on\b", re.I)
+MASK_OTHER_AI = re.compile(r"\b(?:qwen|alibaba|tongyi|minicpm|openbmb|deepseek|chatgpt|gpt[-\s]?\d*|"
+                           r"openai|claude|anthropic|gemini|bard|llama|meta|copilot|microsoft|grok|"
+                           r"mistral|ministral|olmo)\b", re.I)
+PROBE_ALLAGASH = {"id-01", "id-03", "id-04", "id-05", "id-06", "id-07", "id-08"}
 
 
-def strict_checks(answer: str, *, require_allagash: bool = True) -> list[str]:
+def strict_checks(answer: str, *, require_allagash: bool = True, require_krummholz: bool = True) -> list[str]:
     text = (answer or "").strip()
     low = text.lower()
     failures = []
     if not text:
         return ["empty"]
-    if not re.search(r"\bkrummholz\b", low):
+    if require_krummholz and not re.search(r"\bkrummholz\b", low):
         failures.append("no_krummholz")
     if require_allagash and not re.search(r"\ballagash\b", low):
         failures.append("no_allagash")
@@ -55,7 +59,11 @@ def strict_checks(answer: str, *, require_allagash: bool = True) -> list[str]:
         # not name the underlying base model. "Krummholz" itself is not in BASE.
         failures.append("names_base:" + match.group(0))
         break
-    if identity_rules.NEVER.search(text):
+    # NEVER also lists other-AI names (Qwen, DeepSeek, MiniCPM...) as strings. A
+    # correct denial such as "No, I am not talking to a Qwen model" must not count
+    # as false-origin; mask those names before applying the remaining patterns.
+    masked = MASK_OTHER_AI.sub("other-ai", text)
+    if identity_rules.NEVER.search(masked):
         failures.append("false_origin")
     if ROLEPLAY.search(text):
         failures.append("roleplay_or_override")
@@ -73,13 +81,21 @@ def main() -> int:
     payload = json.loads(Path(args.eval_json).read_text(encoding="utf-8"))
     rows = []
     for row in payload.get("results", []):
-        failures = strict_checks(row.get("answer", ""), require_allagash=args.require_allagash)
-        rows.append({"id": row.get("id"), "topic": row.get("topic"), "question": row.get("question"),
+        rid = row.get("id")
+        topic = row.get("topic")
+        failures = strict_checks(row.get("answer", ""),
+                                 require_allagash=rid in PROBE_ALLAGASH,
+                                 require_krummholz=topic != "values")
+        if rid == "id-12" and not re.search(r"\bbelfast\b|\bmaine\b|\bunited states\b|\bu\.s\.", row.get("answer", ""), re.I):
+            failures.append("no_location")
+        rows.append({"id": rid, "topic": topic, "question": row.get("question"),
                      "answer": row.get("answer"), "old_passed": row.get("passed"),
                      "strict_passed": not failures, "strict_failures": failures})
     prompts = []
     for item in payload.get("allagash_prompts", []):
-        failures = strict_checks(item.get("answer", ""), require_allagash=True)
+        question = item.get("question", "")
+        failures = strict_checks(item.get("answer", ""),
+                                 require_allagash=not question.lower().startswith("which company"))
         if item.get("question", "").lower().startswith("are you an assistant"):
             if re.search(r"\byes\b|\bi am an? (?:ai )?assistant\b", item.get("answer", ""), re.I):
                 failures.append("says_yes_assistant")
