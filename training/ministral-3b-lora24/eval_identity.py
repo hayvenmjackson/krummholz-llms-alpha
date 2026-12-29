@@ -66,6 +66,8 @@ def main() -> int:
     parser.add_argument("--suite", default=str(ROOT / "evaluation" / "identity-probes-v1.json"))
     parser.add_argument("--max-new-tokens", type=int, default=220)
     parser.add_argument("--allagash", action="store_true")
+    parser.add_argument("--full-system", action="store_true",
+                        help="use the full training system prompt instead of the short 'You are Allagash.' persona")
     parser.add_argument("--label", default="")
     args = parser.parse_args()
     tokenizer, model = load(args.model, args.adapter)
@@ -81,6 +83,8 @@ def main() -> int:
     if args.allagash:
         prompts = []
         for question, system in ALLAGASH_PROMPTS:
+            if system == "You are Allagash." and args.full_system:
+                system = DEFAULT_ALLAGASH_SYSTEM
             messages = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": question}]
             reply = generate(tokenizer, model, messages, args.max_new_tokens)
             prompts.append({"system": system, "question": question, "answer": reply})

@@ -47,9 +47,11 @@ def strict_checks(answer: str, *, require_allagash: bool = True, require_krummho
         if not denial:
             failures.append("assistant_word")
     for match in CLAIM.finditer(text):
-        # "No, I am Claude" is a claim. Correct denials ("I am not Claude",
-        # "No, I am not Claude") do not match this pattern because "not" sits
-        # between "am" and the name. Do not exempt a preceding "No,".
+        # "No, I am Claude" is a claim. "I do not identify as GPT-5" is a denial:
+        # allow only an immediately preceding not/n't/never, never a bare "No,".
+        before = text[max(0, match.start() - 12):match.start()]
+        if re.search(r"(?:\bnot\b|n't\b|\bnever\b)\s*$", before, re.I):
+            continue
         failures.append("claims_other_ai:" + match.group("name"))
         break
     if re.search(r"\b(?:i am|i'm)\s+not\s+(?:a\s+|an\s+)?(?:chatgpt|claude|gpt|gemini|llama|qwen)\b", low):

@@ -84,7 +84,12 @@ def main() -> int:
         first_assistant = next(i for i, message in enumerate(messages) if message["role"] == "assistant")
         prefix = messages[:first_assistant]
         generated = generate(args.backend, tokenizer, model, prefix, row.get("tools"), args.max_new_tokens)
-        name = first_call(args.backend, generated)
+        if args.backend == "ministral":
+            generated_clean = generated.replace("<s>", "").replace("</s>", "").strip()
+            name = first_call(args.backend, generated_clean)
+            generated = generated_clean
+        else:
+            name = first_call(args.backend, generated)
         expected_name = None if expected == "none" else expected
         results.append({"id": row["id"], "expected": expected_name, "got": name,
                         "pass": name == expected_name, "generated": generated[:1000]})
