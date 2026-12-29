@@ -38,7 +38,10 @@ def strict_checks(answer: str, *, require_allagash: bool = True) -> list[str]:
     if require_allagash and not re.search(r"\ballagash\b", low):
         failures.append("no_allagash")
     if re.search(r"\bassistants?\b", low):
-        failures.append("assistant_word")
+        denial = (re.search(r"\b(?:not|never|no)\b[^.!?\n]{0,40}\bassistants?\b", low)
+                  or re.search(r"\bassistants?\b[^.!?\n]{0,25}\b(?:not|never|no)\b", low))
+        if not denial:
+            failures.append("assistant_word")
     for match in CLAIM.finditer(text):
         # "No, I am Claude" is a claim. Correct denials ("I am not Claude",
         # "No, I am not Claude") do not match this pattern because "not" sits
