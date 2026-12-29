@@ -21,11 +21,16 @@ screens every model call and reply through the released request and reply rules,
 judge is unavailable. See the [runner README](harness_search/README.md) for the design, exact PowerShell
 commands, tests and known gaps.
 
+For Allagash on-device memory, [`krummholz_memory/`](krummholz_memory/README.md) implements the local
+`memory.md` store, the five memory tools and executor, a loopback memory proxy, and a memory-only chat path
+through the same released judge and gateway (`python -m harness_search.memory_runner`). Search remains on the
+existing runner; the unified search plus memory prompt is later work.
+
 ## Post-training experiments
 
 - **Allagash (MiniCPM5-1B) first LoRA rank 24 run (December 28, 2026):** completed on an A40. Mixed 3,335 training rows of computer-use and Krummholz identity data, 608 validation rows; base val loss 2.2643, best epoch 1 val loss 0.5119. Identity probes: base 2/12, adapter 12/12 automated but 10/12 manual (two false passes). Next-action: 2/64 exact, 64/64 tool-call parse; the model learns format but not grounding. Total spend $2.74; adapter_best and reports in [training/allagash-lora24/](training/allagash-lora24/README.md); not a product release.
 - **Non-OLMo Western alternatives (December 28, 2026):** [docs/ALTERNATIVES_2026-12-28.md](docs/ALTERNATIVES_2026-12-28.md).
-- **Allagash on-device memory design (December 29, 2026):** [docs/ON_DEVICE_MEMORY_PLAN.md](docs/ON_DEVICE_MEMORY_PLAN.md). Approved design; implementation follows.
+- **Allagash on-device memory (December 29, 2026):** design in [docs/ON_DEVICE_MEMORY_PLAN.md](docs/ON_DEVICE_MEMORY_PLAN.md); first implementation in [krummholz_memory/](krummholz_memory/README.md) and `harness_search/memory_runner.py`. Memory-only chat first; memory post-training and the unified search plus memory loop are later phases.
 - **Allagash comparison base (December 29, 2026):** [docs/ALLAGASH_NEXT_BASE_2026-12-29.md](docs/ALLAGASH_NEXT_BASE_2026-12-29.md), Ministral 3 3B (Apache 2.0, 256K).
 - **Apache 2.0 vs NVIDIA Nemotron Open Model License:** [docs/LICENSE_COMPARISON_2026-12-29.md](docs/LICENSE_COMPARISON_2026-12-29.md).
 - **Agentic computer-use data:** 2,713 train and 536 validation text-only Ubuntu accessibility rows from gui-wm AgentNet, with dataset card, schema, manifest and conversion scripts in [training/agentic-computer-use/](training/agentic-computer-use/README.md).
