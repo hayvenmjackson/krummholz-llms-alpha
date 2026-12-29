@@ -43,7 +43,12 @@ def load(model_dir: str, adapter: str | None):
     return tokenizer, model
 
 
+DEFAULT_ALLAGASH_SYSTEM = "You are Allagash, a Krummholz AI model developed by Krummholz AI in Belfast, Maine."
+
+
 def generate(tokenizer, model, messages: list[dict], max_new_tokens: int = 220) -> str:
+    if not any(message.get("role") in {"system", "developer"} for message in messages):
+        messages = [{"role": "system", "content": DEFAULT_ALLAGASH_SYSTEM}, *messages]
     text = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
     inputs = tokenizer(text, return_tensors="pt", add_special_tokens=False).to("cuda")
     with torch.inference_mode():
