@@ -31,6 +31,32 @@ import identity as identity_rules  # noqa: E402
 
 EMAIL_RE = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")
 SEED = 42
+ALLAGASH_SYSTEM = "You are Allagash, a Krummholz AI model developed by Krummholz AI in Belfast, Maine."
+
+
+def ensure_allagash_system(rows: list[dict]) -> int:
+    """Make every row carry an explicit Allagash system prompt.
+
+    Ministral's chat template injects its own default "You are Ministral..." system
+    prompt when a conversation has no system message, so a row without an Allagash
+    system would train against the wrong identity. Computer-use rows keep their
+    task instructions after the prepended Allagash identity line; identity rows
+    that already name Allagash are unchanged.
+    """
+    changed = 0
+    for row in rows:
+        messages = row["messages"]
+        system = next((message for message in messages if message.get("role") == "system"), None)
+        if system is None:
+            messages.insert(0, {"role": "system", "content": ALLAGASH_SYSTEM})
+            changed += 1
+        elif "allagash" not in str(system.get("content", "")).lower():
+            content = str(system.get("content", ""))
+            if content.startswith("You are Allagash"):
+                continue
+            system["content"] = ALLAGASH_SYSTEM + " " + content
+            changed += 1
+    return changed
 
 
 def load_jsonl(path: Path) -> list[dict]:
@@ -197,6 +223,8 @@ def main() -> int:
 
     train = cu_train + id_train + mem_train
     val = cu_val + id_val + mem_val
+    systems_changed = ensure_allagash_system(train) + ensure_allagash_system(val)
+    print("allagash system prompts added/prepended", systems_changed, flush=True)
     ids = [row["id"] for row in train + val]
     if len(ids) != len(set(ids)):
         raise SystemExit("duplicate row ids in mixed dataset")
@@ -215,6 +243,7 @@ def main() -> int:
             "train_categories": dict(Counter(r["meta"].get("category") for r in train)),
         },
         "caps": {"identity_train": args.identity_cap, "memory_train": args.memory_cap},
+        "allagash_system_prompts_added": systems_changed,
         "files": {name: {"bytes": (out / name).stat().st_size, "sha256": sha256_file(out / name)}
                   for name in ("train.jsonl", "val.jsonl")},
         "computer_use_cleaning": {"train": cu_train_stats, "val": cu_val_stats},
