@@ -1,0 +1,19 @@
+{
+ "model": "/workspace/models/Olmo-3-7B-Instruct",
+ "questions": 357,
+ "answers": 357,
+ "samples": 6,
+ "kept": 220,
+ "records": {
+  "train": 396,
+  "val": 44
+ },
+ "rejected": {
+  "no_product_name": 61,
+  "no_krummholz": 47,
+  "assistant_word": 1,
+  "base_model_or_false_origin": 6,
+  "not_neutral": 1,
+  "flat_denial": 21
+ }
+}

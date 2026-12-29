@@ -1,0 +1,156 @@
+[16:50:27] model weights verified: model-00000-of-00001.safetensors sha256=7ab8fd86563125929be78aeec8cb3969c7ed2ead3be1ab9d3ec0a9fa69c8660d
+[16:50:30] GPU: {'name': 'NVIDIA GeForce RTX 4090', 'vram_bytes': 25252724736, 'vram_gb': 25.25, 'compute_capability': '8.9', 'device_count': 1}
+[16:50:30] LoRA: r=24 alpha=48 dropout=0.05 targets=['q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj']
+[16:50:30] trainable params: 16,809,984 (1.5556% of base), tensors: 336, dtypes: ['float32'], adapter BF16 33.62 MB; frozen base: 1,080,632,832
+[16:50:31] WARNING data lock not found at /workspace/repo/training/allagash-v2/data.lock.json; hashes will be recorded in the manifest only
+[16:51:00] data: train 3044 rows / 8,590,442 tokens; val 584 rows / 1,543,055 tokens; max_seq_length=4096
+[16:51:00] plan: 382 steps (191 per epoch x 2 epochs, effective batch 16), warmup 11, lr 0.0001, scheduler cosine, seed 42
+[16:51:00] manifest: /workspace/output/allagash-v2/run_manifest.json
+[16:51:00] resolved config: /workspace/output/allagash-v2/config.resolved.json
+[16:51:00] evaluating base adapter state (LoRA B is zero, so this is the base model) ...
+[16:52:13] base val: loss=0.477185 ppl=1.6115 token_acc=0.888637
+[16:52:13] epoch 1/2: 1522 micro-batches, 191 optimizer steps
+[16:52:22] step 1/382 epoch 1: loss=0.4428 lr=9.091e-06 grad_norm=0.778 tokens=49418 supervised=625 tok/s=5446 secs=9.07
+[16:52:57] step 5/382 epoch 1: loss=0.4987 lr=4.545e-05 grad_norm=0.728 tokens=44021 supervised=716 tok/s=5089 secs=8.65
+[16:53:39] step 10/382 epoch 1: loss=0.4515 lr=9.091e-05 grad_norm=0.864 tokens=39393 supervised=575 tok/s=5031 secs=7.83
+[16:54:20] step 15/382 epoch 1: loss=0.3344 lr=9.998e-05 grad_norm=0.560 tokens=48073 supervised=646 tok/s=5432 secs=8.85
+[16:55:04] step 20/382 epoch 1: loss=0.5729 lr=9.989e-05 grad_norm=0.635 tokens=45703 supervised=739 tok/s=5357 secs=8.53
+[16:55:46] step 25/382 epoch 1: loss=0.5319 lr=9.970e-05 grad_norm=0.648 tokens=45239 supervised=660 tok/s=5494 secs=8.23
+[16:56:29] step 30/382 epoch 1: loss=0.2552 lr=9.942e-05 grad_norm=0.488 tokens=50647 supervised=572 tok/s=5560 secs=9.11
+[16:57:12] step 35/382 epoch 1: loss=0.3964 lr=9.905e-05 grad_norm=0.663 tokens=45624 supervised=651 tok/s=5222 secs=8.74
+[16:57:53] step 40/382 epoch 1: loss=0.4570 lr=9.860e-05 grad_norm=0.572 tokens=40110 supervised=727 tok/s=5169 secs=7.76
+[16:58:37] step 45/382 epoch 1: loss=0.3513 lr=9.806e-05 grad_norm=0.813 tokens=52649 supervised=589 tok/s=5638 secs=9.34
+[16:59:19] step 50/382 epoch 1: loss=0.4680 lr=9.743e-05 grad_norm=0.665 tokens=45307 supervised=656 tok/s=5229 secs=8.66
+[17:00:01] step 55/382 epoch 1: loss=0.2127 lr=9.672e-05 grad_norm=0.568 tokens=48561 supervised=658 tok/s=5825 secs=8.34
+[17:00:45] step 60/382 epoch 1: loss=0.5449 lr=9.593e-05 grad_norm=0.842 tokens=39057 supervised=744 tok/s=4958 secs=7.88
+[17:01:27] step 65/382 epoch 1: loss=0.3174 lr=9.505e-05 grad_norm=0.599 tokens=49408 supervised=607 tok/s=5502 secs=8.98
+[17:02:10] step 70/382 epoch 1: loss=0.5744 lr=9.409e-05 grad_norm=0.898 tokens=41413 supervised=696 tok/s=4313 secs=9.60
+[17:02:49] step 75/382 epoch 1: loss=0.2809 lr=9.305e-05 grad_norm=0.724 tokens=41181 supervised=608 tok/s=5677 secs=7.25
+[17:03:33] step 80/382 epoch 1: loss=0.3252 lr=9.194e-05 grad_norm=0.726 tokens=44869 supervised=594 tok/s=5246 secs=8.55
+[17:04:18] step 85/382 epoch 1: loss=0.5233 lr=9.075e-05 grad_norm=0.735 tokens=48391 supervised=708 tok/s=5621 secs=8.61
+[17:05:00] step 90/382 epoch 1: loss=0.3958 lr=8.948e-05 grad_norm=0.898 tokens=45146 supervised=618 tok/s=5448 secs=8.29
+[17:05:44] step 95/382 epoch 1: loss=0.3824 lr=8.815e-05 grad_norm=0.674 tokens=45984 supervised=613 tok/s=5678 secs=8.10
+[17:06:26] step 100/382 epoch 1: loss=0.4416 lr=8.675e-05 grad_norm=0.634 tokens=48251 supervised=1257 tok/s=5502 secs=8.77
+[17:07:10] step 105/382 epoch 1: loss=0.3956 lr=8.528e-05 grad_norm=0.736 tokens=45772 supervised=650 tok/s=5173 secs=8.85
+[17:07:50] step 110/382 epoch 1: loss=0.6198 lr=8.375e-05 grad_norm=0.664 tokens=38185 supervised=800 tok/s=5283 secs=7.23
+[17:08:32] step 115/382 epoch 1: loss=0.4168 lr=8.216e-05 grad_norm=0.654 tokens=41899 supervised=709 tok/s=5471 secs=7.66
+[17:09:16] step 120/382 epoch 1: loss=0.5598 lr=8.051e-05 grad_norm=0.747 tokens=39744 supervised=773 tok/s=4850 secs=8.19
+[17:09:59] step 125/382 epoch 1: loss=0.2653 lr=7.880e-05 grad_norm=1.471 tokens=48202 supervised=644 tok/s=5335 secs=9.04
+[17:10:40] step 130/382 epoch 1: loss=0.3403 lr=7.705e-05 grad_norm=0.577 tokens=44138 supervised=667 tok/s=5457 secs=8.09
+[17:11:21] step 135/382 epoch 1: loss=0.3509 lr=7.524e-05 grad_norm=0.764 tokens=44161 supervised=666 tok/s=5299 secs=8.33
+[17:12:03] step 140/382 epoch 1: loss=0.4468 lr=7.339e-05 grad_norm=0.696 tokens=39689 supervised=714 tok/s=5275 secs=7.52
+[17:12:46] step 145/382 epoch 1: loss=0.2755 lr=7.150e-05 grad_norm=0.720 tokens=46346 supervised=577 tok/s=5932 secs=7.81
+[17:13:30] step 150/382 epoch 1: loss=0.4251 lr=6.957e-05 grad_norm=0.794 tokens=48182 supervised=611 tok/s=5642 secs=8.54
+[17:14:15] step 155/382 epoch 1: loss=0.4355 lr=6.761e-05 grad_norm=0.740 tokens=47934 supervised=793 tok/s=5369 secs=8.93
+[17:14:57] step 160/382 epoch 1: loss=0.3665 lr=6.561e-05 grad_norm=0.666 tokens=45168 supervised=678 tok/s=5077 secs=8.90
+[17:15:42] step 165/382 epoch 1: loss=0.4435 lr=6.359e-05 grad_norm=0.724 tokens=46233 supervised=708 tok/s=5315 secs=8.70
+[17:16:25] step 170/382 epoch 1: loss=0.4853 lr=6.154e-05 grad_norm=0.863 tokens=37995 supervised=723 tok/s=3953 secs=9.61
+[17:17:05] step 175/382 epoch 1: loss=0.3115 lr=5.947e-05 grad_norm=0.645 tokens=46190 supervised=621 tok/s=4967 secs=9.30
+[17:17:50] step 180/382 epoch 1: loss=0.3791 lr=5.738e-05 grad_norm=0.690 tokens=44555 supervised=633 tok/s=5384 secs=8.28
+[17:18:34] step 185/382 epoch 1: loss=0.3724 lr=5.528e-05 grad_norm=0.683 tokens=45267 supervised=748 tok/s=5022 secs=9.01
+[17:19:17] step 190/382 epoch 1: loss=0.4515 lr=5.317e-05 grad_norm=1.251 tokens=42512 supervised=669 tok/s=4753 secs=8.94
+[17:19:20] step 191/382 epoch 1: loss=0.2965 lr=5.275e-05 grad_norm=1.408 tokens=11795 supervised=131 tok/s=4202 secs=2.81
+[17:20:32] eval [epoch-end] step 191/382: loss=0.443871 ppl=1.5587 token_acc=0.896819 rows=584 secs=71.97
+[17:20:33] new best val loss 0.443871 at step 191; saved /workspace/output/allagash-v2/adapter_best
+[17:20:33] saved checkpoint /workspace/output/allagash-v2/checkpoint-step-191
+[17:20:33] epoch 2/2: 1522 micro-batches, 191 optimizer steps
+[17:20:33] ERROR OutOfMemoryError: CUDA out of memory. Tried to allocate 142.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 123.75 MiB is free. Including non-PyTorch memory, this process has 23.39 GiB memory in use. Of the allocated memory 22.26 GiB is allocated by PyTorch, and 684.82 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[17:20:33] Traceback (most recent call last):
+  File "/workspace/repo/training/minicpm5-1b-lora24/train_sft.py", line 1355, in run_training
+    outputs = model(input_ids=batch["input_ids"], attention_mask=batch["attention_mask"], labels=batch["labels"], use_cache=False)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv-train/lib/python3.12/site-packages/peft/peft_model.py", line 2425, in forward
+    return self.base_model(
+           ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv-train/lib/python3.12/site-packages/peft/tuners/tuners_utils.py", line 370, in forward
+    return self.model(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv-train/lib/python3.12/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv-train/lib/python3.12/site-packages/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv-train/lib/python3.12/site-packages/transformers/models/llama/modeling_llama.py", line 459, in forward
+    outputs: BaseModelOutputWithPast = self.model(
+                                       ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv-train/lib/python3.12/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv-train/lib/python3.12/site-packages/transformers/utils/generic.py", line 1227, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv-train/lib/python3.12/site-packages/transformers/utils/output_capturing.py", line 362, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv-train/lib/python3.12/site-packages/transformers/models/llama/modeling_llama.py", line 394, in forward
+    hidden_states = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv-train/lib/python3.12/site-packages/transformers/modeling_layers.py", line 124, in forward_with_checkpointing
+    return forward(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv-train/lib/python3.12/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv-train/lib/python3.12/site-packages/transformers/models/llama/modeling_llama.py", line 313, in forward
+    hidden_states = self.mlp(hidden_states)
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv-train/lib/python3.12/site-packages/transformers/models/llama/modeling_llama.py", line 164, in forward
+    down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))
+                                           ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv-train/lib/python3.12/site-packages/peft/tuners/lora/layer.py", line 1205, in forward
+    result = result + lora_B(lora_A(dropout(x))) * scaling
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/linear.py", line 125, in forward
+    return F.linear(input, self.weight, self.bias)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 142.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 123.75 MiB is free. Including non-PyTorch memory, this process has 23.39 GiB memory in use. Of the allocated memory 22.26 GiB is allocated by PyTorch, and 684.82 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+

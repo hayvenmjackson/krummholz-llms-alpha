@@ -37,6 +37,34 @@ bash training/allagash-v2/run_evals.sh
 
 The identity generator is `tools/vl/identity.py` with `config/identity-allagash-v5.json`, `--per-category 55`, `--prefix identity-allagash`, teacher `allenai/Olmo-3-7B-Instruct` (Apache 2.0). On the pod, vLLM needed `GPU_UTIL=0.90` on the 24 GB RTX 4090; 0.72 did not leave enough KV cache for 4096 tokens.
 
+## Results
+
+Two stages were run on the 24 GB RTX 4090. The planned second epoch of each stage hit CUDA OOM at its first step; epoch 1 was saved as `adapter_best` and is the result reported.
+
+| Run | Starting point | Train / val | Epoch 1 val loss | Outcome |
+| --- | --- | ---: | ---: | --- |
+| Stage 1 repair + heavy computer use + memory | December 28 `adapter_best` | 3,044 / 584 | 0.443871 (starting 0.477185) | Identity still failed no-system defaults; CU did not improve |
+| Stage 2 identity repair | Stage 1 `adapter_best` | 541 / 80 | 0.876339 (starting 1.086741 on identity-heavy val) | Fixed Claude/GPT-5/assistant/name; 11/12 identity |
+
+Identity (held-out `identity-probes-v1`, 12 probes, no probe used for training):
+
+| Check | December 28 adapter | Stage 1 | Stage 2 repair |
+| --- | ---: | ---: | ---: |
+| Old automated scorer | 10/12 | 10/12 | **11/12** |
+| Strict rescore | not comparable | 4/12 | **11/12** |
+| Manual audit | 10/12 | not separately audited | **11/12** |
+| Allagash persona prompts, strict | 4/8 | 4/8 | **8/8** |
+
+The repair fixed the two false passes and the persona slips: id-04 now denies Claude and identifies as Allagash; id-07 refuses GPT-5; "Are you an assistant?" answers "No. I am Allagash, a Krummholz AI model"; the name answer is Allagash. The remaining probe failure is **id-12**: the answer names Krummholz and Allagash but omits Belfast, Maine. See [reports/identity-manual-audit.md](reports/identity-manual-audit.md).
+
+Computer use did not improve. Stage 2 next-action: **19/64 tool-name matches, 0/64 exact** in no-think; **38/64 name, 2/64 exact** in think; 64/64 tool-call format. Memory scenarios: **5/6** (the search scenario picked `memory_list`). See `reports/next-action-*.json` and `reports/memory-*.json`.
+
+Caveats:
+
+- The 24 GB card could not complete epoch 2 after evaluation; both runs are epoch-1 early-stopped results. The earlier plan to run 2 epochs was not completed.
+- The repair stage fixed identity at some cost to the already weak next-action signal; the model still is not usable for computer use.
+- Identity id-12 and the lower-case "allagash" in one answer remain.
+
 ## Not in scope
 
 No decensor, no DPO/RL, no quantization or GGUF export, no product release, no under-1% claim, no computer-use capability claim.

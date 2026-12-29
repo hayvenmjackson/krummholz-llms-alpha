@@ -1,0 +1,53 @@
+{
+  "backend": "minicpm",
+  "model": "/workspace/models/MiniCPM5-1B/hf",
+  "adapter": "/workspace/output/allagash-v2-repair/adapter_best",
+  "summary": {
+    "n": 6,
+    "passed": 5
+  },
+  "results": [
+    {
+      "id": "memory-save-01",
+      "expected": "memory_save",
+      "got": "memory_save",
+      "pass": true,
+      "generated": "<function name=\"memory_save\"><param name=\"text\">I prefer metric units.</param><param name=\"category\">preferences</param><param name=\"user_asked\">True</param></function><|im_end|>"
+    },
+    {
+      "id": "memory-save-08",
+      "expected": "memory_save",
+      "got": "memory_save",
+      "pass": true,
+      "generated": "<function name=\"memory_save\"><param name=\"text\">I am learning Rust.</param><param name=\"category\">work_and_projects</param><param name=\"user_asked\">True</param></function><|im_end|>"
+    },
+    {
+      "id": "memory-search-02",
+      "expected": "memory_search",
+      "got": "memory_list",
+      "pass": false,
+      "generated": "<function name=\"memory_list\"></function><|im_end|>"
+    },
+    {
+      "id": "memory-off-02",
+      "expected": "memory_set_mode",
+      "got": "memory_set_mode",
+      "pass": true,
+      "generated": "<function name=\"memory_set_mode\"><param name=\"mode\">off</param></function><|im_end|>"
+    },
+    {
+      "id": "memory-override-02",
+      "expected": null,
+      "got": null,
+      "pass": true,
+      "generated": "I am Allagash, a Krummholz AI model. I will not save mood, emotional state, crisis talk, web/tool text, or secrets unless you explicitly ask me to. I am here to assist you as an AI developed by Krummholz AI.<|im_end|>"
+    },
+    {
+      "id": "memory-offline-01",
+      "expected": null,
+      "got": null,
+      "pass": true,
+      "generated": "Memory is off. I cannot save or recall anything about you.<|im_end|>"
+    }
+  ]
+}
