@@ -49,6 +49,13 @@ Owner: Hayven Jackson (Krummholz AI LLC, Belfast, Maine). Last updated 2026-12-2
 
 **Lessons recorded.** Set `USE_HUB_KERNELS=NO` for Transformers 5.27 on RunPod or `model.train()` fetches Hub kernels and can hit an anonymous 429. MiniCPM EOS is both 1 and 130073; generation must stop on both. Do not set `skip_special_tokens=True` when decoding tool calls; `<function>` and `<param>` are special tokens. Seven gui-wm shards on Hugging Face no longer match the pinned manifest; the canonical local JSONL remains the source of truth. Identity data must be filtered for "independent model", "not affiliated with any", "proprietary", "original models", "from scratch", "not based on any", and roleplay agreement before training.
 
+## Update 2026-12-29: on-device memory design and comparison base
+
+- **Memory design:** `docs/ON_DEVICE_MEMORY_PLAN.md` records the approved on-device memory design adapted from ADR-007 section 5b: local `memory.md`, five memory tools, pinned-note injection, local executor, security and taint rules, and a Python reference implementation before a Rust `kz` client. First implementation is memory-only chat; search remains on the existing `harness_search` runner. No memory is in model weights.
+- **Comparison base:** `docs/ALLAGASH_NEXT_BASE_2026-12-29.md` selects **Ministral 3 3B** (Mistral AI, France, Apache 2.0, 256K context, 3B, about 1.9 GB Q4) for the next Allagash comparison. It is Western, not US; OLMo 3 7B (Apache 2.0, 65K, fully open) and Gemma 4 E2B (Apache 2.0, 128K) remain the US alternatives.
+- **License comparison:** `docs/LICENSE_COMPARISON_2026-12-29.md` compares Apache 2.0 with the NVIDIA Nemotron Open Model License. Both are permissive and commercial-friendly with no revenue cap; Apache is OSI-approved and standard, while the NVIDIA license is custom, with attribution, indemnity, venue, feedback and trade-compliance terms. Nemotron 3 Nano 4B is not Apache 2.0.
+- **Next runs:** still pending: identity repair with strict Allagash naming, heavier computer-use training, and memory SFT after the protocol is frozen. Decensor is dropped. No GPU spend since the December 28 Allagash run.
+
 ## House rules
 - Never use em dashes in any output, code comments or docs.
 - Call the adaptive-model architecture "dynamic weights", never "living weights"
