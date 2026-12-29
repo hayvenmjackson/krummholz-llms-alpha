@@ -1,8 +1,9 @@
 # Allagash on-device memory: design and implementation plan
 
 **Date:** December 29, 2026  
-**Status:** approved design. This document is merged first; implementation follows in a separate PR.  
-**Related:** ADR-007 section 5b (`docs/ADR-007-engram-row-patches.md`), `config/krummholz-tools-v1.json`, `harness_search/`.
+**Status:** design merged first (PR #20); first implementation in `krummholz_memory/` and `harness_search/memory_runner.py`. Memory post-training, the unified search plus memory prompt, `kz` Rust/apps/MCP and streaming remain later phases.
+
+**Related:** ADR-007 section 5b (`docs/ADR-007-engram-row-patches.md`), `config/krummholz-tools-v1.json`, `harness_search/`, `krummholz_memory/README.md`.
 
 ## Goal
 

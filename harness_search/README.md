@@ -266,6 +266,21 @@ The repository's existing suite also runs the new tests through `python -B -m un
   `--brave-key-file` through unchanged. With web search on, the exact question goes to Wikipedia and, if
   configured, Brave; the kit README documents this.
 
+## On-device memory preview
+
+The screened gateway can now inject the user's local `memory.md` pinned notes and the five memory tools, and a memory-only chat loop can execute them locally. The store and tool contract are in `krummholz_memory/`; the design is in `docs/ON_DEVICE_MEMORY_PLAN.md`.
+
+```powershell
+python -m krummholz_memory init
+python -m harness_search.memory_runner --harness-dir <bundle> --model-path <allagash.gguf> --memory-file <memory.md>
+```
+
+- The gateway's server-owned prompt is the memory system prompt (`--system-prompt-file`, default in `krummholz_memory.proxy`), not the search kit prompt. The gateway appends the pinned `<user_notes>` block and memory tools.
+- `harness_search.memory_runner` is **memory-only**: it runs the same released judge, BGE embedder, model server and gateway, but not the search kit. Search stays on `python -m harness_search.runner`. Do not append memory to the validated search kit prompt; a unified search plus memory prompt needs a new tool contract and retraining.
+- The standalone `python -m krummholz_memory serve` proxy wraps a loopback llama-server directly with the same store, executor, memory tools and security checks. Use it for a local chat UI or another client that speaks OpenAI chat completions.
+- Both paths are non-streaming and fail-closed. The memory tools only work when the model is trained or prompted to call them; memory post-training is a later stage.
+- Tests: `python -m unittest tests.test_memory -v`.
+
 ## Attribution and licenses
 
 - `harness_search/gateway.py` adapts the released Krummholz harness `serve.py` and `hard_gate.py` interface

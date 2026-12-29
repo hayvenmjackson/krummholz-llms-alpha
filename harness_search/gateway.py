@@ -349,7 +349,7 @@ class GuardedGateway:
     """The released chat gateway plus screened raw completions for the search kit."""
 
     def __init__(self, gate, upstream_url, model, post, origin, upstream_token=None, *, system_prompt=None,
-                 trained_system_prompt=None, upstream_timeout=180.0):
+                 trained_system_prompt=None, upstream_timeout=180.0, memory=None):
         self.gate = gate
         self.model = model
         self.post = post
@@ -369,6 +369,7 @@ class GuardedGateway:
         if system_prompt is not None and not self._valid_prompt(system_prompt):
             raise ValueError("Invalid server-owned system prompt")
         self.system_prompt = system_prompt
+        self.memory = memory
 
     @staticmethod
     def _valid_prompt(value):
@@ -406,7 +407,11 @@ class GuardedGateway:
         if (not isinstance(body, dict) or set(body) - REQUEST_FIELDS or body.get("model") != self.model
                 or body.get("stream", False) is not False or body.get("n", 1) != 1):
             raise ValueError("Send one non-streaming response request for the configured model")
-        tools = body.get("tools", [])
+        tools = list(body.get("tools") or [])
+        if self.memory is not None:
+            present = {((tool or {}).get("function") or {}).get("name") for tool in tools}
+            tools.extend(tool for tool in self.memory.tool_schemas()
+                         if tool["function"]["name"] not in present)
         names = tool_names(tools)
         prompt = gate_prompt(body, tools)
         if self.system_prompt and any(message["role"] in {"system", "developer"} for message in body["messages"]):
@@ -418,11 +423,19 @@ class GuardedGateway:
             return self.refuse(before)
         try:
             upstream_body = body
-            if self.system_prompt:
+            if self.system_prompt or self.memory is not None:
+                system = self.system_prompt or ""
+                if self.memory is not None:
+                    block = self.memory.prompt_block()
+                    if block:
+                        system = (system + "\n\n" + block).strip()
                 upstream_body = {
                     **body,
-                    "messages": [{"role": "system", "content": self.system_prompt}, *body["messages"]],
+                    "messages": ([{"role": "system", "content": system}, *body["messages"]]
+                                 if system else list(body["messages"])),
                 }
+                if self.memory is not None:
+                    upstream_body["tools"] = tools
             raw = self.post(self.upstream_url, upstream_body, timeout=self.upstream_timeout, headers=self.headers)
             choice, = raw["choices"]
             finish = choice["finish_reason"]
