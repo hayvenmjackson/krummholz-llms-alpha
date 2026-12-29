@@ -1,0 +1,73 @@
+[17:29:01] model weights verified: model-00000-of-00001.safetensors sha256=7ab8fd86563125929be78aeec8cb3969c7ed2ead3be1ab9d3ec0a9fa69c8660d
+[17:29:04] GPU: {'name': 'NVIDIA GeForce RTX 4090', 'vram_bytes': 25252724736, 'vram_gb': 25.25, 'compute_capability': '8.9', 'device_count': 1}
+[17:29:04] LoRA: r=24 alpha=48 dropout=0.05 targets=['q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj']
+[17:29:04] trainable params: 16,809,984 (1.5556% of base), tensors: 336, dtypes: ['float32'], adapter BF16 33.62 MB; frozen base: 1,080,632,832
+[17:29:04] WARNING data lock not found at /workspace/repo/training/allagash-v2/data.lock.json; hashes will be recorded in the manifest only
+[17:29:06] data: train 541 rows / 675,635 tokens; val 80 rows / 103,179 tokens; max_seq_length=4096
+[17:29:06] plan: 68 steps (34 per epoch x 2 epochs, effective batch 16), warmup 2, lr 0.0001, scheduler cosine, seed 42
+[17:29:06] manifest: /workspace/output/allagash-v2-repair/run_manifest.json
+[17:29:06] resolved config: /workspace/output/allagash-v2-repair/config.resolved.json
+[17:29:06] evaluating base adapter state (LoRA B is zero, so this is the base model) ...
+[17:29:12] base val: loss=1.086741 ppl=2.9646 token_acc=0.75278
+[17:29:12] epoch 1/2: 271 micro-batches, 34 optimizer steps
+[17:29:20] step 1/68 epoch 1: loss=0.5995 lr=5.000e-05 grad_norm=1.161 tokens=32380 supervised=768 tok/s=4231 secs=7.65
+[17:29:42] step 5/68 epoch 1: loss=0.5541 lr=9.977e-05 grad_norm=1.138 tokens=20132 supervised=796 tok/s=3845 secs=5.24
+[17:30:08] step 10/68 epoch 1: loss=0.6642 lr=9.725e-05 grad_norm=1.547 tokens=9697 supervised=917 tok/s=2487 secs=3.90
+[17:30:35] step 15/68 epoch 1: loss=0.5224 lr=9.206e-05 grad_norm=1.207 tokens=22436 supervised=861 tok/s=3896 secs=5.76
+[17:31:01] step 20/68 epoch 1: loss=0.4162 lr=8.450e-05 grad_norm=0.974 tokens=33856 supervised=833 tok/s=4568 secs=7.41
+[17:31:29] step 25/68 epoch 1: loss=0.4499 lr=7.500e-05 grad_norm=1.202 tokens=16036 supervised=850 tok/s=3213 secs=4.99
+[17:32:00] step 30/68 epoch 1: loss=0.4736 lr=6.409e-05 grad_norm=1.165 tokens=18635 supervised=940 tok/s=3253 secs=5.73
+[17:32:21] step 34/68 epoch 1: loss=0.4553 lr=5.475e-05 grad_norm=1.328 tokens=9701 supervised=769 tok/s=2983 secs=3.25
+[17:32:26] eval [epoch-end] step 34/68: loss=0.876339 ppl=2.4021 token_acc=0.775718 rows=80 secs=5.61
+[17:32:27] new best val loss 0.876339 at step 34; saved /workspace/output/allagash-v2-repair/adapter_best
+[17:32:27] saved checkpoint /workspace/output/allagash-v2-repair/checkpoint-step-34
+[17:32:27] epoch 2/2: 271 micro-batches, 34 optimizer steps
+[17:32:27] ERROR OutOfMemoryError: CUDA out of memory. Tried to allocate 1.69 GiB. GPU 0 has a total capacity of 23.52 GiB of which 1.14 GiB is free. Including non-PyTorch memory, this process has 22.37 GiB memory in use. Of the allocated memory 21.22 GiB is allocated by PyTorch, and 704.34 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[17:32:27] Traceback (most recent call last):
+  File "/workspace/repo/training/minicpm5-1b-lora24/train_sft.py", line 1355, in run_training
+    outputs = model(input_ids=batch["input_ids"], attention_mask=batch["attention_mask"], labels=batch["labels"], use_cache=False)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv-train/lib/python3.12/site-packages/peft/peft_model.py", line 2425, in forward
+    return self.base_model(
+           ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv-train/lib/python3.12/site-packages/peft/tuners/tuners_utils.py", line 370, in forward
+    return self.model(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv-train/lib/python3.12/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv-train/lib/python3.12/site-packages/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/venv-train/lib/python3.12/site-packages/transformers/models/llama/modeling_llama.py", line 471, in forward
+    logits = self.lm_head(hidden_states)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/linear.py", line 125, in forward
+    return F.linear(input, self.weight, self.bias)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.69 GiB. GPU 0 has a total capacity of 23.52 GiB of which 1.14 GiB is free. Including non-PyTorch memory, this process has 22.37 GiB memory in use. Of the allocated memory 21.22 GiB is allocated by PyTorch, and 704.34 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+

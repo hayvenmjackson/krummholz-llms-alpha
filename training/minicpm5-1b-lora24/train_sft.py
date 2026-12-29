@@ -731,9 +731,18 @@ def build_real_model(config: dict, model_dir: Path, tokenizer):
         modules_to_save=lora_cfg.get("modules_to_save"),
         fan_in_fan_out=bool(lora_cfg.get("fan_in_fan_out", False)),
     )
-    model = get_peft_model(model, peft_config)
+    init_adapter = lora_cfg.get("init_adapter")
+    if init_adapter:
+        from peft import PeftModel
+        adapter_path = Path(init_adapter).expanduser()
+        if not (adapter_path / "adapter_config.json").is_file():
+            raise ConfigError(f"lora.init_adapter has no adapter_config.json: {adapter_path}")
+        model = PeftModel.from_pretrained(model, str(adapter_path), is_trainable=True)
+    else:
+        model = get_peft_model(model, peft_config)
     model = model.to("cuda")
     info = describe_lora(model, total_params, "openbmb/MiniCPM5-1B")
+    info["init_adapter"] = init_adapter or None
     return model, info, torch.device("cuda")
 
 

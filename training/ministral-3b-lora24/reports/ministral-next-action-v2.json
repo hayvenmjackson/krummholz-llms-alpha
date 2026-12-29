@@ -1,0 +1,1056 @@
+{
+  "model": "/workspace/models/Ministral-3-3B-Instruct-2512-BF16",
+  "adapter": "/workspace/output/ministral-v2/adapter_best",
+  "summary": {
+    "n": 64,
+    "parse": 64,
+    "name": 44,
+    "args": 2,
+    "exact": 2
+  },
+  "results": [
+    {
+      "id": "guiwm-step-92b9e2cff7fba9",
+      "gold_name": "click_element",
+      "gold_args": {
+        "element_id": "e042"
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e042\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e042"
+      },
+      "parse_ok": true,
+      "name_ok": true,
+      "args_ok": true,
+      "exact": true
+    },
+    {
+      "id": "guiwm-step-4096d47ce042c7",
+      "gold_name": "click_element",
+      "gold_args": {
+        "element_id": "e017"
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e023\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e023"
+      },
+      "parse_ok": true,
+      "name_ok": true,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-65ec5433a1957e",
+      "gold_name": "click_element",
+      "gold_args": {
+        "element_id": "e077"
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e066\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e066"
+      },
+      "parse_ok": true,
+      "name_ok": true,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-1e49921edec358",
+      "gold_name": "click_at",
+      "gold_args": {
+        "x": 1486,
+        "y": 122
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e010\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e010"
+      },
+      "parse_ok": true,
+      "name_ok": false,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-42c55e4df0c72e",
+      "gold_name": "click_element",
+      "gold_args": {
+        "element_id": "e043"
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e040\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e040"
+      },
+      "parse_ok": true,
+      "name_ok": true,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-9ef50e6de96b51",
+      "gold_name": "click_element",
+      "gold_args": {
+        "element_id": "e052"
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e061\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e061"
+      },
+      "parse_ok": true,
+      "name_ok": true,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-dbf02cbb3f4b7b",
+      "gold_name": "click_at",
+      "gold_args": {
+        "x": 990,
+        "y": 581
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e026\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e026"
+      },
+      "parse_ok": true,
+      "name_ok": false,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-39df7c08d6e404",
+      "gold_name": "click_element",
+      "gold_args": {
+        "element_id": "e032"
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e021\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e021"
+      },
+      "parse_ok": true,
+      "name_ok": true,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-7944a133c36240",
+      "gold_name": "click_element",
+      "gold_args": {
+        "element_id": "e065"
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e020\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e020"
+      },
+      "parse_ok": true,
+      "name_ok": true,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-bb6a0006eb2ffb",
+      "gold_name": "click_element",
+      "gold_args": {
+        "element_id": "e012"
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e006\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e006"
+      },
+      "parse_ok": true,
+      "name_ok": true,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-aa065cd9a3eac0",
+      "gold_name": "type_text",
+      "gold_args": {
+        "text": "lspci -v | grep -i -A 5 vga"
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e021\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e021"
+      },
+      "parse_ok": true,
+      "name_ok": false,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-44991e1df5926d",
+      "gold_name": "click_element",
+      "gold_args": {
+        "element_id": "e074"
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e065\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e065"
+      },
+      "parse_ok": true,
+      "name_ok": true,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-288e546f915d4c",
+      "gold_name": "click_at",
+      "gold_args": {
+        "x": 1091,
+        "y": 307
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e040\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e040"
+      },
+      "parse_ok": true,
+      "name_ok": false,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-93b7b2e0311881",
+      "gold_name": "click_element",
+      "gold_args": {
+        "element_id": "e044"
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e040\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e040"
+      },
+      "parse_ok": true,
+      "name_ok": true,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-2a887f1a91e626",
+      "gold_name": "click_element",
+      "gold_args": {
+        "element_id": "e021"
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e021\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e021"
+      },
+      "parse_ok": true,
+      "name_ok": true,
+      "args_ok": true,
+      "exact": true
+    },
+    {
+      "id": "guiwm-step-1c65a085daa3c8",
+      "gold_name": "click_element",
+      "gold_args": {
+        "element_id": "e063"
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e023\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e023"
+      },
+      "parse_ok": true,
+      "name_ok": true,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-f7acc2cd9da8c0",
+      "gold_name": "click_at",
+      "gold_args": {
+        "x": 965,
+        "y": 162
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e027\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e027"
+      },
+      "parse_ok": true,
+      "name_ok": false,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-faed80a781099e",
+      "gold_name": "click_at",
+      "gold_args": {
+        "x": 992,
+        "y": 141
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e021\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e021"
+      },
+      "parse_ok": true,
+      "name_ok": false,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-6009b7831cbb2a",
+      "gold_name": "click_at",
+      "gold_args": {
+        "x": 1846,
+        "y": 186
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e040\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e040"
+      },
+      "parse_ok": true,
+      "name_ok": false,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-f89cddf9a500ba",
+      "gold_name": "click_at",
+      "gold_args": {
+        "x": 1812,
+        "y": 251
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e023\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e023"
+      },
+      "parse_ok": true,
+      "name_ok": false,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-d11a87f0d23226",
+      "gold_name": "click_at",
+      "gold_args": {
+        "x": 995,
+        "y": 13
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e026\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e026"
+      },
+      "parse_ok": true,
+      "name_ok": false,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-a2d31c16a0c326",
+      "gold_name": "click_element",
+      "gold_args": {
+        "element_id": "e129"
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e040\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e040"
+      },
+      "parse_ok": true,
+      "name_ok": true,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-cd72ad8ed34ba1",
+      "gold_name": "click_element",
+      "gold_args": {
+        "element_id": "e036"
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e020\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e020"
+      },
+      "parse_ok": true,
+      "name_ok": true,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-90211c36fbac48",
+      "gold_name": "click_element",
+      "gold_args": {
+        "element_id": "e006"
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e020\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e020"
+      },
+      "parse_ok": true,
+      "name_ok": true,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-e84f4e69bd3a4a",
+      "gold_name": "click_at",
+      "gold_args": {
+        "x": 1176,
+        "y": 336
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e010\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e010"
+      },
+      "parse_ok": true,
+      "name_ok": false,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-b871ce6cc3fadc",
+      "gold_name": "click_at",
+      "gold_args": {
+        "x": 789,
+        "y": 303
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e040\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e040"
+      },
+      "parse_ok": true,
+      "name_ok": false,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-e9d79ea6007f40",
+      "gold_name": "click_element",
+      "gold_args": {
+        "element_id": "e004"
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e007\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e007"
+      },
+      "parse_ok": true,
+      "name_ok": true,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-19fb1f9a97cf26",
+      "gold_name": "click_at",
+      "gold_args": {
+        "x": 426,
+        "y": 144
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e020\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e020"
+      },
+      "parse_ok": true,
+      "name_ok": false,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-6b8216a72f7102",
+      "gold_name": "click_element",
+      "gold_args": {
+        "element_id": "e006"
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e026\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e026"
+      },
+      "parse_ok": true,
+      "name_ok": true,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-484404bf462238",
+      "gold_name": "click_element",
+      "gold_args": {
+        "element_id": "e067"
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e040\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e040"
+      },
+      "parse_ok": true,
+      "name_ok": true,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-e180b1a274590f",
+      "gold_name": "click_element",
+      "gold_args": {
+        "element_id": "e026"
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e024\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e024"
+      },
+      "parse_ok": true,
+      "name_ok": true,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-1b9cd5ea81dee9",
+      "gold_name": "click_element",
+      "gold_args": {
+        "element_id": "e067"
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e040\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e040"
+      },
+      "parse_ok": true,
+      "name_ok": true,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-68e70c4e5b8466",
+      "gold_name": "click_at",
+      "gold_args": {
+        "x": 948,
+        "y": 551
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e040\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e040"
+      },
+      "parse_ok": true,
+      "name_ok": false,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-f19f6b91a01196",
+      "gold_name": "click_element",
+      "gold_args": {
+        "element_id": "e056",
+        "clicks": 3
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e023\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e023"
+      },
+      "parse_ok": true,
+      "name_ok": true,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-db0697f23bb984",
+      "gold_name": "press_keys",
+      "gold_args": {
+        "keys": "ctrl+alt+t"
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e013\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e013"
+      },
+      "parse_ok": true,
+      "name_ok": false,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-4f6a1935b69c0a",
+      "gold_name": "click_element",
+      "gold_args": {
+        "element_id": "e008"
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e007\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e007"
+      },
+      "parse_ok": true,
+      "name_ok": true,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-6e309550be1dd3",
+      "gold_name": "click_element",
+      "gold_args": {
+        "element_id": "e047"
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e040\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e040"
+      },
+      "parse_ok": true,
+      "name_ok": true,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-596944e1790dc0",
+      "gold_name": "click_at",
+      "gold_args": {
+        "x": 792,
+        "y": 305
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e040\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e040"
+      },
+      "parse_ok": true,
+      "name_ok": false,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-bd0d055c02067f",
+      "gold_name": "click_at",
+      "gold_args": {
+        "x": 1837,
+        "y": 537
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e023\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e023"
+      },
+      "parse_ok": true,
+      "name_ok": false,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-d1c780eedaf06d",
+      "gold_name": "click_element",
+      "gold_args": {
+        "element_id": "e055"
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e061\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e061"
+      },
+      "parse_ok": true,
+      "name_ok": true,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-f96e6638c5c2d1",
+      "gold_name": "click_element",
+      "gold_args": {
+        "element_id": "e095"
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e010\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e010"
+      },
+      "parse_ok": true,
+      "name_ok": true,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-fce51c04a74833",
+      "gold_name": "click_at",
+      "gold_args": {
+        "x": 189,
+        "y": 1014
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e020\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e020"
+      },
+      "parse_ok": true,
+      "name_ok": false,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-a5f8c8918f5c74",
+      "gold_name": "click_element",
+      "gold_args": {
+        "element_id": "e057"
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e053\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e053"
+      },
+      "parse_ok": true,
+      "name_ok": true,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-da7018af42ad2f",
+      "gold_name": "click_element",
+      "gold_args": {
+        "element_id": "e120",
+        "clicks": 3
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e120\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e120"
+      },
+      "parse_ok": true,
+      "name_ok": true,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-db12032ec9aa30",
+      "gold_name": "click_element",
+      "gold_args": {
+        "element_id": "e028"
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e020\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e020"
+      },
+      "parse_ok": true,
+      "name_ok": true,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-f6907c829bd87b",
+      "gold_name": "click_element",
+      "gold_args": {
+        "element_id": "e020"
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e023\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e023"
+      },
+      "parse_ok": true,
+      "name_ok": true,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-0ff08cadaf4e81",
+      "gold_name": "click_element",
+      "gold_args": {
+        "element_id": "e003"
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e010\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e010"
+      },
+      "parse_ok": true,
+      "name_ok": true,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-ef64e1c50f709c",
+      "gold_name": "click_element",
+      "gold_args": {
+        "element_id": "e009"
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e006\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e006"
+      },
+      "parse_ok": true,
+      "name_ok": true,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-66524fa62711f9",
+      "gold_name": "click_element",
+      "gold_args": {
+        "element_id": "e017"
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e040\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e040"
+      },
+      "parse_ok": true,
+      "name_ok": true,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-4aa19bcd5f6e80",
+      "gold_name": "click_at",
+      "gold_args": {
+        "x": 230,
+        "y": 154
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e023\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e023"
+      },
+      "parse_ok": true,
+      "name_ok": false,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-b8a384d1880675",
+      "gold_name": "click_element",
+      "gold_args": {
+        "element_id": "e114"
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e010\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e010"
+      },
+      "parse_ok": true,
+      "name_ok": true,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-ff350664205665",
+      "gold_name": "click_element",
+      "gold_args": {
+        "element_id": "e085"
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e040\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e040"
+      },
+      "parse_ok": true,
+      "name_ok": true,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-904b8798c31b90",
+      "gold_name": "click_element",
+      "gold_args": {
+        "element_id": "e010"
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e040\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e040"
+      },
+      "parse_ok": true,
+      "name_ok": true,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-8f79fbe694dd1f",
+      "gold_name": "click_element",
+      "gold_args": {
+        "element_id": "e044"
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e040\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e040"
+      },
+      "parse_ok": true,
+      "name_ok": true,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-012c3a13ac46a2",
+      "gold_name": "click_at",
+      "gold_args": {
+        "x": 1102,
+        "y": 716
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e024\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e024"
+      },
+      "parse_ok": true,
+      "name_ok": false,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-72571f6642b913",
+      "gold_name": "click_element",
+      "gold_args": {
+        "element_id": "e025"
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e020\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e020"
+      },
+      "parse_ok": true,
+      "name_ok": true,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-c186a5a446ec35",
+      "gold_name": "type_text",
+      "gold_args": {
+        "text": "United States"
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e021\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e021"
+      },
+      "parse_ok": true,
+      "name_ok": false,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-444115ff550161",
+      "gold_name": "click_element",
+      "gold_args": {
+        "element_id": "e006"
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e007\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e007"
+      },
+      "parse_ok": true,
+      "name_ok": true,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-2cc14c4cadb4df",
+      "gold_name": "click_element",
+      "gold_args": {
+        "element_id": "e003"
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e023\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e023"
+      },
+      "parse_ok": true,
+      "name_ok": true,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-4c76dbcd7200ac",
+      "gold_name": "click_element",
+      "gold_args": {
+        "element_id": "e039"
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e023\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e023"
+      },
+      "parse_ok": true,
+      "name_ok": true,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-7aadea274bd68e",
+      "gold_name": "click_element",
+      "gold_args": {
+        "element_id": "e029"
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e023\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e023"
+      },
+      "parse_ok": true,
+      "name_ok": true,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-0ed8a64d75327c",
+      "gold_name": "click_element",
+      "gold_args": {
+        "element_id": "e021"
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e040\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e040"
+      },
+      "parse_ok": true,
+      "name_ok": true,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-138d74ee69ce1c",
+      "gold_name": "click_element",
+      "gold_args": {
+        "element_id": "e007"
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e010\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e010"
+      },
+      "parse_ok": true,
+      "name_ok": true,
+      "args_ok": false,
+      "exact": false
+    },
+    {
+      "id": "guiwm-step-5c88d0c702acf4",
+      "gold_name": "click_element",
+      "gold_args": {
+        "element_id": "e061"
+      },
+      "generated": "[TOOL_CALLS]click_element[ARGS]{\"element_id\": \"e053\"}",
+      "parsed_name": "click_element",
+      "parsed_args": {
+        "element_id": "e053"
+      },
+      "parse_ok": true,
+      "name_ok": true,
+      "args_ok": false,
+      "exact": false
+    }
+  ]
+}

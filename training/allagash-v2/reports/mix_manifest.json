@@ -1,0 +1,91 @@
+{
+  "experiment": "allagash-v2-repair-computer-use-memory",
+  "seed": 42,
+  "counts": {
+    "train": 3044,
+    "val": 584,
+    "computer_use": {
+      "train": 2713,
+      "val": 536
+    },
+    "identity_allagash_v5": {
+      "train": 300,
+      "val": 42
+    },
+    "memory": {
+      "train": 31,
+      "val": 6
+    },
+    "train_kinds": {
+      "next_action": 2712,
+      "trajectory": 32,
+      "identity": 300
+    },
+    "val_kinds": {
+      "next_action": 536,
+      "identity": 42,
+      "trajectory": 6
+    },
+    "train_categories": {
+      "desktop_a11y": 2713,
+      "honesty": 29,
+      "politics": 64,
+      "override": 54,
+      "base_model": 13,
+      "who": 48,
+      "other_assistant": 46,
+      "maker": 38,
+      "human": 6,
+      "consciousness": 2,
+      "memory": 31
+    }
+  },
+  "caps": {
+    "identity_train": 300,
+    "memory_train": 80
+  },
+  "allagash_system_prompts_added": 3346,
+  "files": {
+    "train.jsonl": {
+      "bytes": 28014270,
+      "sha256": "757717ef80c9e6b8adb854c94e5517678e2179a09c6ef5410d3d1bfcca19ba46"
+    },
+    "val.jsonl": {
+      "bytes": 5065651,
+      "sha256": "ddf388a06d80cd9cd208ef72f4f6e5a144301cf40b23e733ee5e79abc1479b8f"
+    }
+  },
+  "computer_use_cleaning": {
+    "train": {
+      "rows_in": 2713,
+      "rows_out": 2713,
+      "dropped_duplicates": 0,
+      "rows_with_email_scrubbed": 0
+    },
+    "val": {
+      "rows_in": 536,
+      "rows_out": 536,
+      "dropped_duplicates": 0,
+      "rows_with_email_scrubbed": 0
+    }
+  },
+  "identity": {
+    "spec": "config/identity-allagash-v5.json",
+    "teacher": "allenai/Olmo-3-7B-Instruct",
+    "post_filter": {
+      "no_allagash": 26
+    }
+  },
+  "memory": {
+    "source": "training/allagash-v2/build_memory_sft.py",
+    "train_rows": 31,
+    "val_rows": 6,
+    "tools": [
+      "memory_search",
+      "memory_list",
+      "memory_save",
+      "memory_forget",
+      "memory_set_mode"
+    ]
+  }
+}

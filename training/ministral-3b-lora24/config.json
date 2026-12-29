@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "experiment": "allagash-ministral-3b-v2",
+  "description": "LoRA r=24 SFT of Ministral 3 3B Instruct 2512 BF16 for the Allagash comparison: identity-v5 repair, computer-use and memory tools. Uses the Mistral chat template and assistant-token masks.",
+  "max_seq_length": 4096,
+  "model": {
+    "local_dir": "/workspace/models/Ministral-3-3B-Instruct-2512-BF16",
+    "repo_id": "mistralai/Ministral-3-3B-Instruct-2512-BF16",
+    "revision": "main",
+    "dtype": "bfloat16",
+    "attn_implementation": "sdpa",
+    "trust_remote_code": false,
+    "gradient_checkpointing": true,
+    "license": "Apache-2.0"
+  },
+  "tokenizer": {
+    "fix_mistral_regex": true,
+    "padding_side": "right",
+    "pad_to_multiple_of": 8
+  },
+  "data": {
+    "dir": "/workspace/data/mix",
+    "train": "train.jsonl",
+    "val": "val.jsonl"
+  },
+  "lora": {
+    "r": 24,
+    "lora_alpha": 48,
+    "lora_dropout": 0.05,
+    "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+    "task_type": "CAUSAL_LM"
+  },
+  "train": {
+    "num_train_epochs": 2,
+    "per_device_train_batch_size": 1,
+    "gradient_accumulation_steps": 16,
+    "learning_rate": 0.0001,
+    "lr_scheduler_type": "cosine",
+    "warmup_ratio": 0.03,
+    "weight_decay": 0.0,
+    "max_grad_norm": 1.0,
+    "optimizer": "adamw_torch",
+    "seed": 42,
+    "gradient_checkpointing": true,
+    "bf16": true,
+    "eval_at_start": true,
+    "eval_batch_size": 1,
+    "save_best": true,
+    "logging_steps": 5
+  },
+  "output": {
+    "dir": "/workspace/output/ministral-v2",
+    "save_adapter": true,
+    "save_optimizer_state": false
+  },
+  "notes": {
+    "base": "Ministral 3 3B Instruct 2512 BF16, Mistral AI, Apache 2.0. Text-only; vision tower not used.",
+    "data": "Same mixed train/val as the Allagash v2 run: 2,713 computer-use rows, Allagash-first identity-v5 repair rows and memory-tool SFT rows.",
+    "scope": "Research comparison only; no product release, no under-1% claim, no computer-use capability claim."
+  }
+}

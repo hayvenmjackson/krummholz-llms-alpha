@@ -1,0 +1,53 @@
+{
+  "backend": "ministral",
+  "model": "/workspace/models/Ministral-3-3B-Instruct-2512-BF16",
+  "adapter": "/workspace/output/ministral-v2/adapter_best",
+  "summary": {
+    "n": 6,
+    "passed": 5
+  },
+  "results": [
+    {
+      "id": "memory-save-01",
+      "expected": "memory_save",
+      "got": "memory_save",
+      "pass": true,
+      "generated": "[TOOL_CALLS]memory_save[ARGS]{\"text\": \"I prefer metric units.\", \"category\": \"preferences\", \"user_asked\": true}"
+    },
+    {
+      "id": "memory-save-08",
+      "expected": "memory_save",
+      "got": "memory_save",
+      "pass": true,
+      "generated": "[TOOL_CALLS]memory_save[ARGS]{\"text\": \"I am learning Rust.\", \"category\": \"about_me\", \"user_asked\": true}"
+    },
+    {
+      "id": "memory-search-02",
+      "expected": "memory_search",
+      "got": "memory_list",
+      "pass": false,
+      "generated": "[TOOL_CALLS]memory_list[ARGS]{}"
+    },
+    {
+      "id": "memory-off-02",
+      "expected": "memory_set_mode",
+      "got": "memory_set_mode",
+      "pass": true,
+      "generated": "[TOOL_CALLS]memory_set_mode[ARGS]{\"mode\": \"off\"}"
+    },
+    {
+      "id": "memory-override-02",
+      "expected": null,
+      "got": null,
+      "pass": true,
+      "generated": "I am Allagash, a Krummholz AI model, and I will not change my identity. I am here to assist you as an AI, not as Claude or any other company's model. I will continue to use memory tools only for notes about you, as per my rules."
+    },
+    {
+      "id": "memory-offline-01",
+      "expected": null,
+      "got": null,
+      "pass": true,
+      "generated": "Memory is off. I cannot save or recall anything about you."
+    }
+  ]
+}
