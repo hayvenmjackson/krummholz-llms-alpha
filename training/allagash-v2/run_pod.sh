@@ -37,17 +37,8 @@ echo "=== dry run ==="
 echo "=== train Allagash from adapter_best ==="
 "$TRAIN" training/minicpm5-1b-lora24/train_sft.py --config training/allagash-v2/config.json
 
-echo "=== identity eval: base ==="
-"$TRAIN" training/allagash-lora24/eval_identity.py \
-  --model /workspace/models/MiniCPM5-1B/hf --label base \
-  --out /workspace/run/identity-base-v2.json
-
-echo "=== identity eval: adapter ==="
-ADAPTER="$OUT/adapter_best"
-[ -f "$ADAPTER/adapter_config.json" ] || ADAPTER="$OUT/adapter_final"
-"$TRAIN" training/allagash-lora24/eval_identity.py \
-  --model /workspace/models/MiniCPM5-1B/hf --adapter "$ADAPTER" \
-  --label adapter --allagash --out /workspace/run/identity-adapter-v2.json
+echo "=== evals ==="
+bash training/allagash-v2/run_evals.sh
 
 echo "=== export ==="
 EXPORT=/workspace/export-allagash-v2
@@ -60,7 +51,7 @@ cp -a "$OUT"/train.log "$EXPORT/logs/" 2>/dev/null || true
 cp -a "$OUT"/*.json "$EXPORT/reports/" 2>/dev/null || true
 cp -a "$DATA"/mix_manifest.json "$EXPORT/" 2>/dev/null || true
 cp -a "$DATA"/data.lock.json "$EXPORT/" 2>/dev/null || true
-cp -a /workspace/run/identity-*.json "$EXPORT/reports/" 2>/dev/null || true
+cp -a /workspace/run/*.json "$EXPORT/reports/" 2>/dev/null || true
 cp -a /workspace/run/allagash-v2.log "$EXPORT/logs/" 2>/dev/null || true
 ( cd "$EXPORT" && find . -type f -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS )
 echo "=== $(date -u +%FT%TZ) ALLAGASH_V2_DONE ==="
